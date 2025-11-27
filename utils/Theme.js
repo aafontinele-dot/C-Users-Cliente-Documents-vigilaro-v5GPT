@@ -1,0 +1,255 @@
+/**
+ * Theme.js
+ * Sistema de Tema - Vigilaro Care V5 (Redesign Moderno & Empático)
+ * Paleta: Azul Serenity, Verde Água, Laranja Suave
+ */
+
+// ============================================
+// PALETA DE CORES - SERENITY & PROTECTION
+// ============================================
+
+export const Colors = {
+  // Cores Primárias (Azul Serenity -> #00D2FF)
+  primary: '#00D2FF',        // Azul Serenity (Gradiente Final)
+  primaryGradientStart: '#3A7BD5',
+  primaryGradientEnd: '#00D2FF',
+  primaryDark: '#2C5E9E',    // Azul mais profundo para press
+  primaryLight: '#E3F2FD',   // Azul muito claro para fundos/hover
+
+  // Cores Secundárias (Verde Água)
+  secondary: '#38E38E',      // Verde Água Vibrante
+  secondaryDark: '#2AB870',
+  secondaryLight: '#E0F7FA',
+
+  // Feedback Semântico (Suave)
+  success: '#32C787',        // Verde Médio (Positividade)
+  warning: '#FFB347',        // Laranja Suave (Atenção sem pânico)
+  error: '#FF5E5E',          // Vermelho Quente (Emergência)
+  info: '#3A7BD5',           // Azul Serenity Base
+
+  // Fundos (Leveza)
+  background: '#F6F8FA',     // Cinza-azulado claro (Fundo Geral)
+  surface: '#FFFFFF',        // Branco Puro (Cards)
+  surfaceVariant: '#F0F2F5', // Cinza muito claro (Inputs, Separadores)
+
+  // Textos (Legibilidade)
+  textPrimary: '#333333',    // Cinza Carvão (Texto Padrão)
+  textSecondary: '#666666',  // Cinza Médio (Subtítulos)
+  textTertiary: '#999999',   // Cinza Claro (Detalhes)
+  textInverted: '#FFFFFF',   // Branco (Sobre cores fortes)
+
+  // Categorias de Risco/Idade
+  gestantes: '#FF5E5E',      // Vermelho Quente (Cuidado)
+  bebe: '#FFB347',           // Laranja Suave (Delicadeza)
+  crianca: '#3A7BD5',        // Azul Serenity (Energia)
+  adolescente: '#9370DB',    // Roxo (Modernidade)
+  adulto: '#38E38E',         // Verde Água (Equilíbrio)
+  idoso: '#DAA520',          // Dourado (Sabedoria/Atenção)
+  pcd: '#20B2AA',            // Turquesa (Acessibilidade)
+  pet: '#F4A460',            // Areia (Natureza)
+
+  // Utilidades
+  white: '#FFFFFF',
+  black: '#000000',
+  transparent: 'transparent',
+
+  // Sombras
+  shadow: {
+    light: 'rgba(0, 0, 0, 0.05)',
+    medium: 'rgba(0, 0, 0, 0.08)', // Mais suave (0.08)
+    dark: 'rgba(0, 0, 0, 0.15)',
+  }
+};
+
+// ============================================
+// ESPAÇAMENTOS
+// ============================================
+
+export const Spacing = {
+  xs: 4,
+  sm: 8,
+  md: 16,
+  lg: 24,
+  xl: 32,
+  xxl: 48,
+  xxxl: 64,
+};
+
+// ============================================
+// TIPOGRAFIA (Poppins)
+// ============================================
+
+export const Typography = {
+  fontFamily: {
+    regular: 'Poppins-Regular',
+    medium: 'Poppins-Medium',
+    semibold: 'Poppins-SemiBold',
+    bold: 'Poppins-Bold',
+    // Fallbacks caso a fonte não carregue
+    system: 'System',
+  },
+
+  // Tamanhos (Escala Modular)
+  sizes: {
+    xs: 14,
+    sm: 16, // Texto base (regular)
+    md: 18, // Subtítulos
+    lg: 22, // Títulos menores
+    xl: 26, // Títulos principais
+    xxl: 34,
+    xxxl: 42,
+  },
+
+  // Pesos
+  weights: {
+    regular: '400',
+    medium: '500',
+    semibold: '600',
+    bold: '700',
+  },
+
+  // Line Heights (Generoso: 1.3x a 1.5x)
+  lineHeights: {
+    tight: 1.3,
+    normal: 1.5,
+    relaxed: 1.8,
+  }
+};
+
+// ============================================
+// BORDAS E RAIOS (Arredondado Moderno)
+// ============================================
+
+export const BorderRadius = {
+  sm: 8,
+  md: 16, // Padrão aumentado para 16
+  lg: 20, // Cards maiores
+  xl: 24,
+  round: 9999,
+};
+
+// ============================================
+// SOMBRAS (Suaves & Realistas)
+// ============================================
+
+export const Shadows = {
+  none: {
+    shadowColor: 'transparent',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0,
+    shadowRadius: 0,
+    elevation: 0,
+  },
+
+  sm: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+
+  md: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08, // Opacidade reduzida para 0.08
+    shadowRadius: 12,
+    elevation: 4,
+  },
+
+  lg: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.12,
+    shadowRadius: 24,
+    elevation: 8,
+  }
+};
+
+// ============================================
+// COMPONENTES COMUNS
+// ============================================
+
+export const Components = {
+  // Card padrão
+  card: {
+    backgroundColor: Colors.surface,
+    borderRadius: BorderRadius.lg, // 20
+    padding: Spacing.md,
+    ...Shadows.md,
+  },
+
+  // Botão primário (Gradiente simulado com cor sólida por enquanto)
+  buttonPrimary: {
+    backgroundColor: Colors.primary,
+    borderRadius: BorderRadius.md,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...Shadows.sm,
+  },
+
+  buttonPrimaryText: {
+    color: Colors.white,
+    fontSize: Typography.sizes.md,
+    fontWeight: Typography.weights.semibold,
+    fontFamily: 'Poppins-SemiBold',
+  },
+
+  // Botão secundário
+  buttonSecondary: {
+    backgroundColor: Colors.surface,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+    borderColor: Colors.primaryLight,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  buttonSecondaryText: {
+    color: Colors.primary,
+    fontSize: Typography.sizes.md,
+    fontWeight: Typography.weights.medium,
+    fontFamily: 'Poppins-Medium',
+  },
+
+  // Input
+  input: {
+    backgroundColor: Colors.surfaceVariant,
+    borderRadius: BorderRadius.md,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.md,
+    fontSize: Typography.sizes.md,
+    fontFamily: 'Poppins-Regular',
+    color: Colors.textPrimary,
+  },
+
+  // Badge
+  badge: {
+    paddingVertical: Spacing.xs,
+    paddingHorizontal: Spacing.sm,
+    borderRadius: BorderRadius.round,
+  },
+
+  // Divider
+  divider: {
+    height: 1,
+    backgroundColor: Colors.surfaceVariant,
+  }
+};
+
+// ============================================
+// EXPORT DEFAULT
+// ============================================
+
+export default {
+  Colors,
+  Spacing,
+  Typography,
+  BorderRadius,
+  Shadows,
+  Components,
+};

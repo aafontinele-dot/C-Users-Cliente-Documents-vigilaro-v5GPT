@@ -1,0 +1,530 @@
+{
+  "usingCustomIcon": [
+    "AnimaisDetailScreen.js",
+    "AssistenteVozScreen.js",
+    "BrinquedosPerigososScreen.js",
+    "CompartilharAlertaScreen.js",
+    "ContatosEmergenciaScreen.js",
+    "DispositivosSegurancaScreen.js",
+    "EducacaoSegurancaScreen.js",
+    "HistoricoScreen.js",
+    "HomeScreen.BACKUP.js",
+    "IdadeDetailScreen.js",
+    "KitEmergenciaScreen.js",
+    "PerfilWizardScreen.js",
+    "PerfisScreen.js",
+    "PlanoEmergenciaScreen.js",
+    "PlanoIncendioScreen.js",
+    "PlantaDetailScreen.js",
+    "PrimeirosOcorrosScreen.js",
+    "PrimeirosSocorrosCompletosScreen.js",
+    "ProdutoDetailScreen.js",
+    "ProdutosPerigososScreen.js",
+    "RelatoriosScreen.js",
+    "RiscosFisicosScreen.js",
+    "SegurancaLazerScreen.js",
+    "SegurancaPorIdadeScreen.js",
+    "SobreScreen.js",
+    "TermosCondicoesScreen.js"
+  ],
+  "usingEmojis": [
+    "AnimaisPeconhentosScreen.js",
+    "ChecklistDetailScreen.js",
+    "ChecklistReportScreen.js",
+    "ChecklistScreen.js",
+    "ConceitoDetailScreen.js",
+    "DispositivoDetailScreen.js",
+    "HomeCompletaScreen.js",
+    "HomeScreen.js",
+    "ModoEmergenciaScreen.js",
+    "PerfilBriefingScreen.js",
+    "PerfilDashboardScreen.js",
+    "PerfilFormScreen.js",
+    "PerfilViewScreen.js",
+    "PlantasToxicasScreen.js",
+    "ScannerScreen.js",
+    "VisaoGeralScreen.js"
+  ],
+  "noIcons": [
+    "EmergenciaScreen.js",
+    "SplashScreen.js",
+    "TesteIconesScreen.js"
+  ],
+  "details": {
+    "AnimaisDetailScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "📋",
+        "☠️",
+        "🚨",
+        "⚠️",
+        "⚡",
+        "🛡️",
+        "✅",
+        "❌",
+        "🔍",
+        "🏥"
+      ],
+      "status": "ok"
+    },
+    "AnimaisPeconhentosScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🐍"
+      ],
+      "status": "needs-update"
+    },
+    "AssistenteVozScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🏠",
+        "⚡"
+      ],
+      "status": "ok"
+    },
+    "BrinquedosPerigososScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "⚠️",
+        "👶",
+        "✅",
+        "→"
+      ],
+      "status": "ok"
+    },
+    "ChecklistDetailScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🏠"
+      ],
+      "status": "needs-update"
+    },
+    "ChecklistReportScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "📋",
+        "⚠️",
+        "📤",
+        "✅",
+        "❌",
+        "🎯"
+      ],
+      "status": "needs-update"
+    },
+    "ChecklistScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🔍"
+      ],
+      "status": "needs-update"
+    },
+    "CompartilharAlertaScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🚨",
+        "⚠️",
+        "⚡",
+        "ℹ️"
+      ],
+      "status": "ok"
+    },
+    "ConceitoDetailScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "✅",
+        "🔍",
+        "🎯"
+      ],
+      "status": "needs-update"
+    },
+    "ContatosEmergenciaScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "📋",
+        "➕",
+        "✏️",
+        "📞"
+      ],
+      "status": "ok"
+    },
+    "DispositivoDetailScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "⚠️",
+        "✅",
+        "🎯",
+        "🔧"
+      ],
+      "status": "needs-update"
+    },
+    "DispositivosSegurancaScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "📋",
+        "🚨",
+        "⚠️",
+        "🛡️"
+      ],
+      "status": "ok"
+    },
+    "EducacaoSegurancaScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🏠",
+        "⚠️",
+        "👶",
+        "📚",
+        "🛡️",
+        "🔍",
+        "🎯",
+        "→"
+      ],
+      "status": "ok"
+    },
+    "EmergenciaScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [],
+      "status": "no-icons"
+    },
+    "HistoricoScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [],
+      "status": "ok"
+    },
+    "HomeCompletaScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🏠",
+        "🚨",
+        "⚠️",
+        "👶",
+        "✅",
+        "👤",
+        "🔧",
+        "→"
+      ],
+      "status": "needs-update"
+    },
+    "HomeScreen.BACKUP.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🎯"
+      ],
+      "status": "ok"
+    },
+    "HomeScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🏠",
+        "🛡️",
+        "⚙️",
+        "🏥",
+        "👤"
+      ],
+      "status": "needs-update"
+    },
+    "IdadeDetailScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [],
+      "status": "ok"
+    },
+    "KitEmergenciaScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "👶",
+        "🗑️",
+        "🏥",
+        "🔧"
+      ],
+      "status": "ok"
+    },
+    "ModoEmergenciaScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🏠",
+        "⚠️",
+        "🏥",
+        "📞"
+      ],
+      "status": "needs-update"
+    },
+    "PerfilBriefingScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🏠",
+        "☠️",
+        "🚨",
+        "⚠️",
+        "⚡",
+        "👶",
+        "📚",
+        "🛡️",
+        "✅",
+        "→"
+      ],
+      "status": "needs-update"
+    },
+    "PerfilDashboardScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🧴",
+        "⚠️",
+        "⚡",
+        "🛡️",
+        "✅",
+        "✏️",
+        "ℹ️",
+        "🏥",
+        "👤"
+      ],
+      "status": "needs-update"
+    },
+    "PerfilFormScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "👶",
+        "➕",
+        "✏️",
+        "👤"
+      ],
+      "status": "needs-update"
+    },
+    "PerfilViewScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🏠",
+        "⚡",
+        "👶",
+        "✏️",
+        "🎯",
+        "👤"
+      ],
+      "status": "needs-update"
+    },
+    "PerfilWizardScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🎓",
+        "→"
+      ],
+      "status": "ok"
+    },
+    "PerfisScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "⚠️",
+        "➕",
+        "👤"
+      ],
+      "status": "ok"
+    },
+    "PlanoEmergenciaScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🚑",
+        "🚨",
+        "⚡",
+        "🚒",
+        "🚓",
+        "📞"
+      ],
+      "status": "ok"
+    },
+    "PlanoIncendioScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🚑",
+        "🚒",
+        "→"
+      ],
+      "status": "ok"
+    },
+    "PlantaDetailScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "📋",
+        "🛡️",
+        "✅",
+        "❌",
+        "🔍",
+        "🏥",
+        "👤"
+      ],
+      "status": "ok"
+    },
+    "PlantasToxicasScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🌿"
+      ],
+      "status": "needs-update"
+    },
+    "PrimeirosOcorrosScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "📋",
+        "⚠️",
+        "⚡"
+      ],
+      "status": "ok"
+    },
+    "PrimeirosSocorrosCompletosScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "📋",
+        "⚠️",
+        "⚡"
+      ],
+      "status": "ok"
+    },
+    "ProdutoDetailScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "📋",
+        "⚠️",
+        "🛡️",
+        "✅",
+        "❌",
+        "🏥"
+      ],
+      "status": "ok"
+    },
+    "ProdutosPerigososScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "☠️",
+        "🧴",
+        "⚠️"
+      ],
+      "status": "ok"
+    },
+    "RelatoriosScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [],
+      "status": "ok"
+    },
+    "RiscosFisicosScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🚑",
+        "🚨",
+        "⚡",
+        "🛡️",
+        "🏥",
+        "🚒",
+        "→"
+      ],
+      "status": "ok"
+    },
+    "ScannerScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🔍"
+      ],
+      "status": "needs-update"
+    },
+    "SegurancaLazerScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🚑",
+        "🚒",
+        "→"
+      ],
+      "status": "ok"
+    },
+    "SegurancaPorIdadeScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "⚠️",
+        "👶"
+      ],
+      "status": "ok"
+    },
+    "SobreScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🛡️",
+        "📱",
+        "✅",
+        "📞",
+        "🎯",
+        "👤"
+      ],
+      "status": "ok"
+    },
+    "SplashScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [],
+      "status": "no-icons"
+    },
+    "TermosCondicoesScreen.js": {
+      "hasCustomIcon": true,
+      "hasCustomIconImport": true,
+      "emojis": [
+        "🎯"
+      ],
+      "status": "ok"
+    },
+    "TesteIconesScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [],
+      "status": "no-icons"
+    },
+    "VisaoGeralScreen.js": {
+      "hasCustomIcon": false,
+      "hasCustomIconImport": false,
+      "emojis": [
+        "🏠",
+        "📋",
+        "🚨",
+        "👶",
+        "📱",
+        "🎯"
+      ],
+      "status": "needs-update"
+    }
+  }
+}

@@ -1,0 +1,175 @@
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import CustomIcon from '../components/CustomIcon';
+
+// EXEMPLO 1: Substituir Ionicons por CustomIcon
+// ANTES:
+// import { Ionicons } from '@expo/vector-icons';
+// <Ionicons name="home" size={24} color="#666" />
+
+// DEPOIS:
+// import CustomIcon from '../components/CustomIcon';
+// <CustomIcon name="home" size={24} color="#666" />
+
+export default function ExemploUsoIcones() {
+  return (
+    <View style={styles.container}>
+      
+      {/* Ícones de Navegação */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Navegação</Text>
+        <View style={styles.iconRow}>
+          <CustomIcon name="home" size={32} color="#4CAF50" />
+          <CustomIcon name="emergencia" size={32} color="#F44336" />
+          <CustomIcon name="checklists" size={32} color="#2196F3" />
+          <CustomIcon name="educacao" size={32} color="#FF9800" />
+          <CustomIcon name="perfil" size={32} color="#9C27B0" />
+        </View>
+      </View>
+
+      {/* Ícones de Ações */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Ações</Text>
+        <View style={styles.iconRow}>
+          <CustomIcon name="buscar" size={28} color="#666" />
+          <CustomIcon name="adicionar" size={28} color="#4CAF50" />
+          <CustomIcon name="editar" size={28} color="#2196F3" />
+          <CustomIcon name="excluir" size={28} color="#F44336" />
+          <CustomIcon name="compartilhar" size={28} color="#FF9800" />
+        </View>
+      </View>
+
+      {/* Ícones de Status */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Status</Text>
+        <View style={styles.iconRow}>
+          <CustomIcon name="sucesso" size={28} color="#4CAF50" />
+          <CustomIcon name="erro" size={28} color="#F44336" />
+          <CustomIcon name="aviso" size={28} color="#FF9800" />
+          <CustomIcon name="info" size={28} color="#2196F3" />
+          <CustomIcon name="carregando" size={28} color="#666" />
+        </View>
+      </View>
+
+      {/* Ícones de Emergência */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Emergência</Text>
+        <View style={styles.iconRow}>
+          <CustomIcon name="ambulancia" size={32} color="#F44336" />
+          <CustomIcon name="bombeiro" size={32} color="#FF5722" />
+          <CustomIcon name="policia" size={32} color="#2196F3" />
+          <CustomIcon name="hospital" size={32} color="#F44336" />
+          <CustomIcon name="telefone-emergencia" size={32} color="#E91E63" />
+        </View>
+      </View>
+
+      {/* Ícones de Perfil */}
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Perfis</Text>
+        <View style={styles.iconRow}>
+          <CustomIcon name="bebe" size={28} color="#FF9800" />
+          <CustomIcon name="crianca" size={28} color="#4CAF50" />
+          <CustomIcon name="adolescente" size={28} color="#2196F3" />
+          <CustomIcon name="adulto" size={28} color="#9C27B0" />
+          <CustomIcon name="idoso" size={28} color="#795548" />
+          <CustomIcon name="pcd" size={28} color="#00BCD4" />
+          <CustomIcon name="pet" size={28} color="#FF5722" />
+        </View>
+      </View>
+
+      {/* Exemplo de botão com ícone customizado */}
+      <TouchableOpacity style={styles.button}>
+        <CustomIcon name="alerta" size={20} color="#fff" />
+        <Text style={styles.buttonText}>Botão com Ícone Custom</Text>
+      </TouchableOpacity>
+
+      {/* Card com ícone */}
+      <View style={styles.card}>
+        <View style={styles.cardIconContainer}>
+          <CustomIcon name="primeiros-socorros" size={48} color="#F44336" />
+        </View>
+        <View style={styles.cardContent}>
+          <Text style={styles.cardTitle}>Primeiros Socorros</Text>
+          <Text style={styles.cardText}>
+            Aprenda procedimentos básicos de primeiros socorros
+          </Text>
+        </View>
+      </View>
+
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: '#f5f5f5',
+  },
+  section: {
+    marginBottom: 30,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 15,
+    color: '#333',
+  },
+  iconRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 12,
+    elevation: 2,
+  },
+  button: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F44336',
+    paddingVertical: 15,
+    paddingHorizontal: 25,
+    borderRadius: 12,
+    marginTop: 20,
+    elevation: 3,
+  },
+  buttonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginLeft: 10,
+  },
+  card: {
+    flexDirection: 'row',
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 12,
+    marginTop: 20,
+    elevation: 2,
+  },
+  cardIconContainer: {
+    width: 60,
+    height: 60,
+    borderRadius: 12,
+    backgroundColor: '#FFEBEE',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 15,
+  },
+  cardContent: {
+    flex: 1,
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 5,
+  },
+  cardText: {
+    fontSize: 14,
+    color: '#666',
+    lineHeight: 20,
+  },
+});

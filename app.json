@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "Vigilaro Care",
+    "slug": "vigilaro-care",
+    "version": "1.0.0",
+    "icon": "./assets/splash_logo.png",
+    "splash": {
+      "image": "./assets/splash_logo.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#FFFFFF"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/splash_logo.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "package": "com.agnaldoaf.vigilarocare",
+      "navigationBar": {
+        "visible": true,
+        "backgroundColor": "#FFFFFF",
+        "barStyle": "dark-content"
+      }
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8fb7082c-e449-4925-a75e-2f255820b25a"
+      }
+    }
+  }
+}

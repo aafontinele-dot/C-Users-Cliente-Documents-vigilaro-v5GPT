@@ -1,0 +1,146 @@
+// components/PerfilForm.js
+import React, { useState } from "react";
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Image } from "react-native";
+import * as ImagePicker from "expo-image-picker";
+
+const tiposPerfil = [
+  { id: "bebe", label: "Bebê", emoji: "👶" },
+  { id: "crianca", label: "Criança", emoji: "🧒" },
+  { id: "adulto", label: "Adulto", emoji: "👤" },
+  { id: "pet", label: "Pet", emoji: "🐾" },
+];
+
+export default function PerfilForm({ initialValues, onSave, onDelete }) {
+  const [perfil, setPerfil] = useState(initialValues);
+
+  const escolherFoto = async () => {
+    let result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      quality: 0.5,
+    });
+    if (!result.canceled) {
+      setPerfil({ ...perfil, avatar: result.assets[0].uri });
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      
+      {/* Foto ou Emoji */}
+      <TouchableOpacity style={styles.avatarContainer} onPress={escolherFoto}>
+        {perfil.avatar ? (
+          <Image source={{ uri: perfil.avatar }} style={styles.avatar} />
+        ) : (
+          <Text style={styles.avatarEmoji}>{perfil.emoji || "🙂"}</Text>
+        )}
+      </TouchableOpacity>
+
+      {/* Nome */}
+      <TextInput
+        placeholder="Nome"
+        value={perfil.nome}
+        onChangeText={(t) => setPerfil({ ...perfil, nome: t })}
+        style={styles.input}
+      />
+
+      {/* Tipo */}
+      <Text style={styles.label}>Tipo:</Text>
+      <View style={styles.tipoContainer}>
+        {tiposPerfil.map((t) => (
+          <TouchableOpacity
+            key={t.id}
+            style={[
+              styles.tipoOption,
+              perfil.tipo === t.id && styles.tipoAtivo,
+            ]}
+            onPress={() => setPerfil({ ...perfil, tipo: t.id, emoji: t.emoji })}
+          >
+            <Text style={styles.tipoEmoji}>{t.emoji}</Text>
+            <Text style={styles.tipoLabel}>{t.label}</Text>
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      {/* Campos condicionais */}
+      {perfil.tipo === "adulto" && (
+        <TextInput
+          placeholder="Idade (opcional)"
+          keyboardType="numeric"
+          value={perfil.idade?.toString() || ""}
+          onChangeText={(t) => setPerfil({ ...perfil, idade: parseInt(t) || null })}
+          style={styles.input}
+        />
+      )}
+
+      {perfil.tipo === "pet" && (
+        <TextInput
+          placeholder="Tipo do animal (ex: gato, cachorro)"
+          value={perfil.animal || ""}
+          onChangeText={(t) => setPerfil({ ...perfil, animal: t })}
+          style={styles.input}
+        />
+      )}
+
+      {/* Botões */}
+      <TouchableOpacity style={styles.saveButton} onPress={() => onSave(perfil)}>
+        <Text style={styles.saveText}>Salvar</Text>
+      </TouchableOpacity>
+
+      {onDelete && (
+        <TouchableOpacity style={styles.deleteButton} onPress={onDelete}>
+          <Text style={styles.deleteText}>Apagar perfil</Text>
+        </TouchableOpacity>
+      )}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { padding: 20 },
+  avatarContainer: {
+    alignSelf: "center",
+    marginBottom: 20,
+  },
+  avatarEmoji: {
+    fontSize: 60,
+  },
+  avatar: {
+    width: 80,
+    height: 80,
+    borderRadius: 50,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    padding: 12,
+    borderRadius: 10,
+    marginVertical: 8,
+  },
+  label: { fontWeight: "bold", marginTop: 10 },
+  tipoContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginVertical: 12,
+  },
+  tipoOption: {
+    alignItems: "center",
+    padding: 10,
+    borderRadius: 10,
+  },
+  tipoAtivo: {
+    backgroundColor: "#e3f2fd",
+    borderWidth: 1,
+    borderColor: "#2196f3",
+  },
+  tipoEmoji: { fontSize: 28 },
+  tipoLabel: { fontSize: 12 },
+  saveButton: {
+    backgroundColor: "#2196f3",
+    padding: 14,
+    borderRadius: 12,
+    marginTop: 20,
+  },
+  saveText: { textAlign: "center", color: "white", fontWeight: "bold" },
+  deleteButton: { marginTop: 12 },
+  deleteText: { textAlign: "center", color: "red" },
+});

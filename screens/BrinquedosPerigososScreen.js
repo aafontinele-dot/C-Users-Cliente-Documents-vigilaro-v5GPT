@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../utils/ThemeContext';
@@ -128,7 +128,7 @@ export default function BrinquedosPerigososScreen({ navigation }) {
 
   if (!categoriaSelecionada) {
     return (
-      <View style={[s.container, {backgroundColor: theme.background}]}>
+      <View style={[s.container, { backgroundColor: theme.background }]}>
         <LinearGradient colors={['#FFC107', '#FFD54F']} style={s.header}>
           <TouchableOpacity style={s.backBtn} onPress={() => navigation.goBack()}>
             <Text style={s.backText}>Voltar</Text>
@@ -139,28 +139,28 @@ export default function BrinquedosPerigososScreen({ navigation }) {
         </LinearGradient>
 
         <ScrollView style={s.content}>
-          
-          <View style={[s.alertCard, {backgroundColor: theme.danger}]}>
+
+          <View style={[s.alertCard, { backgroundColor: theme.danger }]}>
             <CustomIcon name="alerta" size={48} color="#FF9800" />
             <Text style={s.alertText}>
               Brinquedos inadequados são uma das principais causas de acidentes com crianças. Escolha com atenção!
             </Text>
           </View>
 
-          <Text style={[s.sectionTitle, {color: theme.textPrimary}]}>Por Faixa Etária:</Text>
+          <Text style={[s.sectionTitle, { color: theme.textPrimary }]}>Por Faixa Etária:</Text>
 
           {categorias.map(cat => (
             <TouchableOpacity
               key={cat.id}
-              style={[s.categoriaCard, {backgroundColor: theme.cardBackground}]}
+              style={[s.categoriaCard, { backgroundColor: theme.cardBackground }]}
               onPress={() => setCategoriaSelecionada(cat)}
             >
-              <View style={[s.categoriaIconBox, {backgroundColor: cat.cor + '20'}]}>
+              <View style={[s.categoriaIconBox, { backgroundColor: cat.cor + '20' }]}>
                 <Text style={s.categoriaEmoji}>{cat.emoji}</Text>
               </View>
               <View style={s.categoriaInfo}>
-                <Text style={[s.categoriaNome, {color: theme.textPrimary}]}>{cat.nome}</Text>
-                <Text style={[s.categoriaDicas, {color: theme.textSecondary}]}>
+                <Text style={[s.categoriaNome, { color: theme.textPrimary }]}>{cat.nome}</Text>
+                <Text style={[s.categoriaDicas, { color: theme.textSecondary }]}>
                   {cat.dicas.length} orientações
                 </Text>
               </View>
@@ -168,37 +168,37 @@ export default function BrinquedosPerigososScreen({ navigation }) {
             </TouchableOpacity>
           ))}
 
-          <View style={[s.secaoCard, {backgroundColor: theme.cardBackground}]}>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <View style={[s.secaoCard, { backgroundColor: theme.cardBackground }]}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <CustomIcon name="alerta" size={20} />
-              <Text style={[s.secaoTitulo, {color: theme.danger}]}> Riscos Gerais</Text>
+              <Text style={[s.secaoTitulo, { color: theme.danger }]}> Riscos Gerais</Text>
             </View>
             {riscosGerais.map((risco, idx) => (
               <View key={idx} style={s.itemRow}>
-                <Text style={[s.bullet, {color: theme.danger}]}>•</Text>
-                <Text style={[s.itemTexto, {color: theme.textSecondary}]}>{risco}</Text>
+                <Text style={[s.bullet, { color: theme.danger }]}>•</Text>
+                <Text style={[s.itemTexto, { color: theme.textSecondary }]}>{risco}</Text>
               </View>
             ))}
           </View>
 
-          <View style={[s.secaoCard, {backgroundColor: theme.cardBackground}]}>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <View style={[s.secaoCard, { backgroundColor: theme.cardBackground }]}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <CustomIcon name="check" size={20} />
-              <Text style={[s.secaoTitulo, {color: theme.success}]}> Como Verificar Segurança</Text>
+              <Text style={[s.secaoTitulo, { color: theme.success }]}> Como Verificar Segurança</Text>
             </View>
             {comoVerificar.map((item, idx) => (
               <View key={idx} style={s.itemRow}>
-                <Text style={[s.bullet, {color: theme.success}]}>•</Text>
-                <Text style={[s.itemTexto, {color: theme.textSecondary}]}>{item}</Text>
+                <Text style={[s.bullet, { color: theme.success }]}>•</Text>
+                <Text style={[s.itemTexto, { color: theme.textSecondary }]}>{item}</Text>
               </View>
             ))}
           </View>
 
-          <View style={[s.inmetroBo, {backgroundColor: theme.prioridadeBg, borderLeftColor: theme.primary}]}>
+          <View style={[s.inmetroBo, { backgroundColor: theme.prioridadeBg, borderLeftColor: theme.primary }]}>
             <Text style={s.inmetroIcon}>🏷️</Text>
             <View style={s.inmetroContent}>
-              <Text style={[s.inmetroTitle, {color: theme.primary}]}>Selo do Inmetro</Text>
-              <Text style={[s.inmetroText, {color: theme.textSecondary}]}>
+              <Text style={[s.inmetroTitle, { color: theme.primary }]}>Selo do Inmetro</Text>
+              <Text style={[s.inmetroText, { color: theme.textSecondary }]}>
                 OBRIGATÓRIO em brinquedos no Brasil!{'\n'}
                 Garante testes de segurança.{'\n'}
                 SEM selo = ILEGAL = PERIGO
@@ -212,10 +212,10 @@ export default function BrinquedosPerigososScreen({ navigation }) {
   }
 
   return (
-    <View style={[s.container, {backgroundColor: theme.background}]}>
-      <LinearGradient colors={[categoriaSelecionada.cor, categoriaSelecionada.cor + 'DD']} style={s.header}>
+    <View style={[s.container, { backgroundColor: theme.background }]}>
+      <LinearGradient colors={[categoriaSelecionada.cor || '#6366F1', (categoriaSelecionada.cor || '#6366F1') + 'DD']} style={s.header}>
         <TouchableOpacity style={s.backBtn} onPress={() => setCategoriaSelecionada(null)}>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <CustomIcon name="voltar" size={20} />
             <Text style={s.backText}> Voltar</Text>
           </View>
@@ -227,19 +227,19 @@ export default function BrinquedosPerigososScreen({ navigation }) {
 
       <ScrollView style={s.content}>
         {categoriaSelecionada.dicas.map((dica, idx) => (
-          <View key={idx} style={[s.dicaCard, {backgroundColor: theme.cardBackground}]}>
-            <View style={[s.dicaNumero, {backgroundColor: categoriaSelecionada.cor}]}>
+          <View key={idx} style={[s.dicaCard, { backgroundColor: theme.cardBackground }]}>
+            <View style={[s.dicaNumero, { backgroundColor: categoriaSelecionada.cor }]}>
               <Text style={s.dicaNumeroTexto}>{idx + 1}</Text>
             </View>
-            <Text style={[s.dicaTexto, {color: theme.textPrimary}]}>{dica}</Text>
+            <Text style={[s.dicaTexto, { color: theme.textPrimary }]}>{dica}</Text>
           </View>
         ))}
 
-        <View style={[s.avisoBox, {backgroundColor: theme.lembreteBg, borderColor: theme.lembreteBorder}]}>
+        <View style={[s.avisoBox, { backgroundColor: theme.lembreteBg, borderColor: theme.lembreteBorder }]}>
           <Text style={s.avisoIcon}>💡</Text>
           <View style={s.avisoContent}>
-            <Text style={[s.avisoTitle, {color: theme.badgeWarningText}]}>Dica Importante</Text>
-            <Text style={[s.avisoTexto, {color: theme.textSecondary}]}>
+            <Text style={[s.avisoTitle, { color: theme.badgeWarningText }]}>Dica Importante</Text>
+            <Text style={[s.avisoTexto, { color: theme.textSecondary }]}>
               SEMPRE supervisione crianças brincando, independente da idade. A indicação etária é um guia, mas não substitui a vigilância.
             </Text>
           </View>
@@ -250,50 +250,51 @@ export default function BrinquedosPerigososScreen({ navigation }) {
 }
 
 const s = StyleSheet.create({
-  container: {flex: 1},
-  header: {paddingTop: 60, paddingBottom: 30, alignItems: 'center', paddingHorizontal: 20},
-  backBtn: {alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.3)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, marginBottom: 15},
-  backText: {color: '#fff', fontSize: 14, fontWeight: 'bold'},
-  headerEmoji: {fontSize: 64, marginBottom: 15},
-  title: {fontSize: 28, fontWeight: 'bold', color: '#fff', marginBottom: 5, textAlign: 'center'},
-  subtitle: {fontSize: 14, color: '#fff', opacity: 0.9},
-  
-  content: {flex: 1, padding: 20},
-  
-  alertCard: {padding: 20, borderRadius: 12, marginBottom: 20, flexDirection: 'row', alignItems: 'center', elevation: 4},
-  alertIcon: {fontSize: 32, marginRight: 15, color: '#fff'},
-  alertText: {flex: 1, fontSize: 14, color: '#fff', lineHeight: 22, fontWeight: 'bold'},
-  
-  sectionTitle: {fontSize: 18, fontWeight: 'bold', marginBottom: 15},
-  
-  categoriaCard: {flexDirection: 'row', padding: 18, borderRadius: 12, marginBottom: 12, elevation: 2, alignItems: 'center'},
-  categoriaIconBox: {width: 60, height: 60, borderRadius: 30, justifyContent: 'center', alignItems: 'center', marginRight: 15},
-  categoriaEmoji: {fontSize: 32},
-  categoriaInfo: {flex: 1},
-  categoriaNome: {fontSize: 16, fontWeight: 'bold', marginBottom: 4},
-  categoriaDicas: {fontSize: 13},
-  categoriaSeta: {fontSize: 24, fontWeight: 'bold'},
-  
-  secaoCard: {padding: 20, borderRadius: 12, marginBottom: 20, elevation: 2},
-  secaoTitulo: {fontSize: 18, fontWeight: 'bold', marginBottom: 15},
-  itemRow: {flexDirection: 'row', marginBottom: 10, alignItems: 'flex-start'},
-  bullet: {fontSize: 20, marginRight: 10, marginTop: -2},
-  itemTexto: {flex: 1, fontSize: 14, lineHeight: 22},
-  
-  inmetroBo: {flexDirection: 'row', padding: 20, borderRadius: 12, marginBottom: 30, borderLeftWidth: 4},
-  inmetroIcon: {fontSize: 32, marginRight: 15},
-  inmetroContent: {flex: 1},
-  inmetroTitle: {fontSize: 16, fontWeight: 'bold', marginBottom: 10},
-  inmetroText: {fontSize: 14, lineHeight: 22},
-  
-  dicaCard: {flexDirection: 'row', padding: 16, borderRadius: 12, marginBottom: 12, elevation: 2, alignItems: 'flex-start'},
-  dicaNumero: {width: 32, height: 32, borderRadius: 16, justifyContent: 'center', alignItems: 'center', marginRight: 12, marginTop: 2},
-  dicaNumeroTexto: {color: '#fff', fontSize: 16, fontWeight: 'bold'},
-  dicaTexto: {flex: 1, fontSize: 14, lineHeight: 22},
-  
-  avisoBox: {padding: 18, borderRadius: 12, marginTop: 20, marginBottom: 30, borderWidth: 2, flexDirection: 'row'},
-  avisoIcon: {fontSize: 28, marginRight: 12},
-  avisoContent: {flex: 1},
-  avisoTitle: {fontSize: 15, fontWeight: 'bold', marginBottom: 8},
-  avisoTexto: {fontSize: 13, lineHeight: 20}
+  container: { flex: 1 },
+  header: { paddingTop: 60, paddingBottom: 30, alignItems: 'center', paddingHorizontal: 20 },
+  backBtn: { alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.3)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, marginBottom: 15 },
+  backText: { color: '#FFFFFF', fontSize: 14, fontWeight: 'bold' },
+  headerEmoji: { fontSize: 64, marginBottom: 15 },
+  title: { fontSize: 28, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 5, textAlign: 'center' },
+  subtitle: { fontSize: 14, color: '#FFFFFF', opacity: 0.9 },
+
+  content: { flex: 1, padding: 20 },
+
+  alertCard: { padding: 20, borderRadius: 12, marginBottom: 20, flexDirection: 'row', alignItems: 'center', elevation: 4 },
+  alertIcon: { fontSize: 32, marginRight: 15, color: '#FFFFFF' },
+  alertText: { flex: 1, fontSize: 14, color: '#FFFFFF', lineHeight: 22, fontWeight: 'bold' },
+
+  sectionTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 15 },
+
+  categoriaCard: { flexDirection: 'row', padding: 18, borderRadius: 12, marginBottom: 12, elevation: 2, alignItems: 'center' },
+  categoriaIconBox: { width: 60, height: 60, borderRadius: 30, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
+  categoriaEmoji: { fontSize: 32 },
+  categoriaInfo: { flex: 1 },
+  categoriaNome: { fontSize: 16, fontWeight: 'bold', marginBottom: 4 },
+  categoriaDicas: { fontSize: 13 },
+  categoriaSeta: { fontSize: 24, fontWeight: 'bold' },
+
+  secaoCard: { padding: 20, borderRadius: 12, marginBottom: 20, elevation: 2 },
+  secaoTitulo: { fontSize: 18, fontWeight: 'bold', marginBottom: 15 },
+  itemRow: { flexDirection: 'row', marginBottom: 10, alignItems: 'flex-start' },
+  bullet: { fontSize: 20, marginRight: 10, marginTop: -2 },
+  itemTexto: { flex: 1, fontSize: 14, lineHeight: 22 },
+
+  inmetroBo: { flexDirection: 'row', padding: 20, borderRadius: 12, marginBottom: 30, borderLeftWidth: 4 },
+  inmetroIcon: { fontSize: 32, marginRight: 15 },
+  inmetroContent: { flex: 1 },
+  inmetroTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 10 },
+  inmetroText: { fontSize: 14, lineHeight: 22 },
+
+  dicaCard: { flexDirection: 'row', padding: 16, borderRadius: 12, marginBottom: 12, elevation: 2, alignItems: 'flex-start' },
+  dicaNumero: { width: 32, height: 32, borderRadius: 16, justifyContent: 'center', alignItems: 'center', marginRight: 12, marginTop: 2 },
+  dicaNumeroTexto: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
+  dicaTexto: { flex: 1, fontSize: 14, lineHeight: 22 },
+
+  avisoBox: { padding: 18, borderRadius: 12, marginTop: 20, marginBottom: 30, borderWidth: 2, flexDirection: 'row' },
+  avisoIcon: { fontSize: 28, marginRight: 12 },
+  avisoContent: { flex: 1 },
+  avisoTitle: { fontSize: 15, fontWeight: 'bold', marginBottom: 8 },
+  avisoTexto: { fontSize: 13, lineHeight: 20 }
 });
+

@@ -63,7 +63,7 @@ export default function RelatoriosScreen({ navigation }) {
       { id: 2, nome: 'Sala', totalItens: 12 },
       { id: 3, nome: 'Quarto', totalItens: 13 },
       { id: 4, nome: 'Banheiro', totalItens: 12 },
-      { id: 5, nome: 'Ãrea Externa', totalItens: 13 },
+      { id: 5, nome: 'Área Externa', totalItens: 13 },
     ];
 
     let totalItens = 0;
@@ -91,10 +91,10 @@ export default function RelatoriosScreen({ navigation }) {
   const getNivelSeguranca = () => {
     const media = (stats.checklists.progresso + stats.kitEmergencia.progresso) / 2;
     
-    if (media >= 80) return { nivel: 'Excelente', emoji: 'ðŸŸ¢', cor: '#4CAF50' };
-    if (media >= 60) return { nivel: 'Bom', emoji: 'ðŸŸ¡', cor: '#8BC34A' };
-    if (media >= 40) return { nivel: 'Regular', emoji: 'ðŸŸ ', cor: '#FF9800' };
-    return { nivel: 'CrÃ­tico', emoji: 'ðŸ”´', cor: '#F44336' };
+    if (media >= 80) return { nivel: 'Excelente', emoji: '??', cor: '#4CAF50' };
+    if (media >= 60) return { nivel: 'Bom', emoji: '??', cor: '#8BC34A' };
+    if (media >= 40) return { nivel: 'Regular', emoji: '??', cor: '#FF9800' };
+    return { nivel: 'Crítico', emoji: '??', cor: '#F44336' };
   };
 
   const nivelSeguranca = getNivelSeguranca();
@@ -104,24 +104,24 @@ export default function RelatoriosScreen({ navigation }) {
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>ðŸ“Š RelatÃ³rios AvanÃ§ados</Text>
+          <Text style={styles.headerTitle}>?? Relatórios Avançados</Text>
           <Text style={styles.headerSubtitle}>
-            VisÃ£o completa da seguranÃ§a da sua casa
+            Visão completa da segurança da sua casa
           </Text>
         </View>
 
-        {/* NÃ­vel de SeguranÃ§a Geral */}
+        {/* Nível de Segurança Geral */}
         <View style={[styles.nivelCard, { borderColor: nivelSeguranca.cor }]}>
           <Text style={styles.nivelEmoji}>{nivelSeguranca.emoji}</Text>
           <View style={styles.nivelInfo}>
-            <Text style={styles.nivelLabel}>NÃ­vel de SeguranÃ§a Geral</Text>
+            <Text style={styles.nivelLabel}>Nível de Segurança Geral</Text>
             <Text style={[styles.nivelTexto, { color: nivelSeguranca.cor }]}>
               {nivelSeguranca.nivel}
             </Text>
           </View>
         </View>
 
-        {/* Cards de EstatÃ­sticas */}
+        {/* Cards de Estatísticas */}
         <View style={styles.statsGrid}>
           {/* Checklists */}
           <TouchableOpacity
@@ -130,7 +130,7 @@ export default function RelatoriosScreen({ navigation }) {
             activeOpacity={0.7}
           >
             <View style={styles.statHeader}>
-              <CustomIcon name="check" size={48} color="#4CAF50" />
+              <CustomIcon name="check" size={48} color="Colors.success" />
               <Text style={styles.statTitulo}>Checklists</Text>
             </View>
             <View style={styles.statContent}>
@@ -153,15 +153,15 @@ export default function RelatoriosScreen({ navigation }) {
             </View>
           </TouchableOpacity>
 
-          {/* Kit de EmergÃªncia */}
+          {/* Kit de Emergência */}
           <TouchableOpacity
             style={styles.statCard}
             onPress={() => navigation.navigate('KitEmergencia')}
             activeOpacity={0.7}
           >
             <View style={styles.statHeader}>
-              <Text style={styles.statEmoji}>ðŸŽ’</Text>
-              <Text style={styles.statTitulo}>Kit EmergÃªncia</Text>
+              <Text style={styles.statEmoji}>??</Text>
+              <Text style={styles.statTitulo}>Kit Emergência</Text>
             </View>
             <View style={styles.statContent}>
               <Text style={styles.statNumero}>{stats.kitEmergencia.progresso}%</Text>
@@ -190,7 +190,7 @@ export default function RelatoriosScreen({ navigation }) {
             activeOpacity={0.7}
           >
             <View style={styles.statHeader}>
-              <Text style={styles.statEmoji}>ðŸ‘¥</Text>
+              <Text style={styles.statEmoji}>??</Text>
               <Text style={styles.statTitulo}>Perfis</Text>
             </View>
             <View style={styles.statContent}>
@@ -203,10 +203,10 @@ export default function RelatoriosScreen({ navigation }) {
             </View>
           </TouchableOpacity>
 
-          {/* Contatos de EmergÃªncia */}
+          {/* Contatos de Emergência */}
           <TouchableOpacity
             style={styles.statCard}
-            onPress={() => navigation.navigate('ContatosEmergencia')}
+            onPress={() => navigation.navigate('UrgentContacts')}
             activeOpacity={0.7}
           >
             <View style={styles.statHeader}>
@@ -224,9 +224,9 @@ export default function RelatoriosScreen({ navigation }) {
           </TouchableOpacity>
         </View>
 
-        {/* RecomendaÃ§Ãµes */}
+        {/* Recomendações */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>ðŸ’¡ RecomendaÃ§Ãµes</Text>
+          <Text style={styles.sectionTitle}>?? Recomendações</Text>
           
           {stats.checklists.progresso < 100 && (
             <TouchableOpacity
@@ -239,10 +239,10 @@ export default function RelatoriosScreen({ navigation }) {
                   Complete os Checklists
                 </Text>
                 <Text style={styles.recomendacaoTexto}>
-                  VocÃª ainda tem {stats.checklists.total - stats.checklists.concluidos} itens para verificar
+                  Você ainda tem {stats.checklists.total - stats.checklists.concluidos} itens para verificar
                 </Text>
               </View>
-              <Text style={styles.recomendacaoSeta}>â€º</Text>
+              <Text style={styles.recomendacaoSeta}>›</Text>
             </TouchableOpacity>
           )}
 
@@ -251,16 +251,16 @@ export default function RelatoriosScreen({ navigation }) {
               style={styles.recomendacaoCard}
               onPress={() => navigation.navigate('KitEmergencia')}
             >
-              <Text style={styles.recomendacaoEmoji}>ðŸŽ’</Text>
+              <Text style={styles.recomendacaoEmoji}>??</Text>
               <View style={styles.recomendacaoInfo}>
                 <Text style={styles.recomendacaoTitulo}>
-                  Complete o Kit de EmergÃªncia
+                  Complete o Kit de Emergência
                 </Text>
                 <Text style={styles.recomendacaoTexto}>
                   Faltam {stats.kitEmergencia.total - stats.kitEmergencia.preparados} itens essenciais
                 </Text>
               </View>
-              <Text style={styles.recomendacaoSeta}>â€º</Text>
+              <Text style={styles.recomendacaoSeta}>›</Text>
             </TouchableOpacity>
           )}
 
@@ -269,34 +269,34 @@ export default function RelatoriosScreen({ navigation }) {
               style={styles.recomendacaoCard}
               onPress={() => navigation.navigate('Perfis')}
             >
-              <Text style={styles.recomendacaoEmoji}>ðŸ‘¥</Text>
+              <Text style={styles.recomendacaoEmoji}>??</Text>
               <View style={styles.recomendacaoInfo}>
                 <Text style={styles.recomendacaoTitulo}>
                   Cadastre Perfis Familiares
                 </Text>
                 <Text style={styles.recomendacaoTexto}>
-                  Receba recomendaÃ§Ãµes personalizadas para cada membro
+                  Receba recomendações personalizadas para cada membro
                 </Text>
               </View>
-              <Text style={styles.recomendacaoSeta}>â€º</Text>
+              <Text style={styles.recomendacaoSeta}>›</Text>
             </TouchableOpacity>
           )}
 
           {stats.contatos === 0 && (
             <TouchableOpacity
               style={styles.recomendacaoCard}
-              onPress={() => navigation.navigate('ContatosEmergencia')}
+              onPress={() => navigation.navigate('UrgentContacts')}
             >
               <CustomIcon name="telefone-emergencia" size={48} color="#E91E63" />
               <View style={styles.recomendacaoInfo}>
                 <Text style={styles.recomendacaoTitulo}>
-                  Adicione Contatos de EmergÃªncia
+                  Adicione Contatos de Emergência
                 </Text>
                 <Text style={styles.recomendacaoTexto}>
-                  Tenha acesso rÃ¡pido a pessoas importantes
+                  Tenha acesso rápido a pessoas importantes
                 </Text>
               </View>
-              <Text style={styles.recomendacaoSeta}>â€º</Text>
+              <Text style={styles.recomendacaoSeta}>›</Text>
             </TouchableOpacity>
           )}
 
@@ -305,11 +305,11 @@ export default function RelatoriosScreen({ navigation }) {
             stats.perfis > 0 &&
             stats.contatos > 0 && (
               <View style={styles.parabenCard}>
-                <Text style={styles.parabenEmoji}>ðŸŽ‰</Text>
+                <Text style={styles.parabenEmoji}>??</Text>
                 <View style={styles.parabenInfo}>
-                  <Text style={styles.parabenTitulo}>ParabÃ©ns!</Text>
+                  <Text style={styles.parabenTitulo}>Parabéns!</Text>
                   <Text style={styles.parabenTexto}>
-                    Sua casa estÃ¡ com excelente nÃ­vel de seguranÃ§a! Continue 
+                    Sua casa está com excelente nível de segurança! Continue 
                     revisando os checklists mensalmente.
                   </Text>
                 </View>
@@ -317,14 +317,14 @@ export default function RelatoriosScreen({ navigation }) {
             )}
         </View>
 
-        {/* InformaÃ§Ãµes Adicionais */}
+        {/* Informações Adicionais */}
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>ðŸ“ˆ Sobre os RelatÃ³rios</Text>
+          <Text style={styles.infoTitle}>?? Sobre os Relatórios</Text>
           <Text style={styles.infoText}>
-            â€¢ O nÃ­vel de seguranÃ§a Ã© calculado com base nos checklists e kit de emergÃªncia{'\n'}
-            â€¢ Revise seus dados mensalmente{'\n'}
-            â€¢ Atualize quando houver mudanÃ§as na casa{'\n'}
-            â€¢ Compartilhe o plano com toda famÃ­lia
+            • O nível de segurança é calculado com base nos checklists e kit de emergência{'\n'}
+            • Revise seus dados mensalmente{'\n'}
+            • Atualize quando houver mudanças na casa{'\n'}
+            • Compartilhe o plano com toda família
           </Text>
         </View>
       </ScrollView>
@@ -537,3 +537,5 @@ const getStyles = (theme) =>
       lineHeight: 22,
     },
   });
+
+

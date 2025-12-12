@@ -1,8 +1,4 @@
-/**
- * NotificacoesInteligentesScreen.js
- * Sistema de lembretes e alertas preventivos locais
- * Vigilaro Care V5
- */
+
 
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert, Switch } from 'react-native';
@@ -11,13 +7,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from "../utils/Theme";
 import { BriefingService } from "../services/BriefingService";
 
-// Deep imports to avoid side-effects (Push Token Auto Registration) that crash Expo Go SDK 53+
 import { setNotificationHandler } from 'expo-notifications/build/NotificationsHandler';
 import { scheduleNotificationAsync } from 'expo-notifications/build/scheduleNotificationAsync';
 import { cancelAllScheduledNotificationsAsync } from 'expo-notifications/build/cancelAllScheduledNotificationsAsync';
 import { requestPermissionsAsync } from 'expo-notifications/build/NotificationPermissions';
 
-// Configuração de comportamento das notificações
 setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -42,7 +36,6 @@ export default function NotificacoesInteligentesScreen({ navigation }) {
       setStatusPermissao(status === 'granted');
     } catch (error) {
       console.log("Erro ao solicitar permissão:", error);
-      // Em Expo Go, isso pode falhar silenciosamente ou lançar erro se tentar push remoto
     }
   };
 
@@ -58,7 +51,6 @@ export default function NotificacoesInteligentesScreen({ navigation }) {
         trigger: { seconds: segundos },
       });
     } catch (error) {
-      // Log removed for production
     }
   };
 
@@ -82,11 +74,9 @@ export default function NotificacoesInteligentesScreen({ navigation }) {
   const agendarRotinaInteligente = async () => {
     await cancelAllScheduledNotificationsAsync();
 
-    // 1. Lembretes Gerais (Para todos)
     await agendarLembrete('🏠 Bom dia, Família!', 'Que tal uma rápida verificação de segurança hoje?', 60 * 60 * 9); // 9h
     await agendarLembrete('🌙 Boa noite!', 'Verifique portas e gás antes de dormir.', 60 * 60 * 21); // 21h
 
-    // 2. Lembretes baseados no Briefing
     if (briefing) {
       const { caracteristicas, tipo } = briefing;
 
@@ -132,7 +122,7 @@ export default function NotificacoesInteligentesScreen({ navigation }) {
               value={notificacoesAtivas}
               onValueChange={toggleNotificacoes}
               trackColor={{ false: "#767577", true: Colors.primary }}
-              thumbColor={notificacoesAtivas ? "#fff" : "#f4f3f4"}
+              thumbColor={notificacoesAtivas ? "Colors.white" : "#f4f3f4"}
             />
           </View>
         </View>
@@ -266,3 +256,5 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily.medium,
   },
 });
+
+

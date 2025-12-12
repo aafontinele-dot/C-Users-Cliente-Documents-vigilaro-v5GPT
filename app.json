@@ -3,26 +3,37 @@
     "name": "Vigilaro Care",
     "slug": "vigilaro-care",
     "version": "1.0.0",
-    "icon": "./assets/splash_logo.png",
+    "icon": "./assets/icon-new.png",
     "splash": {
-      "image": "./assets/splash_logo.png",
-      "resizeMode": "cover",
-      "backgroundColor": "#FFFFFF"
+      "backgroundColor": "#1A73E8",
+      "resizeMode": "contain"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/splash_logo.png",
-        "backgroundColor": "#FFFFFF"
+        "foregroundImage": "./assets/icon-new.png",
+        "backgroundColor": "#1A73E8"
       },
       "package": "com.agnaldoaf.vigilarocare",
       "navigationBar": {
         "visible": true,
         "backgroundColor": "#FFFFFF",
         "barStyle": "dark-content"
-      }
+      },
+      "blockedPermissions": [
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.agnaldoaf.vigilarocare",
+      "infoPlist": {
+        "NSCameraUsageDescription": "O Vigilaro precisa da câmera para escanear produtos e identificar riscos através de fotos.",
+        "NSLocationWhenInUseUsageDescription": "Usamos sua localização para alertas de segurança personalizados quando você está em casa e para encontrar serviços de emergência próximos.",
+        "NSMicrophoneUsageDescription": "O Vigilaro precisa do microfone para o assistente de voz e comandos falados.",
+        "NSPhotoLibraryUsageDescription": "Precisamos acessar suas fotos para analisar imagens de produtos ou situações de risco.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Usamos sua localização em segundo plano para alertas de geofencing quando você sai de casa."
+      }
     },
     "assetBundlePatterns": [
       "**/*"
@@ -31,6 +42,16 @@
       "eas": {
         "projectId": "8fb7082c-e449-4925-a75e-2f255820b25a"
       }
-    }
+    },
+    "plugins": [
+      "expo-asset",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1A73E8"
+        }
+      ]
+    ]
   }
 }

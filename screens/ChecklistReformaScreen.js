@@ -1,4 +1,3 @@
-// screens/ChecklistReformaScreen.js
 import React, { useState, useMemo, useEffect } from 'react';
 import { SafeAreaView, View, Text, StyleSheet, Switch, TouchableOpacity, ScrollView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -16,7 +15,6 @@ export default function ChecklistReformaScreen({ route, navigation }) {
   const [state, setState] = useState({});
   const [durationDays, setDurationDays] = useState(7);
 
-  // Load saved state
   useEffect(() => {
     async function loadState() {
       try {
@@ -25,7 +23,6 @@ export default function ChecklistReformaScreen({ route, navigation }) {
         if (saved) {
           setState(JSON.parse(saved));
         } else {
-          // Initialize default
           const initialState = ITEMS.reduce((s, it) => ({ ...s, [it.key]: false }), {});
           setState(initialState);
         }
@@ -36,7 +33,6 @@ export default function ChecklistReformaScreen({ route, navigation }) {
     loadState();
   }, [ITEMS, renovationType]);
 
-  // Save state on change
   const toggle = async (key) => {
     const newState = { ...state, [key]: !state[key] };
     setState(newState);
@@ -144,3 +140,5 @@ const styles = StyleSheet.create({
   ghostButton: { marginTop: Spacing.md, alignItems: 'center' },
   ghostText: { color: Colors.textSecondary, fontSize: Typography.sizes.sm },
 });
+
+

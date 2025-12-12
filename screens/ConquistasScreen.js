@@ -1,8 +1,4 @@
-/**
- * ConquistasScreen.js
- * Galeria de conquistas e progresso do usuário
- * Vigilaro Care V5
- */
+
 
 import React, { useState, useCallback } from 'react';
 import {
@@ -12,13 +8,12 @@ import {
     ScrollView,
     TouchableOpacity,
     StatusBar,
-    Image,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../utils/Theme';
-import { GamificationService } from '../services/GamificationService';
+import GamificationService from '../services/GamificationService';
 
 export default function ConquistasScreen({ navigation }) {
     const [status, setStatus] = useState(null);
@@ -231,8 +226,11 @@ const styles = StyleSheet.create({
         marginBottom: 4,
     },
     badgeXp: {
-        fontSize: 10,
+        fontSize: 12,
         fontFamily: Typography.fontFamily.bold,
         color: Colors.primary,
     },
 });
+
+
+

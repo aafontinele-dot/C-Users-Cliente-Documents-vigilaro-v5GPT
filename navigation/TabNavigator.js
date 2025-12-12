@@ -1,6 +1,7 @@
 // navigation/TabNavigator.js
 
 import React from "react";
+import { View, Text } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createStackNavigator } from "@react-navigation/stack";
 import { Ionicons } from "@expo/vector-icons";
@@ -8,8 +9,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Colors } from "../utils/Theme";
 
 // TELAS PRINCIPAIS
-import DashboardModernizado from "../screens/DashboardModernizado";
-import DashboardInteligenteScreen from "../screens/DashboardInteligenteScreen";
+
+import HomeScreen from '../screens/HomeScreen';
+import HomeAuditScreen from '../screens/HomeAuditScreen';
+import UrgentContactsScreen from '../screens/UrgentContactsScreen';
+import MedicationsScreen from '../screens/MedicationsScreen';
+import BriefingWizardScreen from '../screens/BriefingWizardScreen';
+
+
 import EmergenciaScreen from "../screens/EmergenciaScreen";
 import EmergenciaModernoScreen from "../screens/EmergenciaModernoScreen";
 import PerfisScreen from "../screens/PerfisScreen";
@@ -20,7 +27,7 @@ import RiscosMenu from "../screens/menus/RiscosMenuScreen";
 import SegurancaIdadeMenu from "../screens/menus/SegurancaIdadeMenuScreen";
 import ChecklistsMenu from "../screens/ChecklistsMenu";
 import FerramentasMenu from "../screens/menus/FerramentasMenuScreen";
-import PerfilMenu from "../screens/PerfilMenu";
+
 
 // TELAS DE NAVEGAÇÃO
 import SegurancaPorIdadeScreen from "../screens/SegurancaPorIdadeScreen";
@@ -28,7 +35,7 @@ import GuiaSegurancaScreen from "../screens/GuiaSegurancaScreen";
 import DetalhesSegurancaScreen from "../screens/DetalhesSegurancaScreen";
 import ChecklistScreen from "../screens/ChecklistScreen";
 import MedicationListScreen from "../screens/MedicationListScreen";
-import EmConstrucaoScreen from "../screens/EmConstrucaoScreen";
+
 
 // PERFIS
 import AddPerfilScreen from "../screens/AddPerfilScreen";
@@ -46,9 +53,10 @@ import NotificacoesInteligentesScreen from "../screens/NotificacoesInteligentesS
 import CiatoxDetailScreen from '../screens/CiatoxDetailScreen';
 import PlantasToxicasScreen from '../screens/PlantasToxicasScreen';
 import AnimaisPeconhentosScreen from '../screens/AnimaisPeconhentosScreen';
-import PrimeirosSocorrosCompletosScreen from '../screens/PrimeirosSocorrosCompletosScreen';
+
 import AssistentePrevencaoIAScreen from '../screens/AssistentePrevencaoIAScreen';
 import MapeamentoRiscosScreen from '../screens/MapeamentoRiscosScreen';
+import FerramentasTrabalhoScreen from '../screens/FerramentasTrabalhoScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
@@ -102,17 +110,14 @@ export default function TabNavigator() {
             case "Home":
               iconName = focused ? "home" : "home-outline";
               break;
+            case "Verificar":
+              iconName = focused ? "checkbox" : "checkbox-outline";
+              break;
             case "Aprender":
               iconName = focused ? "book" : "book-outline";
               break;
-            case "Checklists":
-              iconName = focused ? "checkbox" : "checkbox-outline";
-              break;
-            case "SOS":
-              iconName = focused ? "medical" : "medical-outline";
-              break;
             case "Perfil":
-              iconName = focused ? "person" : "person-outline";
+              iconName = focused ? "people" : "people-outline";
               break;
             default:
               iconName = "ellipse";
@@ -125,32 +130,74 @@ export default function TabNavigator() {
 
       <Tab.Screen
         name="Home"
-        component={DashboardModernizado}
-        options={{ tabBarLabel: 'Início' }}
+        component={HomeScreen}
+        options={{
+          tabBarLabel: 'Início',
+        }}
+      />
+
+      <Tab.Screen
+        name="Verificar"
+        component={require('../screens/VerificarScreen').default}
+        options={{ tabBarLabel: 'Verificar' }}
+      />
+
+      {/* SOS Central Button */}
+      <Tab.Screen
+        name="SOS"
+        component={require('../screens/SOSEmergencyModeScreen').default}
+        options={{
+          tabBarLabel: '',
+          tabBarIcon: ({ focused }) => (
+            <View style={{
+              position: 'absolute',
+              top: -30,
+              width: 70,
+              height: 70,
+              borderRadius: 35,
+              backgroundColor: '#DC2626',
+              justifyContent: 'center',
+              alignItems: 'center',
+              shadowColor: '#DC2626',
+              shadowOffset: { width: 0, height: 4 },
+              shadowOpacity: 0.5,
+              shadowRadius: 10,
+              elevation: 10,
+              borderWidth: 4,
+              borderColor: '#FFF',
+            }}>
+              <Text style={{
+                color: '#FFF',
+                fontSize: 18,
+                fontWeight: 'bold',
+                letterSpacing: 1,
+              }}>SOS</Text>
+            </View>
+          ),
+        }}
+        listeners={({ navigation }) => ({
+          tabPress: (e) => {
+            e.preventDefault();
+            navigation.navigate('SOSEmergencyMode');
+          },
+        })}
       />
 
       <Tab.Screen
         name="Aprender"
-        component={GuiaSegurancaScreen}
-        options={{ tabBarLabel: 'Conhecimento' }}
+        component={KnowledgeHubScreen}
+        options={{ tabBarLabel: 'Aprender' }}
       />
 
       <Tab.Screen
-        name="Checklists"
-        component={ChecklistScreen}
-        options={{ tabBarLabel: 'Checklists' }}
-      />
-
-      <Tab.Screen
-        name="SOS"
-        component={EmergenciaModernoScreen}
-        options={{ tabBarLabel: 'SOS' }}
-      />
-
-      <Tab.Screen
-        name="Perfil"
-        component={PerfilStack}
-        options={{ tabBarLabel: 'Perfil' }}
+        name="Scanner"
+        component={require('../screens/ScannerScreen').default}
+        options={{
+          tabBarLabel: 'Scanner IA',
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons name={focused ? "camera" : "camera-outline"} size={size} color={color} />
+          ),
+        }}
       />
 
     </Tab.Navigator>

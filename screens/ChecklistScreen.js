@@ -4,7 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { useFocusEffect } from "@react-navigation/native";
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from "../utils/Theme";
-import { GamificationService } from "../services/GamificationService";
+import GamificationService from "../services/GamificationService";
 import { ChecklistService } from "../services/ChecklistService";
 
 import { CHECKLISTS } from "../data/SafetyContent";
@@ -284,3 +284,5 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary,
   },
 });
+
+

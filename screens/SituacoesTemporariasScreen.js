@@ -1,16 +1,20 @@
-// screens/SituacoesTemporariasScreen.js
-import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+﻿import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, StatusBar } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../utils/Theme';
 
 const OPTIONS = [
-  { key: 'reforma', title: 'Reforma / Manutenção', subtitle: 'Trabalhos temporários em casa', icon: 'construct' },
-  { key: 'festa', title: 'Festa / Visita', subtitle: 'Reuniões e eventos', icon: 'happy' },
-  { key: 'mudanca', title: 'Mudança de Moradia', subtitle: 'Novo lar, novos riscos', icon: 'ios-archive' },
-  { key: 'outro', title: 'Outro Evento', subtitle: 'Cuidador, técnico, etc.', icon: 'ellipsis-horizontal' },
+  { key: 'reforma', title: 'Reforma / Manutenção', subtitle: 'Trabalhos temporários em casa', icon: 'construct-outline', color: '#FF9800' },
+  { key: 'festa', title: 'Festa / Visita', subtitle: 'Reuniões e eventos sociais', icon: 'people-outline', color: '#E91E63' },
+  { key: 'mudanca', title: 'Mudança de Moradia', subtitle: 'Novo lar, novos riscos', icon: 'home-outline', color: '#2196F3' },
+  { key: 'outro', title: 'Outro Evento', subtitle: 'Cuidador, técnico, etc.', icon: 'ellipsis-horizontal-circle-outline', color: '#9C27B0' },
 ];
 
 export default function SituacoesTemporariasScreen({ navigation }) {
+  const insets = useSafeAreaInsets();
+
   function abrir(tipo) {
     if (tipo === 'reforma') {
       navigation.navigate('RenovationType');
@@ -20,66 +24,130 @@ export default function SituacoesTemporariasScreen({ navigation }) {
       navigation.navigate('VisitType');
       return;
     }
-    // outros tipos podem apontar para o mesmo checklist genérico por enquanto
     navigation.navigate('ModoSituacaoAtiva', { type: tipo, title: OPTIONS.find(o => o.key === tipo)?.title || 'Situação' });
   }
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.inner}>
-        <Text style={styles.title}>Qual situação está acontecendo?</Text>
-        <Text style={styles.subtitle}>Selecione o evento para que eu ajuste as recomendações e checklists.</Text>
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" backgroundColor={Colors.primaryDark} />
+
+      <LinearGradient
+        colors={[Colors.primaryGradientStart, Colors.primaryGradientEnd]}
+        style={[styles.header, { paddingTop: insets.top + 10 }]}
+      >
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
+          <Ionicons name="arrow-back" size={24} color="#FFF" />
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>Gestão de Eventos</Text>
+        <Text style={styles.headerSubtitle}>Monitore riscos temporários</Text>
+      </LinearGradient>
+
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text style={styles.sectionTitle}>Selecione o Evento</Text>
+        <Text style={styles.sectionSubtitle}>
+          Ajustaremos as recomendações de segurança com base no cenário escolhido.
+        </Text>
 
         <View style={styles.grid}>
           {OPTIONS.map(opt => (
-            <TouchableOpacity key={opt.key} style={styles.card} onPress={() => abrir(opt.key)} activeOpacity={0.85}>
-              <View style={styles.iconWrap}>
-                <Ionicons name={opt.icon} size={28} color="#fff" />
+            <TouchableOpacity
+              key={opt.key}
+              style={styles.card}
+              onPress={() => abrir(opt.key)}
+              activeOpacity={0.9}
+            >
+              <View style={[styles.iconWrap, { backgroundColor: opt.color + '20' }]}>
+                <Ionicons name={opt.icon} size={28} color={opt.color} />
               </View>
               <View style={styles.cardBody}>
                 <Text style={styles.cardTitle}>{opt.title}</Text>
                 <Text style={styles.cardSub}>{opt.subtitle}</Text>
               </View>
-              <Ionicons name="chevron-forward" size={20} color="#9CA3AF" />
+              <Ionicons name="chevron-forward" size={20} color={Colors.textTertiary} />
             </TouchableOpacity>
           ))}
         </View>
-
-        <View style={{ height: 32 }} />
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F6F8FA' },
-  inner: { padding: 20 },
-  title: { fontSize: 20, fontWeight: '700', color: '#0F172A', marginBottom: 6 },
-  subtitle: { color: '#475569', marginBottom: 16 },
-  grid: {},
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background
+  },
+  header: {
+    paddingHorizontal: Spacing.lg,
+    paddingBottom: Spacing.xl,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    ...Shadows.md,
+  },
+  backBtn: {
+    marginBottom: Spacing.md,
+    width: 40,
+    height: 40,
+    justifyContent: 'center',
+  },
+  headerTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#FFF',
+    marginBottom: 4,
+  },
+  headerSubtitle: {
+    fontSize: 14,
+    color: 'rgba(255,255,255,0.9)',
+  },
+  content: {
+    padding: Spacing.lg,
+    paddingTop: Spacing.xl,
+  },
+  sectionTitle: {
+    fontSize: Typography.sizes.lg,
+    fontWeight: 'bold',
+    color: Colors.textPrimary,
+    marginBottom: 4,
+  },
+  sectionSubtitle: {
+    fontSize: Typography.sizes.sm,
+    color: Colors.textSecondary,
+    marginBottom: Spacing.lg,
+    lineHeight: 20,
+  },
+  grid: {
+    gap: Spacing.md,
+  },
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
-    elevation: 1,
-    shadowColor: '#000',
-    shadowOpacity: 0.04,
-    shadowOffset: { width: 0, height: 1 },
-    shadowRadius: 6,
+    ...Shadows.sm,
+    borderWidth: 1,
+    borderColor: Colors.surfaceVariant,
   },
   iconWrap: {
-    width: 54,
-    height: 54,
-    borderRadius: 12,
-    backgroundColor: '#3A7BD5',
+    width: 56,
+    height: 56,
+    borderRadius: BorderRadius.md,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 12,
+    marginRight: Spacing.md,
   },
   cardBody: { flex: 1 },
-  cardTitle: { fontSize: 16, fontWeight: '700', color: '#0F172A' },
-  cardSub: { color: '#6B7280', marginTop: 4 },
+  cardTitle: {
+    fontSize: Typography.sizes.md,
+    fontWeight: 'bold',
+    color: Colors.textPrimary,
+    marginBottom: 2,
+  },
+  cardSub: {
+    fontSize: Typography.sizes.sm,
+    color: Colors.textSecondary,
+  },
 });
+
+

@@ -1,10 +1,6 @@
-/**
- * PerfilDetalhesScreen.js
- * Detalhes do perfil (Humano ou Pet) com dicas personalizadas
- * Vigilaro Care V5 - Redesign
- */
 
-import React from "react";
+
+import React, { useState, useCallback } from "react";
 import {
   View,
   Text,
@@ -16,12 +12,48 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
+import { useFocusEffect } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from "../utils/Theme";
 
 export default function PerfilDetalhesScreen({ route, navigation }) {
-  const { perfil } = route.params;
-  const isPet = perfil.tipo === "pet";
+  const initialPerfil = route.params?.perfil;
+
+  if (!initialPerfil) {
+    navigation.goBack();
+    return null;
+  }
+
+  const [perfil, setPerfil] = useState(initialPerfil);
+  const isPet = perfil?.tipo === "pet";
+
+  useFocusEffect(
+    useCallback(() => {
+      const loadPerfil = async () => {
+        try {
+          const armazenados = await AsyncStorage.getItem("@perfis");
+          if (armazenados) {
+            const lista = JSON.parse(armazenados);
+            const atualizado = lista.find(p => p.id === perfil.id);
+            if (atualizado) {
+              setPerfil(atualizado);
+            }
+          }
+        } catch (error) {
+          console.log("Erro ao recarregar perfil:", error);
+        }
+      };
+      loadPerfil();
+    }, [perfil.id])
+  );
+
+  const editarPerfil = () => {
+    if (isPet) {
+      navigation.navigate("AddPet", { perfil });
+    } else {
+      navigation.navigate("AddPerfil", { perfil });
+    }
+  };
 
   const deletarPerfil = async () => {
     Alert.alert(
@@ -56,7 +88,6 @@ export default function PerfilDetalhesScreen({ route, navigation }) {
         { titulo: "Produtos de Limpeza", texto: "Mantenha fora do alcance, pets são curiosos.", icon: "flask-outline" },
       ];
     } else {
-      // Humano
       if (perfil.faixaEtariaId === "bebe") {
         return [
           { titulo: "Berço Seguro", texto: "Sem travesseiros ou bichos de pelúcia em excesso.", icon: "bed-outline" },
@@ -93,9 +124,14 @@ export default function PerfilDetalhesScreen({ route, navigation }) {
           <Ionicons name="arrow-back" size={24} color={Colors.textPrimary} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Detalhes do Perfil</Text>
-        <TouchableOpacity onPress={deletarPerfil}>
-          <Ionicons name="trash-outline" size={24} color={Colors.error} />
-        </TouchableOpacity>
+        <View style={styles.headerActions}>
+          <TouchableOpacity onPress={editarPerfil} style={styles.actionButton}>
+            <Ionicons name="pencil" size={24} color={Colors.primary} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={deletarPerfil} style={styles.actionButton}>
+            <Ionicons name="trash-outline" size={24} color={Colors.error} />
+          </TouchableOpacity>
+        </View>
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
@@ -124,6 +160,26 @@ export default function PerfilDetalhesScreen({ route, navigation }) {
               </View>
             ) : null}
           </View>
+
+          <TouchableOpacity
+            style={styles.vaccineButton}
+            onPress={() => navigation.navigate('VaccinationCard', { profile: perfil })}
+          >
+            <Ionicons name="medkit" size={20} color="#FFF" />
+            <Text style={styles.vaccineButtonText}>Carteira de Vacinação</Text>
+            <Ionicons name="chevron-forward" size={20} color="#FFF" />
+          </TouchableOpacity>
+
+          {isPet && perfil.sexo === 'Fêmea' && (
+            <TouchableOpacity
+              style={[styles.vaccineButton, { backgroundColor: '#E91E63', marginTop: 8 }]}
+              onPress={() => navigation.navigate('PetPregnancy', { pet: perfil })}
+            >
+              <Ionicons name="heart" size={20} color="#FFF" />
+              <Text style={styles.vaccineButtonText}>Gestão de Prenhêz</Text>
+              <Ionicons name="chevron-forward" size={20} color="#FFF" />
+            </TouchableOpacity>
+          )}
         </View>
 
         {/* Info Section */}
@@ -174,6 +230,13 @@ const styles = StyleSheet.create({
     fontSize: Typography.sizes.lg,
     fontFamily: Typography.fontFamily.bold,
     color: Colors.textPrimary,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    gap: Spacing.sm,
+  },
+  actionButton: {
+    padding: Spacing.xs,
   },
   content: {
     padding: Spacing.lg,
@@ -270,4 +333,25 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     lineHeight: 20,
   },
+  vaccineButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.primary,
+    paddingVertical: 12,
+    paddingHorizontal: Spacing.lg,
+    borderRadius: BorderRadius.md,
+    marginTop: Spacing.lg,
+    width: '100%',
+    justifyContent: 'space-between',
+    ...Shadows.sm,
+  },
+  vaccineButtonText: {
+    color: '#FFF',
+    fontSize: Typography.sizes.md,
+    fontFamily: Typography.fontFamily.bold,
+    marginLeft: 8,
+    flex: 1,
+  },
 });
+
+

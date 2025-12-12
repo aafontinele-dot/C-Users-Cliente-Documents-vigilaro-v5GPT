@@ -93,3 +93,5 @@ const styles = StyleSheet.create({
     },
     buttonText: { color: Colors.white, fontSize: Typography.sizes.lg, fontWeight: Typography.weights.bold },
 });
+
+

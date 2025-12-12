@@ -178,5 +178,89 @@ export const primeirosSocorros = [
             'Não ignore mordidas pequenas (risco alto de infecção).',
         ],
         quandoChamarAjuda: 'Sempre, para protocolo de vacinação e limpeza profunda.'
+    },
+    {
+        id: 'ps_12',
+        titulo: 'Mal Súbito',
+        emoji: '😵',
+        situacao: 'Tontura, fraqueza, palidez ou dor no peito',
+        oQueFazer: [
+            'Sente ou deite a vítima em local ventilado.',
+            'Afrouxe roupas apertadas (gola, cinto).',
+            'Pergunte se ela toma algum remédio e se já sentiu isso antes.',
+        ],
+        oQueNaoFazer: [
+            'NÃO dê água ou comida se a pessoa estiver confusa.',
+            'NÃO deixe a vítima sozinha.',
+        ],
+        quandoChamarAjuda: 'Se os sintomas não passarem em poucos minutos ou se houver dor no peito intensa.'
+    },
+    {
+        id: 'ps_13',
+        titulo: 'Desmaio (Síncope)',
+        emoji: '💤',
+        situacao: 'Perda súbita e breve da consciência',
+        oQueFazer: [
+            'Deite a pessoa de barriga para cima.',
+            'Eleve as pernas (acima do nível do coração) para facilitar o retorno do sangue.',
+            'Monitore a respiração.',
+        ],
+        oQueNaoFazer: [
+            'NÃO jogue água no rosto.',
+            'NÃO ofereça álcool ou amônia para cheirar.',
+            'NÃO tente levantar a pessoa rapidamente.',
+        ],
+        quandoChamarAjuda: 'Se a pessoa não acordar em 1-2 minutos ou se caiu e bateu a cabeça.'
+    },
+    {
+        id: 'ps_14',
+        titulo: 'Convulsão',
+        emoji: '🧠',
+        situacao: 'Abalos musculares, perda de consciência, salivação',
+        oQueFazer: [
+            'Proteja a cabeça (coloque uma almofada ou casaco embaixo).',
+            'Afaste objetos perigosos ao redor.',
+            'Cronometre o tempo da crise.',
+            'Ao terminar, vire a pessoa de lado (posição de recuperação).',
+        ],
+        oQueNaoFazer: [
+            'NUNCA segure a língua ou coloque a mão na boca da vítima.',
+            'NÃO tente conter os movimentos à força.',
+            'NÃO dê água ou remédios durante a crise.',
+        ],
+        quandoChamarAjuda: 'Se a crise durar mais de 5 minutos, se for a primeira vez, ou se uma crise vier seguida de outra.'
+    },
+    {
+        id: 'ps_15',
+        titulo: 'AVC (Derrame)',
+        emoji: '🥴',
+        situacao: 'Boca torta, fala enrolada, perda de força',
+        oQueFazer: [
+            'Faça o teste SAMU: Sorria (boca torta?), Abrace (perda de força?), Música (fala enrolada?), Urgente (ligue 192).',
+            'Anote a hora exata do início dos sintomas.',
+            'Mantenha a vítima em repouso absoluto.',
+        ],
+        oQueNaoFazer: [
+            'NÃO espere os sintomas passarem.',
+            'NÃO dê aspirina ou qualquer remédio (pode piorar se for hemorrágico).',
+        ],
+        quandoChamarAjuda: 'IMEDIATAMENTE (192). Tempo é cérebro.'
+    },
+    {
+        id: 'ps_16',
+        titulo: 'Parada Cardíaca',
+        emoji: '💔',
+        situacao: 'Vítima inconsciente e SEM respiração',
+        oQueFazer: [
+            'Ligue 192 e peça um DEA (Desfibrilador) se houver.',
+            'Inicie a RCP (Massagem Cardíaca) IMEDIATAMENTE.',
+            'Comprima o centro do peito com força e rapidez (100-120 por minuto).',
+            'Permita o retorno total do tórax após cada compressão.',
+        ],
+        oQueNaoFazer: [
+            'NÃO pare a massagem até o socorro chegar ou a vítima reagir.',
+            'NÃO tenha medo de quebrar costelas (é melhor que a morte).',
+        ],
+        quandoChamarAjuda: 'IMEDIATAMENTE.'
     }
 ];

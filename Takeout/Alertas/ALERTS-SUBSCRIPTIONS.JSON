@@ -1,0 +1,18 @@
+{
+  "subscriptions": [{
+    "query": "Acidente doméstico",
+    "language": "pt",
+    "country": "BR",
+    "applyLanguageRestrict": true,
+    "applyRegionRestrict": true,
+    "quality": "LOW",
+    "deliveryMethod": "EMAIL",
+    "deliveryFrequency": "HOURLY",
+    "deliveryTime": {
+      "timezoneCode": "Etc/GMT",
+      "hourOfDay": 0,
+      "dayOfWeek": 0
+    },
+    "emailAddress": "aafontinele@gmail.com"
+  }]
+}

@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     padding: 20,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "Colors.white",
   },
   titulo: {
     fontSize: 24,
@@ -67,3 +67,5 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
 });
+
+

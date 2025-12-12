@@ -1,10 +1,6 @@
-/**
- * AddPerfilScreen.js
- * Tela de cadastro de perfil humano (Familiar)
- * Vigilaro Care V5 - Redesign
- */
 
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -14,12 +10,15 @@ import {
   ScrollView,
   StatusBar,
   Alert,
+  KeyboardAvoidingView,
+  Platform,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { LinearGradient } from 'expo-linear-gradient';
+import ProfileService from "../services/ProfileService";
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from "../utils/Theme";
-import { GamificationService } from "../services/GamificationService";
+import GamificationService from "../services/GamificationService";
 
 const FAIXAS_ETARIAS = [
   { id: "bebe", label: "Bebê (0-2 anos)", icon: "happy-outline" },
@@ -28,13 +27,18 @@ const FAIXAS_ETARIAS = [
   { id: "idoso", label: "Idoso (60+ anos)", icon: "glasses-outline" },
 ];
 
-export default function AddPerfilScreen({ navigation }) {
-  const [tipoPerfil, setTipoPerfil] = useState('pessoa'); // 'pessoa' or 'pet'
-  const [nome, setNome] = useState("");
-  const [faixaEtaria, setFaixaEtaria] = useState(null);
-  const [mobilidadeReduzida, setMobilidadeReduzida] = useState(false);
-  const [condicoesMedicas, setCondicoesMedicas] = useState("");
-  const [raca, setRaca] = useState("");
+export default function AddPerfilScreen({ navigation, route }) {
+  const perfilEditar = route.params?.perfil;
+  const isEditing = !!perfilEditar;
+
+  const [nome, setNome] = useState(perfilEditar?.nome || "");
+  const [faixaEtaria, setFaixaEtaria] = useState(
+    perfilEditar ? FAIXAS_ETARIAS.find(f => f.id === perfilEditar.faixaEtariaId) : null
+  );
+  const [mobilidadeReduzida, setMobilidadeReduzida] = useState(perfilEditar?.mobilidadeReduzida || false);
+  const [condicoesMedicas, setCondicoesMedicas] = useState(perfilEditar?.condicoesMedicas || "");
+  const [tipoSanguineo, setTipoSanguineo] = useState(perfilEditar?.tipoSanguineo || "");
+  const [contatoEmergencia, setContatoEmergencia] = useState(perfilEditar?.contatoEmergencia || "");
 
   const salvarPerfil = async () => {
     if (!nome.trim()) {
@@ -42,201 +46,210 @@ export default function AddPerfilScreen({ navigation }) {
       return;
     }
 
-    if (tipoPerfil === 'pessoa' && !faixaEtaria) {
+    if (!faixaEtaria) {
       Alert.alert("Atenção", "Selecione a faixa etária.");
       return;
     }
 
     try {
-      const novoPerfil = {
-        id: Date.now().toString(),
-        tipo: tipoPerfil,
+      const perfilAtualizado = {
+        id: isEditing ? perfilEditar.id : Date.now().toString(),
+        tipo: 'pessoa',
         nome: nome.trim(),
-        faixaEtaria: tipoPerfil === 'pessoa' ? faixaEtaria.label : 'Pet',
-        faixaEtariaId: tipoPerfil === 'pessoa' ? faixaEtaria.id : 'pet',
-        mobilidadeReduzida: tipoPerfil === 'pessoa' ? mobilidadeReduzida : false,
+        faixaEtaria: faixaEtaria.label,
+        faixaEtariaId: faixaEtaria.id,
+        mobilidadeReduzida: mobilidadeReduzida,
         condicoesMedicas: condicoesMedicas.trim(),
-        raca: tipoPerfil === 'pet' ? raca.trim() : null,
-        dataCriacao: new Date().toISOString(),
+        tipoSanguineo: tipoSanguineo.trim(),
+        contatoEmergencia: contatoEmergencia.trim(),
+        dataCriacao: isEditing ? perfilEditar.dataCriacao : new Date().toISOString(),
+        dataAtualizacao: new Date().toISOString(),
       };
 
-      const armazenados = await AsyncStorage.getItem("@perfis");
-      const lista = armazenados ? JSON.parse(armazenados) : [];
-      lista.push(novoPerfil);
-      await AsyncStorage.setItem("@perfis", JSON.stringify(lista));
-
-      // Gamification Logic
-      await GamificationService.addPoints('PROFILE_COMPLETE');
-      const badge = await GamificationService.unlockBadge("perfil_completo");
-
-      let msg = "Perfil salvo com sucesso! (+100 XP)";
-      if (badge && badge.unlocked) {
-        msg += `\n\n🏆 Conquista Desbloqueada: ${badge.badge.nome}!`;
+      // Usar ProfileService ao inves de chave direta
+      if (isEditing) {
+        await ProfileService.updatePerfil(perfilAtualizado.id, perfilAtualizado);
+      } else {
+        await ProfileService.addPerfil(perfilAtualizado, 'humano');
+        await GamificationService.addPoints('PROFILE_COMPLETE');
+        await GamificationService.unlockBadge("perfil_completo");
       }
 
-      Alert.alert("Sucesso", msg, [
-        { text: "OK", onPress: () => navigation.goBack() }
-      ]);
+      Alert.alert(
+        "Sucesso",
+        isEditing ? "Perfil atualizado com sucesso!" : "Perfil criado com sucesso!",
+        [{ text: "OK", onPress: () => navigation.goBack() }]
+      );
     } catch (error) {
       console.log("Erro ao salvar:", error);
-      Alert.alert("Erro", "Não foi possível salvar o perfil.");
+      Alert.alert("Erro", "Nao foi possivel salvar o perfil.");
     }
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={Colors.background} />
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" backgroundColor={Colors.primary} />
 
       {/* Header */}
-      <View style={styles.header}>
+      <LinearGradient
+        colors={[Colors.primary, '#64B5F6']}
+        style={styles.header}
+      >
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
-          <Ionicons name="arrow-back" size={24} color={Colors.textPrimary} />
+          <Ionicons name="arrow-back" size={24} color="#FFF" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Novo Familiar</Text>
+        <Text style={styles.headerTitle}>{isEditing ? "Editar Familiar" : "Novo Familiar"}</Text>
         <View style={{ width: 40 }} />
-      </View>
+      </LinearGradient>
 
-      <ScrollView contentContainerStyle={styles.content}>
-        {/* Tipo de Perfil Selector */}
-        <Text style={styles.label}>Quem você quer proteger?</Text>
-        <View style={styles.grid}>
-          <TouchableOpacity
-            style={[
-              styles.optionCard,
-              { width: '48%' },
-              tipoPerfil === 'pessoa' && styles.optionCardSelected
-            ]}
-            onPress={() => setTipoPerfil('pessoa')}
-          >
-            <Ionicons
-              name="person"
-              size={24}
-              color={tipoPerfil === 'pessoa' ? Colors.primary : Colors.textSecondary}
-            />
-            <Text style={[styles.optionText, tipoPerfil === 'pessoa' && styles.optionTextSelected]}>
-              Pessoa
-            </Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[
-              styles.optionCard,
-              { width: '48%' },
-              tipoPerfil === 'pet' && styles.optionCardSelected
-            ]}
-            onPress={() => setTipoPerfil('pet')}
-          >
-            <Ionicons
-              name="paw"
-              size={24}
-              color={tipoPerfil === 'pet' ? Colors.primary : Colors.textSecondary}
-            />
-            <Text style={[styles.optionText, tipoPerfil === 'pet' && styles.optionTextSelected]}>
-              Pet
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-        {/* Nome */}
-        <Text style={styles.label}>Nome</Text>
-        <TextInput
-          style={styles.input}
-          placeholder={tipoPerfil === 'pet' ? "Ex: Rex" : "Ex: Maria"}
-          placeholderTextColor={Colors.textTertiary}
-          value={nome}
-          onChangeText={setNome}
-        />
-
-        {tipoPerfil === 'pessoa' ? (
-          <>
-            {/* Faixa Etária (Apenas para Pessoas) */}
-            <Text style={styles.label}>Faixa Etária</Text>
-            <Text style={styles.helperText}>Isso define os checklists de segurança.</Text>
-            <View style={styles.grid}>
-              {FAIXAS_ETARIAS.map((item) => (
-                <TouchableOpacity
-                  key={item.id}
-                  style={[
-                    styles.optionCard,
-                    faixaEtaria?.id === item.id && styles.optionCardSelected,
-                  ]}
-                  onPress={() => setFaixaEtaria(item)}
-                >
-                  <Ionicons
-                    name={item.icon}
-                    size={24}
-                    color={faixaEtaria?.id === item.id ? Colors.primary : Colors.textSecondary}
-                  />
-                  <Text
-                    style={[
-                      styles.optionText,
-                      faixaEtaria?.id === item.id && styles.optionTextSelected
-                    ]}
-                  >
-                    {item.label}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={{ flex: 1 }}
+      >
+        <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+          {!isEditing && (
+            <View style={styles.introBox}>
+              <View style={styles.introIconContainer}>
+                <Ionicons name="person" size={28} color={Colors.primary} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.introTitle}>Perfil de Pessoa</Text>
+                <Text style={styles.introText}>
+                  Cadastre seus familiares para receber dicas personalizadas de segurança.
+                </Text>
+              </View>
             </View>
+          )}
 
-            {/* Mobilidade */}
-            <Text style={styles.label}>Mobilidade</Text>
-            <TouchableOpacity
-              style={[styles.toggleCard, mobilidadeReduzida && styles.toggleCardActive]}
-              onPress={() => setMobilidadeReduzida(!mobilidadeReduzida)}
-            >
-              <View style={styles.toggleInfo}>
+          {/* Nome */}
+          <Text style={styles.label}>Nome Completo</Text>
+          <View style={styles.inputCard}>
+            <Ionicons name="person-outline" size={20} color={Colors.textTertiary} style={styles.inputIcon} />
+            <TextInput
+              style={styles.input}
+              placeholder="Ex: Maria Silva"
+              placeholderTextColor={Colors.textTertiary}
+              value={nome}
+              onChangeText={setNome}
+            />
+          </View>
+
+          {/* Faixa Etária */}
+          <Text style={styles.label}>Faixa Etária</Text>
+          <Text style={styles.helperText}>Isso define os checklists de segurança.</Text>
+          <View style={styles.grid}>
+            {FAIXAS_ETARIAS.map((item) => (
+              <TouchableOpacity
+                key={item.id}
+                style={[
+                  styles.optionCard,
+                  faixaEtaria?.id === item.id && styles.optionCardSelected,
+                ]}
+                onPress={() => setFaixaEtaria(item)}
+                activeOpacity={0.7}
+              >
+                <Ionicons
+                  name={item.icon}
+                  size={28}
+                  color={faixaEtaria?.id === item.id ? Colors.primary : Colors.textSecondary}
+                />
+                <Text
+                  style={[
+                    styles.optionText,
+                    faixaEtaria?.id === item.id && styles.optionTextSelected
+                  ]}
+                >
+                  {item.label}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          {/* Mobilidade */}
+          <Text style={styles.label}>Mobilidade</Text>
+          <TouchableOpacity
+            style={[styles.toggleCard, mobilidadeReduzida && styles.toggleCardActive]}
+            onPress={() => setMobilidadeReduzida(!mobilidadeReduzida)}
+            activeOpacity={0.7}
+          >
+            <View style={styles.toggleInfo}>
+              <View style={[styles.iconBox, { backgroundColor: mobilidadeReduzida ? Colors.primary + '20' : Colors.surfaceVariant }]}>
                 <Ionicons
                   name="body-outline"
                   size={24}
                   color={mobilidadeReduzida ? Colors.primary : Colors.textSecondary}
                 />
-                <View>
-                  <Text style={styles.toggleTitle}>Mobilidade Reduzida</Text>
-                  <Text style={styles.toggleSubtitle}>Usa andador, cadeira de rodas ou tem dificuldade de locomoção?</Text>
-                </View>
               </View>
-              <Ionicons
-                name={mobilidadeReduzida ? "checkbox" : "square-outline"}
-                size={24}
-                color={mobilidadeReduzida ? Colors.primary : Colors.textTertiary}
-              />
-            </TouchableOpacity>
-          </>
-        ) : (
-          <>
-            {/* Campos Específicos para Pets */}
-            <Text style={styles.label}>Espécie / Raça</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.toggleTitle}>Mobilidade Reduzida</Text>
+                <Text style={styles.toggleSubtitle}>Usa andador, cadeira de rodas ou tem dificuldade?</Text>
+              </View>
+            </View>
+            <Ionicons
+              name={mobilidadeReduzida ? "checkbox" : "square-outline"}
+              size={24}
+              color={mobilidadeReduzida ? Colors.primary : Colors.textTertiary}
+            />
+          </TouchableOpacity>
+
+          {/* Informações Médicas */}
+          <View style={styles.sectionDivider}>
+            <Text style={styles.sectionHeader}>Saúde e Emergência</Text>
+          </View>
+
+          <Text style={styles.label}>Tipo Sanguíneo (Opcional)</Text>
+          <View style={styles.inputCard}>
+            <Ionicons name="water-outline" size={20} color={Colors.textTertiary} style={styles.inputIcon} />
             <TextInput
               style={styles.input}
-              placeholder="Ex: Cachorro - Labrador"
+              placeholder="Ex: O+"
               placeholderTextColor={Colors.textTertiary}
-              value={raca}
-              onChangeText={setRaca}
+              value={tipoSanguineo}
+              onChangeText={setTipoSanguineo}
             />
-          </>
-        )}
+          </View>
 
-        {/* Condições Médicas (Comum a ambos) */}
-        <Text style={styles.label}>{tipoPerfil === 'pet' ? 'Observações Médicas' : 'Condições Médicas (Opcional)'}</Text>
-        <TextInput
-          style={[styles.input, styles.textArea]}
-          placeholder={tipoPerfil === 'pet' ? "Ex: Alérgico a frango..." : "Ex: Diabetes, Alergia a Penicilina..."}
-          placeholderTextColor={Colors.textTertiary}
-          value={condicoesMedicas}
-          onChangeText={setCondicoesMedicas}
-          multiline
-          numberOfLines={3}
-        />
+          <Text style={styles.label}>Condições Médicas / Alergias</Text>
+          <View style={[styles.inputCard, styles.textAreaCard]}>
+            <TextInput
+              style={[styles.input, styles.textArea]}
+              placeholder="Ex: Diabetes, Alergia a Penicilina..."
+              placeholderTextColor={Colors.textTertiary}
+              value={condicoesMedicas}
+              onChangeText={setCondicoesMedicas}
+              multiline
+              numberOfLines={3}
+            />
+          </View>
 
-        <TouchableOpacity style={styles.saveButton} onPress={salvarPerfil}>
-          <Text style={styles.saveButtonText}>Salvar Perfil</Text>
-        </TouchableOpacity>
-      </ScrollView>
-    </SafeAreaView>
+          <Text style={styles.label}>Contato de Emergência (Opcional)</Text>
+          <View style={styles.inputCard}>
+            <Ionicons name="call-outline" size={20} color={Colors.textTertiary} style={styles.inputIcon} />
+            <TextInput
+              style={styles.input}
+              placeholder="Nome e Telefone"
+              placeholderTextColor={Colors.textTertiary}
+              value={contatoEmergencia}
+              onChangeText={setContatoEmergencia}
+            />
+          </View>
+
+          <TouchableOpacity onPress={salvarPerfil} activeOpacity={0.8}>
+            <LinearGradient
+              colors={[Colors.primary, Colors.primary]}
+              style={styles.saveButton}
+            >
+              <Text style={styles.saveButtonText}>{isEditing ? "Salvar Alterações" : "Criar Perfil"}</Text>
+              <Ionicons name="checkmark-circle-outline" size={24} color="#FFF" />
+            </LinearGradient>
+          </TouchableOpacity>
+
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -246,25 +259,70 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    padding: Spacing.md,
-    backgroundColor: Colors.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.surfaceVariant,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.xl,
+    paddingTop: 60,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    ...Shadows.md,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   backButton: {
     padding: Spacing.sm,
   },
   headerTitle: {
-    fontSize: Typography.sizes.lg,
-    fontFamily: Typography.fontFamily.bold,
-    color: Colors.textPrimary,
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#FFF',
+    flex: 1,
+    textAlign: 'center',
   },
   content: {
     padding: Spacing.lg,
-    paddingBottom: 100, // Extra padding for Android footer
+    paddingBottom: 100,
+  },
+  introBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#E3F2FD',
+    padding: Spacing.md,
+    borderRadius: BorderRadius.md,
+    marginBottom: Spacing.lg,
+    gap: Spacing.md,
+    borderWidth: 1,
+    borderColor: '#BBDEFB',
+  },
+  introIconContainer: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: '#FFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  introTitle: {
+    fontSize: Typography.sizes.md,
+    fontFamily: Typography.fontFamily.bold,
+    color: Colors.textPrimary,
+  },
+  introText: {
+    fontSize: Typography.sizes.sm,
+    color: Colors.textSecondary,
+    flexWrap: 'wrap',
+  },
+  sectionDivider: {
+    marginTop: Spacing.xl,
+    marginBottom: Spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.surfaceVariant,
+    paddingBottom: Spacing.xs,
+  },
+  sectionHeader: {
+    fontSize: Typography.sizes.lg,
+    fontFamily: Typography.fontFamily.bold,
+    color: Colors.primary,
   },
   label: {
     fontSize: Typography.sizes.md,
@@ -278,17 +336,33 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     marginBottom: Spacing.sm,
   },
-  input: {
+  inputCard: {
     backgroundColor: Colors.surface,
+    borderRadius: BorderRadius.md,
+    paddingHorizontal: Spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
     borderWidth: 1,
     borderColor: Colors.surfaceVariant,
-    borderRadius: BorderRadius.md,
-    padding: Spacing.md,
+    ...Shadows.sm,
+    height: 56,
+  },
+  inputIcon: {
+    marginRight: Spacing.sm,
+  },
+  input: {
+    flex: 1,
     fontSize: Typography.sizes.md,
     color: Colors.textPrimary,
+    height: '100%',
+  },
+  textAreaCard: {
+    height: 'auto',
+    paddingVertical: Spacing.sm,
+    alignItems: 'flex-start',
   },
   textArea: {
-    height: 100,
+    height: 80,
     textAlignVertical: "top",
   },
   grid: {
@@ -306,10 +380,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: Spacing.xs,
+    ...Shadows.sm,
   },
   optionCardSelected: {
     borderColor: Colors.primary,
-    backgroundColor: Colors.primary + "10",
+    backgroundColor: '#E3F2FD',
+    borderWidth: 2,
   },
   optionText: {
     fontSize: Typography.sizes.sm,
@@ -330,16 +406,25 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.md,
     borderWidth: 1,
     borderColor: Colors.surfaceVariant,
+    ...Shadows.sm,
   },
   toggleCardActive: {
     borderColor: Colors.primary,
-    backgroundColor: Colors.primary + "05",
+    backgroundColor: '#E3F2FD',
+    borderWidth: 2,
   },
   toggleInfo: {
     flexDirection: "row",
     alignItems: "center",
     gap: Spacing.md,
     flex: 1,
+  },
+  iconBox: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   toggleTitle: {
     fontSize: Typography.sizes.md,
@@ -352,18 +437,21 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   saveButton: {
-    backgroundColor: Colors.primary,
+    flexDirection: 'row',
+    alignItems: "center",
+    justifyContent: 'center',
     padding: Spacing.md,
     borderRadius: BorderRadius.md,
-    alignItems: "center",
     marginTop: Spacing.xl,
     marginBottom: Spacing.xl,
-    ...Shadows.sm,
+    gap: Spacing.sm,
+    ...Shadows.md,
   },
   saveButtonText: {
     color: "#FFF",
-    fontSize: Typography.sizes.md,
+    fontSize: Typography.sizes.lg,
     fontFamily: Typography.fontFamily.bold,
-    color: "#FFF",
   },
 });
+
+

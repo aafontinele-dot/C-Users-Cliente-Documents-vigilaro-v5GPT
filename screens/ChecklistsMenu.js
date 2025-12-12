@@ -1,8 +1,4 @@
-/**
- * ChecklistsMenu.js
- * Menu principal de Checklists e Inspeções
- * Vigilaro Care V5
- */
+﻿
 
 import React from 'react';
 import {
@@ -11,80 +7,126 @@ import {
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  StatusBar,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Colors, Spacing, Shadows } from '../utils/Theme';
 
-export default function ChecklistsMenu({ navigation }) {
+import { AMBIENTES, CHECKLISTS } from '../data/mapeamento_dados';
+
+export default function ChecklistsMenu({ navigation, route }) {
   const insets = useSafeAreaInsets();
-  const items = [
-    // ... items (unchanged)
-  ];
+  const { environmentId } = route.params || {};
+
+  const isLevel2 = !!environmentId;
+
+  let displayItems = [];
+  let headerTitle = 'Mapeamento Doméstico';
+  let headerSubtitle = 'Auditoria por Ambientes';
+  let headerColors = ['#0097A7', '#00BCD4']; // Cyan Gradient default
+  let headerIcon = 'home';
+
+  if (!isLevel2) {
+    displayItems = AMBIENTES;
+  } else {
+    const envData = AMBIENTES.find(a => a.id === environmentId);
+    const checklistData = CHECKLISTS[environmentId];
+
+    if (envData && checklistData) {
+      headerTitle = envData.nome;
+      headerSubtitle = 'Selecione uma categoria para auditar';
+      headerColors = [envData.cor, envData.cor]; // Use environment color or a gradient variant
+      headerIcon = envData.emoji; // Use emoji as icon logic or generic
+
+      displayItems = checklistData.categorias.map((cat, index) => ({
+        id: `${environmentId}-${index}`,
+        nome: cat.nome,
+        emoji: cat.emoji,
+        descricao: `${cat.itens.length} itens de verificação`,
+        cor: '#FFF', // White card
+        iconColor: envData.cor, // Icon matches env color
+        auditData: {
+          id: `${environmentId}-${index}`,
+          titulo: `${cat.nome} (${envData.nome})`,
+          cor: envData.cor,
+          itens: cat.itens
+        }
+      }));
+    }
+  }
+
+  const handlePress = (item) => {
+    if (!isLevel2) {
+      navigation.push('ChecklistsMenu', { environmentId: item.id });
+    } else {
+      navigation.navigate('ChecklistAuditScreen', { area: item.auditData });
+    }
+  };
 
   return (
-    <SafeAreaView style={[styles.container, { paddingTop: insets.top }]} edges={['left', 'right']}>
-      {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => navigation.goBack()}
-        >
-          <Text style={styles.backIcon}>←</Text>
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" backgroundColor={Colors.primary} />
+
+      {/* Header com Gradiente */}
+      <LinearGradient
+        colors={isLevel2 ? [headerColors[0], headerColors[0]] : ['#00695C', '#00897B']} // Teal Gradient for Main
+        style={styles.header}
+      >
+        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+          <Ionicons name="arrow-back" size={24} color="#FFF" />
         </TouchableOpacity>
-        <View style={styles.headerContent}>
-          <Text style={styles.headerEmoji}>✅</Text>
-          <View>
-            <Text style={styles.headerTitle}>Checklists</Text>
-            <Text style={styles.headerSubtitle}>e Inspeções</Text>
-          </View>
-        </View>
-      </View>
+        <Text style={styles.headerTitle}>{headerTitle}</Text>
+        <Text style={styles.headerSubtitle}>{headerSubtitle}</Text>
+      </LinearGradient>
 
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={[styles.scrollContent, { paddingBottom: 100 + insets.bottom }]}
         showsVerticalScrollIndicator={false}
       >
-        {/* Progresso geral */}
-        <View style={styles.progressBox}>
-          <View style={styles.progressHeader}>
-            <Text style={styles.progressTitle}>Seu Progresso</Text>
-            <Text style={styles.progressPercentage}>45%</Text>
+        {!isLevel2 && (
+          <View style={styles.introBox}>
+            <Text style={styles.introText}>
+              Selecione um ambiente da sua casa para iniciar a inspeção de segurança.
+            </Text>
           </View>
-          <View style={styles.progressBar}>
-            <View style={[styles.progressFill, { width: '45%' }]} />
-          </View>
-          <Text style={styles.progressText}>
-            Continue inspecionando para aumentar a segurança da sua casa
-          </Text>
-        </View>
+        )}
 
-        {/* Grid de cards */}
         <View style={styles.grid}>
-          {items.map((item) => (
+          {displayItems.map((item) => (
             <TouchableOpacity
               key={item.id}
-              style={[styles.card, { backgroundColor: item.cor }]}
-              onPress={() => navigation.navigate(item.tela, item.params)}
-              activeOpacity={0.7}
+              style={[
+                styles.card,
+                { backgroundColor: item.cor || '#FFF' },
+              ]}
+              onPress={() => handlePress(item)}
+              activeOpacity={0.8}
             >
-              <View style={[styles.iconContainer, { backgroundColor: item.corIcone }]}>
+              <View style={[
+                styles.iconContainer,
+                { backgroundColor: isLevel2 ? item.iconColor + '20' : '#FFF' } // Light bg for level 2 icons
+              ]}>
                 <Text style={styles.cardEmoji}>{item.emoji}</Text>
               </View>
-              <Text style={styles.cardTitulo}>{item.titulo}</Text>
-              <Text style={styles.cardSubtitulo}>{item.subtitulo}</Text>
-              {item.descricao && (
-                <Text style={styles.cardDescricao}>{item.descricao}</Text>
-              )}
-              {item.badge && (
-                <View style={styles.badge}>
-                  <Text style={styles.badgeText}>{item.badge}</Text>
-                </View>
+
+              <View style={styles.cardContent}>
+                <Text style={[styles.cardTitulo, !isLevel2 && { color: '#FFF' }]}>{item.nome}</Text>
+                <Text style={[styles.cardDescricao, !isLevel2 && { color: 'rgba(255,255,255,0.9)' }]}>
+                  {item.descricao}
+                </Text>
+              </View>
+
+              {isLevel2 && (
+                <Ionicons name="chevron-forward" size={20} color="#BDBDBD" />
               )}
             </TouchableOpacity>
           ))}
         </View>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -94,151 +136,91 @@ const styles = StyleSheet.create({
     backgroundColor: '#F5F5F5',
   },
   header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
-    paddingHorizontal: 16,
-    paddingVertical: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#E0E0E0',
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.xl,
+    paddingTop: 60,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    ...Shadows.md,
   },
   backButton: {
     width: 40,
     height: 40,
     justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 8,
-  },
-  backIcon: {
-    fontSize: 28,
-    color: '#007AFF',
-  },
-  headerContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  headerEmoji: {
-    fontSize: 32,
-    marginRight: 12,
+    marginBottom: Spacing.md,
   },
   headerTitle: {
-    fontSize: 20,
+    fontSize: 24,
     fontWeight: 'bold',
-    color: '#212121',
+    color: '#FFF',
+    marginBottom: 4,
   },
   headerSubtitle: {
     fontSize: 14,
-    color: '#757575',
+    color: 'rgba(255,255,255,0.9)',
   },
   scrollView: {
     flex: 1,
   },
   scrollContent: {
     padding: 16,
-    paddingBottom: 120,
   },
-  progressBox: {
-    backgroundColor: '#fff',
+  introBox: {
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
     marginBottom: 20,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 2,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 1,
   },
-  progressHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  progressTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#212121',
-  },
-  progressPercentage: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#4CAF50',
-  },
-  progressBar: {
-    height: 8,
-    backgroundColor: '#E0E0E0',
-    borderRadius: 4,
-    overflow: 'hidden',
-    marginBottom: 12,
-  },
-  progressFill: {
-    height: '100%',
-    backgroundColor: '#4CAF50',
-    borderRadius: 4,
-  },
-  progressText: {
-    fontSize: 12,
-    color: '#757575',
-    lineHeight: 16,
+  introText: {
+    fontSize: 14,
+    color: '#424242',
+    textAlign: 'center',
   },
   grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
+    gap: 12,
   },
   card: {
-    width: '48%',
+    flexDirection: 'row',
+    alignItems: 'center',
     borderRadius: 16,
     padding: 16,
-    marginBottom: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
-    minHeight: 160,
-    position: 'relative',
+    minHeight: 80,
   },
   iconContainer: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 12,
+    marginRight: 16,
+    backgroundColor: 'rgba(255,255,255,0.2)', // Default for colored cards
   },
   cardEmoji: {
-    fontSize: 28,
+    fontSize: 24,
+  },
+  cardContent: {
+    flex: 1,
   },
   cardTitulo: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 18,
+    fontWeight: '700',
     color: '#212121',
-    marginBottom: 6,
-  },
-  cardSubtitulo: {
-    fontSize: 12,
-    color: '#757575',
-    lineHeight: 16,
+    marginBottom: 4,
   },
   cardDescricao: {
-    fontSize: 11,
-    color: '#9E9E9E',
-    marginTop: 4,
-  },
-  badge: {
-    position: 'absolute',
-    top: 12,
-    right: 12,
-    backgroundColor: '#4CAF50',
-    borderRadius: 8,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-  },
-  badgeText: {
-    fontSize: 10,
-    fontWeight: '600',
-    color: '#fff',
+    fontSize: 12,
+    color: '#616161',
   },
 });
+
+

@@ -10,7 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../utils/Theme';
-import { GamificationService } from '../services/GamificationService';
+import GamificationService from '../services/GamificationService';
 
 export default function DetalhesSegurancaScreen({ navigation, route }) {
     const { titulo, descricao, conteudo, cor, icone } = route.params;
@@ -18,10 +18,8 @@ export default function DetalhesSegurancaScreen({ navigation, route }) {
     const themeColor = cor || Colors.primary;
 
     useEffect(() => {
-        // Award XP for reading a guide
         const awardXp = async () => {
             await GamificationService.addPoints('READ_GUIDE');
-            // Logic for "Leitor" badge could be added here if we tracked unique reads
         };
         awardXp();
     }, []);
@@ -186,3 +184,5 @@ const styles = StyleSheet.create({
         marginLeft: Spacing.xs,
     },
 });
+
+

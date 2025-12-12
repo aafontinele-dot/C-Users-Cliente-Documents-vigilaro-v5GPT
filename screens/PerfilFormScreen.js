@@ -156,7 +156,7 @@ export default function PerfilFormScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: 20, backgroundColor: "#fff" },
+  container: { padding: 20, backgroundColor: "Colors.white" },
   titulo: { fontSize: 22, fontWeight: "bold", marginBottom: 20 },
   label: { marginTop: 15, marginBottom: 6, fontSize: 16, fontWeight: "600" },
   input: {
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#1A73E8",
   },
   checkboxLabel: { fontSize: 16 },
-  checkmark: { color: "#fff", fontWeight: "bold" },
+  checkmark: { color: "Colors.white", fontWeight: "bold" },
   botao: {
     backgroundColor: "#1A73E8",
     padding: 15,
@@ -194,5 +194,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginTop: 30,
   },
-  botaoTexto: { color: "#fff", fontSize: 18, fontWeight: "600" },
+  botaoTexto: { color: "Colors.white", fontSize: 18, fontWeight: "600" },
 });
+
+

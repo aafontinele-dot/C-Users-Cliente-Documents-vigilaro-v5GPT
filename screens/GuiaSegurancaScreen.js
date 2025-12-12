@@ -62,25 +62,38 @@ const KNOWLEDGE_AREAS = [
     route: "AreasExternas"
   },
   {
+    id: "areas_internas",
+    titulo: "Áreas Internas",
+    descricao: "Sala, cozinha e quartos.",
+    icone: "home",
+    cor: "Colors.success",
+    route: "AreasInternas"
+  },
+  {
     id: "manutencao_geral",
     titulo: "Manutenção & Prevenção",
     descricao: "Limpeza e reparos seguros.",
     icone: "hammer",
     cor: "#8B5CF6",
     route: "ManutencaoGeral"
+  },
+  {
+    id: "ferramentas_trabalho",
+    titulo: "Ferramentas de Reparos Domésticos",
+    descricao: "Segurança com manuais e elétricas.",
+    icone: "construct",
+    cor: "#FFA000",
+    route: "FerramentasTrabalho"
   }
 ];
 
-import { GamificationService } from "../services/GamificationService";
+import GamificationService from "../services/GamificationService";
 
 export default function GuiaSegurancaScreen({ navigation }) {
 
   const handlePress = async (route) => {
-    // Check if route exists in navigation stack, otherwise alert (for safety during dev)
     try {
       navigation.navigate(route);
-      // Award XP for reading a guide
-      // We use a fire-and-forget approach here to not block navigation
       GamificationService.addPoints('READ_GUIDE');
     } catch (e) {
       console.warn("Rota não encontrada:", route);
@@ -102,33 +115,6 @@ export default function GuiaSegurancaScreen({ navigation }) {
       </View>
 
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        {/* Seção de Kits e Listas */}
-        <Text style={styles.sectionTitle}>Kits & Checklists</Text>
-        <View style={styles.gridContainer}>
-          <TouchableOpacity
-            style={styles.gridCard}
-            onPress={() => navigation.navigate('KitEmergencia')}
-            activeOpacity={0.7}
-          >
-            <View style={[styles.iconCircle, { backgroundColor: '#E8F5E9' }]}>
-              <Ionicons name="briefcase" size={24} color={Colors.success} />
-            </View>
-            <Text style={styles.cardTitle}>Kit de Emergência</Text>
-            <Text style={styles.cardSubtitle}>Mochila de fuga</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.gridCard}
-            onPress={() => navigation.navigate('KitPrimeirosSocorros')}
-            activeOpacity={0.7}
-          >
-            <View style={[styles.iconCircle, { backgroundColor: '#FFEBEE' }]}>
-              <Ionicons name="medkit" size={24} color={Colors.error} />
-            </View>
-            <Text style={styles.cardTitle}>Primeiros Socorros</Text>
-            <Text style={styles.cardSubtitle}>Itens essenciais</Text>
-          </TouchableOpacity>
-        </View>
 
         {/* Seção de Guias */}
         <Text style={styles.sectionTitle}>Guias de Segurança</Text>
@@ -205,7 +191,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginBottom: Spacing.md,
-    // Remove shadow from icon itself to avoid double shadow look
   },
   gridTitle: {
     fontSize: Typography.sizes.md,
@@ -221,3 +206,5 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
 });
+
+

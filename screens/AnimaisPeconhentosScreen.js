@@ -1,36 +1,73 @@
-/**
- * AnimaisPeconhentosScreen.js
- * Lista de animais peçonhentos com dados do CIATOX.
- * Vigilaro Care V5
- */
+
 
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, Modal, ScrollView, Linking } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, Modal, ScrollView, Linking, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../utils/Theme';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { animaisPorEstado, animaisCatalog } from '../data/animais_ciatox';
 import { BriefingService } from '../services/BriefingService';
+import * as Location from 'expo-location';
 
 const ESTADOS = Object.keys(animaisPorEstado).sort();
+
+// Mapeamento de região para UF
+const REGION_TO_UF = {
+  'Acre': 'AC', 'Alagoas': 'AL', 'Amapá': 'AP', 'Amazonas': 'AM', 'Bahia': 'BA',
+  'Ceará': 'CE', 'Distrito Federal': 'DF', 'Espírito Santo': 'ES', 'Goiás': 'GO',
+  'Maranhão': 'MA', 'Mato Grosso': 'MT', 'Mato Grosso do Sul': 'MS', 'Minas Gerais': 'MG',
+  'Pará': 'PA', 'Paraíba': 'PB', 'Paraná': 'PR', 'Pernambuco': 'PE', 'Piauí': 'PI',
+  'Rio de Janeiro': 'RJ', 'Rio Grande do Norte': 'RN', 'Rio Grande do Sul': 'RS',
+  'Rondônia': 'RO', 'Roraima': 'RR', 'Santa Catarina': 'SC', 'São Paulo': 'SP',
+  'Sergipe': 'SE', 'Tocantins': 'TO'
+};
 
 export default function AnimaisPeconhentosScreen({ navigation }) {
   const insets = useSafeAreaInsets();
   const [selectedState, setSelectedState] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
+  const [guideModalVisible, setGuideModalVisible] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     loadUserLocation();
   }, []);
 
   const loadUserLocation = async () => {
-    // 1. Tentar carregar do Perfil/Briefing
-    const briefing = await BriefingService.getBriefing();
-    if (briefing && briefing.estado && animaisPorEstado[briefing.estado]) {
-      setSelectedState(briefing.estado);
+    try {
+      // Primeiro, tentar obter do briefing
+      const briefing = await BriefingService.getBriefing();
+      if (briefing && briefing.estado && animaisPorEstado[briefing.estado]) {
+        setSelectedState(briefing.estado);
+        setIsLoading(false);
+        return;
+      }
+
+      // Se não tem no briefing, tentar geolocalização
+      const { status } = await Location.requestForegroundPermissionsAsync();
+      if (status === 'granted') {
+        const location = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        });
+
+        const [address] = await Location.reverseGeocodeAsync({
+          latitude: location.coords.latitude,
+          longitude: location.coords.longitude,
+        });
+
+        if (address && address.region) {
+          const uf = REGION_TO_UF[address.region];
+          if (uf && animaisPorEstado[uf]) {
+            setSelectedState(uf);
+          }
+        }
+      }
+    } catch (error) {
+      console.log('Erro ao obter localização:', error);
+    } finally {
+      setIsLoading(false);
     }
-    // 2. Futuro: Implementar Geolocation aqui como fallback ou override
   };
 
   const handleCallCiatox = () => {
@@ -51,6 +88,20 @@ export default function AnimaisPeconhentosScreen({ navigation }) {
         <Text style={styles.callBtnText}>Ligar</Text>
       </TouchableOpacity>
     </View>
+  );
+
+  const renderGuideButton = () => (
+    <TouchableOpacity
+      style={styles.guideBtn}
+      onPress={() => setGuideModalVisible(true)}
+    >
+      <Ionicons name="book-outline" size={24} color="#FFF" />
+      <View style={{ marginLeft: 12 }}>
+        <Text style={styles.guideBtnTitle}>Guia de Prevenção</Text>
+        <Text style={styles.guideBtnSubtitle}>Diferenças e Cuidados Gerais</Text>
+      </View>
+      <Ionicons name="chevron-forward" size={24} color="#FFF" style={{ marginLeft: 'auto' }} />
+    </TouchableOpacity>
   );
 
   const renderStateHeader = () => (
@@ -86,8 +137,12 @@ export default function AnimaisPeconhentosScreen({ navigation }) {
               style={styles.card}
               onPress={() => navigation.navigate('AnimaisDetail', { animal: item })}
             >
-              <View style={[styles.iconBox, { backgroundColor: '#FEF3C7' }]}>
-                <Ionicons name="warning" size={24} color="#D97706" />
+              <View style={[styles.iconBox, { backgroundColor: '#FEF3C7', overflow: 'hidden' }]}>
+                {item.imagem ? (
+                  <Image source={item.imagem} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+                ) : (
+                  <Ionicons name="warning" size={24} color="#D97706" />
+                )}
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.cardTitle}>{item.nomePopular}</Text>
@@ -131,8 +186,12 @@ export default function AnimaisPeconhentosScreen({ navigation }) {
             style={styles.card}
             onPress={() => navigation.navigate('AnimaisDetail', { animal: item })}
           >
-            <View style={[styles.iconBox, { backgroundColor: '#FEF3C7' }]}>
-              <Ionicons name="warning" size={24} color="#D97706" />
+            <View style={[styles.iconBox, { backgroundColor: '#FEF3C7', overflow: 'hidden' }]}>
+              {item.imagem ? (
+                <Image source={item.imagem} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+              ) : (
+                <Ionicons name="warning" size={24} color="#D97706" />
+              )}
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.cardTitle}>{item.nomePopular}</Text>
@@ -160,6 +219,7 @@ export default function AnimaisPeconhentosScreen({ navigation }) {
 
       <ScrollView contentContainerStyle={styles.content}>
         {renderCiatoxCard()}
+        {renderGuideButton()}
         {renderStateHeader()}
         {renderAnimalList()}
       </ScrollView>
@@ -195,6 +255,72 @@ export default function AnimaisPeconhentosScreen({ navigation }) {
                 </TouchableOpacity>
               )}
             />
+          </View>
+        </View>
+      </Modal>
+
+      {/* Guide Modal */}
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={guideModalVisible}
+        onRequestClose={() => setGuideModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={[styles.modalContent, { height: '85%' }]}>
+            <View style={styles.modalHeader}>
+              <Text style={styles.modalTitle}>Guia de Segurança</Text>
+              <TouchableOpacity onPress={() => setGuideModalVisible(false)}>
+                <Ionicons name="close" size={24} color={Colors.textPrimary} />
+              </TouchableOpacity>
+            </View>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <View style={styles.guideSection}>
+                <Text style={styles.guideSectionTitle}>Peçonhento vs Venenoso</Text>
+                <View style={styles.guideRow}>
+                  <Text style={styles.guideEmoji}>🐍</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.guideLabel}>Peçonhento</Text>
+                    <Text style={styles.guideText}>Possui ferrão ou dentes para INJETAR o veneno (ex: cobras, escorpiões, abelhas).</Text>
+                  </View>
+                </View>
+                <View style={styles.guideRow}>
+                  <Text style={styles.guideEmoji}>🐸</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.guideLabel}>Venenoso</Text>
+                    <Text style={styles.guideText}>Tóxico se tocado ou ingerido, mas não ataca (ex: sapos, algumas plantas).</Text>
+                  </View>
+                </View>
+              </View>
+
+              <View style={styles.guideSection}>
+                <Text style={styles.guideSectionTitle}>Prevenção em Casa</Text>
+                <Text style={styles.listItem}>• Sacuda roupas e sapatos antes de usar.</Text>
+                <Text style={styles.listItem}>• Afaste as camas das paredes (mínimo 10cm).</Text>
+                <Text style={styles.listItem}>• Não deixe lençóis encostarem no chão.</Text>
+                <Text style={styles.listItem}>• Mantenha o quintal limpo e sem entulhos.</Text>
+                <Text style={styles.listItem}>• Vede frestas em portas e janelas.</Text>
+                <Text style={styles.listItem}>• Telas em ralos são essenciais.</Text>
+              </View>
+
+              <View style={[styles.guideSection, { borderBottomWidth: 0 }]}>
+                <Text style={styles.guideSectionTitle}>Primeiros Socorros Gerais</Text>
+                <View style={[styles.alertBox, { backgroundColor: '#FEF2F2', borderColor: '#F87171' }]}>
+                  <Text style={[styles.alertTitle, { color: '#DC2626', marginBottom: 4 }]}>O QUE NÃO FAZER:</Text>
+                  <Text style={styles.listItem}>❌ NÃO faça torniquete ou garrote.</Text>
+                  <Text style={styles.listItem}>❌ NÃO corte ou fure o local.</Text>
+                  <Text style={styles.listItem}>❌ NÃO coloque pó de café ou folhas.</Text>
+                  <Text style={styles.listItem}>❌ NÃO dê álcool para beber.</Text>
+                </View>
+                <View style={[styles.alertBox, { backgroundColor: '#ECFDF5', borderColor: '#34D399', marginTop: 12 }]}>
+                  <Text style={[styles.alertTitle, { color: '#059669', marginBottom: 4 }]}>O QUE FAZER:</Text>
+                  <Text style={styles.listItem}>✅ Lave o local com água e sabão.</Text>
+                  <Text style={styles.listItem}>✅ Mantenha a vítima calma e deitada.</Text>
+                  <Text style={styles.listItem}>✅ Mantenha o membro elevado.</Text>
+                  <Text style={styles.listItem}>✅ Ligue 192 ou vá ao hospital IMEDIATAMENTE.</Text>
+                </View>
+              </View>
+            </ScrollView>
           </View>
         </View>
       </Modal>
@@ -236,4 +362,22 @@ const styles = StyleSheet.create({
   modalTitle: { fontSize: 20, fontWeight: 'bold', color: Colors.textPrimary },
   modalItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: Colors.border },
   modalItemText: { fontSize: 16, color: Colors.textPrimary },
+  guideBtn: {
+    backgroundColor: Colors.secondary,
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: Spacing.lg,
+    ...Shadows.md,
+  },
+  guideBtnTitle: { color: '#FFF', fontSize: 16, fontWeight: 'bold' },
+  guideBtnSubtitle: { color: 'rgba(255,255,255,0.9)', fontSize: 12 },
+  guideSection: { marginBottom: 24, borderBottomWidth: 1, borderBottomColor: Colors.border, paddingBottom: 16 },
+  guideSectionTitle: { fontSize: 18, fontWeight: 'bold', color: Colors.textPrimary, marginBottom: 12 },
+  guideRow: { flexDirection: 'row', marginBottom: 12 },
+  guideEmoji: { fontSize: 24, marginRight: 12 },
+  guideLabel: { fontSize: 16, fontWeight: 'bold', color: Colors.textPrimary },
+  guideText: { fontSize: 14, color: Colors.textSecondary, lineHeight: 20 },
 });
+

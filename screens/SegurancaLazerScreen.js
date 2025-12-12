@@ -233,7 +233,7 @@ export default function SegurancaLazerScreen({ navigation }) {
   return (
     <View style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="#FF6F00" />
-      
+
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity
@@ -398,3 +398,4 @@ const styles = StyleSheet.create({
     height: 100,
   },
 });
+

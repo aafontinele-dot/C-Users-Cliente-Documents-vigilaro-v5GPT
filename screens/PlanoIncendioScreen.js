@@ -3,6 +3,9 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-nati
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../utils/ThemeContext';
 import CustomIcon from '../components/CustomIcon';
+import { Ionicons } from '@expo/vector-icons';
+
+const { FIRE_PREVENTION_CONTENT } = require('../data/fire_prevention_content');
 
 export default function PlanoIncendioScreen({ navigation }) {
   const { theme } = useTheme();
@@ -10,126 +13,42 @@ export default function PlanoIncendioScreen({ navigation }) {
 
   const secoes = [
     {
-      id: 1,
-      nome: 'Como Criar seu Plano',
+      id: 'prevention',
+      nome: FIRE_PREVENTION_CONTENT.prevention.title,
+      emoji: FIRE_PREVENTION_CONTENT.prevention.emoji,
+      cor: '#4CAF50', // Green
+      itens: FIRE_PREVENTION_CONTENT.prevention.sections.map(s => s.title),
+      detalhes: FIRE_PREVENTION_CONTENT.prevention.sections
+    },
+    {
+      id: 'action',
+      nome: FIRE_PREVENTION_CONTENT.action.title,
+      emoji: FIRE_PREVENTION_CONTENT.action.emoji,
+      cor: '#F44336', // Red
+      itens: FIRE_PREVENTION_CONTENT.action.steps,
+      detalhes: null // Action steps are simple strings
+    },
+    {
+      id: 'plan',
+      nome: 'Plano de Fuga',
       emoji: '🗺️',
-      cor: '#2196F3',
+      cor: '#2196F3', // Blue
       itens: [
-        'Desenhe a planta da sua casa em papel',
-        'Marque TODAS as portas e janelas',
-        'Identifique 2 saídas para cada cômodo',
-        'Trace rotas de fuga com setas',
-        'Marque onde ficam extintores e detectores',
-        'Defina um ponto de encontro FORA da casa',
-        'Coloque o desenho na geladeira (visível)',
-        'Ensine o plano para TODOS da família',
-        'Inclua crianças, idosos e pets',
-        'Atualize o plano se mudar móveis'
-      ]
-    },
-    {
-      id: 2,
-      nome: 'Rotas de Fuga',
-      emoji: '🚪',
-      cor: '#FF9800',
-      itens: [
-        'SEMPRE tenha 2 saídas por cômodo',
-        'Saída principal: porta da frente/fundos',
-        'Saída alternativa: janela segura',
-        'Mantenha corredores livres (sem obstáculos)',
-        'Portas devem abrir facilmente',
-        'Janelas sem grades ou com grade que abre',
-        'Escadas: corrimão dos dois lados',
-        'Iluminação de emergência (lanterna)',
-        'NUNCA use elevador em incêndio',
-        'Se fumaça: ande agachado (ar puro embaixo)'
-      ]
-    },
-    {
-      id: 3,
-      nome: 'Ponto de Encontro',
-      emoji: '📍',
-      cor: '#4CAF50',
-      itens: [
-        'Defina um local FORA de casa',
-        'Deve ser longe e seguro',
-        'Exemplos: árvore, poste, casa vizinho',
-        'TODOS devem saber onde é',
-        'Combine: "Saiu? Vai direto pro ponto!"',
-        'NUNCA volte para buscar ninguém',
-        'Conte as pessoas no ponto de encontro',
-        'Se faltar alguém: avise bombeiros',
-        'Mantenha celular sempre carregado',
-        'Tenha número dos vizinhos anotado'
-      ]
-    },
-    {
-      id: 4,
-      nome: 'Durante o Incêndio',
-      emoji: '🔥',
-      cor: '#F44336',
-      itens: [
-        'SAIA IMEDIATAMENTE - não pegue nada',
-        'Alerte todos aos gritos',
-        'Toque porte antes de abrir (quente = não abra)',
-        'Se fumaça: abaixe e rasteje',
-        'Feche portas atrás de si (retarda fogo)',
-        'NUNCA se esconda (armário, cama)',
-        'Se roupa pegar fogo: PARE, DEITE, ROLE',
-        'Se preso: sinalize na janela (pano, lanterna)',
-        'PETS: se conseguir pegar rápido, leve',
-        'Ligue 193 (Bombeiros) de FORA da casa',
-        'NUNCA volte para buscar objetos',
-        'Aguarde bombeiros no ponto de encontro'
-      ]
-    },
-    {
-      id: 5,
-      nome: 'Equipamentos Essenciais',
-      emoji: '🧯',
-      cor: '#9C27B0',
-      itens: [
-        'Detector de fumaça (1 por andar mínimo)',
-        'Trocar bateria do detector 2x/ano',
-        'Testar detector mensalmente',
-        'Extintor de incêndio ABC (cozinha)',
-        'Extintor dentro da validade',
-        'Aprender a usar o extintor ANTES',
-        'Manta corta-fogo (cozinha)',
-        'Escada de corda (se casa com 2 andares)',
-        'Lanterna em cada quarto',
-        'Kit primeiros socorros para queimaduras',
-        'Números de emergência visíveis'
-      ]
-    },
-    {
-      id: 6,
-      nome: 'Treino Familiar',
-      emoji: '👨‍👩‍👧‍👦',
-      cor: '#00BCD4',
-      itens: [
-        'Faça simulação 2x por ano (mínimo)',
-        'Escolha dia/horário aleatório',
-        'Cronometre: meta de 2-3 minutos',
-        'Pratique sair por rotas diferentes',
-        'Simule situações: "E se a porta está bloqueada?"',
-        'Ensine crianças desde pequenas',
-        'Mostre como abrir janelas',
-        'Treine o "parar, deitar, rolar"',
-        'Explique: NUNCA se esconder',
-        'Pratique encontro no ponto definido',
-        'Após simulação: discuta o que melhorar',
-        'Anote o tempo e problemas encontrados'
-      ]
+        'Desenhe a planta da casa',
+        'Marque 2 saídas por cômodo',
+        'Defina ponto de encontro externo',
+        'Treine com a família 2x/ano'
+      ],
+      detalhes: null
     }
   ];
 
   if (!secaoSelecionada) {
     return (
-      <View style={[s.container, {backgroundColor: theme.background}]}>
+      <View style={[s.container, { backgroundColor: theme.background }]}>
         <LinearGradient colors={['#F44336', '#EF5350']} style={s.header}>
           <TouchableOpacity style={s.backBtn} onPress={() => navigation.goBack()}>
-            <Text style={s.backText}>Voltar</Text>
+            <Ionicons name="arrow-back" size={24} color="#FFF" />
           </TouchableOpacity>
           <Text style={s.headerEmoji}>🔥</Text>
           <Text style={s.title}>Plano de Incêndio</Text>
@@ -137,52 +56,52 @@ export default function PlanoIncendioScreen({ navigation }) {
         </LinearGradient>
 
         <ScrollView style={s.content}>
-          
-          <View style={[s.alertCard, {backgroundColor: theme.danger}]}>
+
+          <View style={[s.alertCard, { backgroundColor: theme.danger }]}>
             <CustomIcon name="alerta" size={48} color="#FF9800" />
             <Text style={s.alertText}>
-              <Text style={{fontWeight: 'bold'}}>CRÍTICO:</Text> Você tem menos de 3 minutos para sair em um incêndio. Ter um plano pode salvar sua família!
+              <Text style={{ fontWeight: 'bold' }}>CRÍTICO:</Text> Você tem menos de 3 minutos para sair em um incêndio. Ter um plano pode salvar sua família! E jamais volte para buscar nada. Coisas se recuperam, vidas não.
             </Text>
           </View>
 
-          <View style={[s.statsCard, {backgroundColor: theme.cardBackground}]}>
+          <View style={[s.statsCard, { backgroundColor: theme.cardBackground }]}>
             <View style={s.statItem}>
               <Text style={s.statNumber}>3min</Text>
-              <Text style={[s.statLabel, {color: theme.textSecondary}]}>Tempo para evacuar</Text>
+              <Text style={[s.statLabel, { color: theme.textSecondary }]}>Tempo para evacuar</Text>
             </View>
-            <View style={[s.statDivider, {backgroundColor: theme.divider}]} />
+            <View style={[s.statDivider, { backgroundColor: theme.divider }]} />
             <View style={s.statItem}>
               <Text style={s.statNumber}>2x</Text>
-              <Text style={[s.statLabel, {color: theme.textSecondary}]}>Treinar por ano</Text>
+              <Text style={[s.statLabel, { color: theme.textSecondary }]}>Treinar por ano</Text>
             </View>
           </View>
 
-          <Text style={[s.sectionTitle, {color: theme.textPrimary}]}>Monte seu Plano:</Text>
+          <Text style={[s.sectionTitle, { color: theme.textPrimary }]}>Monte seu Plano:</Text>
 
           {secoes.map(secao => (
             <TouchableOpacity
               key={secao.id}
-              style={[s.secaoCard, {backgroundColor: theme.cardBackground}]}
+              style={[s.secaoCard, { backgroundColor: theme.cardBackground }]}
               onPress={() => setSecaoSelecionada(secao)}
             >
-              <View style={[s.secaoIconBox, {backgroundColor: secao.cor + '20'}]}>
+              <View style={[s.secaoIconBox, { backgroundColor: secao.cor + '20' }]}>
                 <Text style={s.secaoEmoji}>{secao.emoji}</Text>
               </View>
               <View style={s.secaoInfo}>
-                <Text style={[s.secaoNome, {color: theme.textPrimary}]}>{secao.nome}</Text>
-                <Text style={[s.secaoItens, {color: theme.textSecondary}]}>
+                <Text style={[s.secaoNome, { color: theme.textPrimary }]}>{secao.nome}</Text>
+                <Text style={[s.secaoItens, { color: theme.textSecondary }]}>
                   {secao.itens.length} passos essenciais
                 </Text>
               </View>
-              <CustomIcon name="avancar" size={24} />
+              {/* Seta removida */}
             </TouchableOpacity>
           ))}
 
-          <View style={[s.infoBox, {backgroundColor: theme.prioridadeBg, borderLeftColor: theme.primary}]}>
+          <View style={[s.infoBox, { backgroundColor: theme.prioridadeBg, borderLeftColor: theme.primary }]}>
             <Text style={s.infoIcon}>💡</Text>
             <View style={s.infoContent}>
-              <Text style={[s.infoTitle, {color: theme.primary}]}>Prevenção 3D Aplicada</Text>
-              <Text style={[s.infoText, {color: theme.textSecondary}]}>
+              <Text style={[s.infoTitle, { color: theme.primary }]}>Prevenção 3D Aplicada</Text>
+              <Text style={[s.infoText, { color: theme.textSecondary }]}>
                 • DIÁRIA: Verificar extintores e detectores{'\n'}
                 • DINÂMICA: Atualizar plano conforme mudanças{'\n'}
                 • DURADOURA: Treinar regularmente
@@ -190,7 +109,7 @@ export default function PlanoIncendioScreen({ navigation }) {
             </View>
           </View>
 
-          <View style={[s.emergenciaBox, {backgroundColor: theme.danger}]}>
+          <View style={[s.emergenciaBox, { backgroundColor: theme.danger }]}>
             <CustomIcon name="emergencia" size={48} color="#F44336" />
             <Text style={s.emergenciaTitle}>Em Caso de Incêndio</Text>
             <Text style={s.emergenciaTexto}>
@@ -207,13 +126,10 @@ export default function PlanoIncendioScreen({ navigation }) {
   }
 
   return (
-    <View style={[s.container, {backgroundColor: theme.background}]}>
-      <LinearGradient colors={[secaoSelecionada.cor, secaoSelecionada.cor + 'DD']} style={s.header}>
+    <View style={[s.container, { backgroundColor: theme.background }]}>
+      <LinearGradient colors={[secaoSelecionada.cor || '#6366F1', (secaoSelecionada.cor || '#6366F1') + 'DD']} style={s.header}>
         <TouchableOpacity style={s.backBtn} onPress={() => setSecaoSelecionada(null)}>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
-            <CustomIcon name="voltar" size={20} />
-            <Text style={s.backText}> Voltar</Text>
-          </View>
+          <Ionicons name="arrow-back" size={24} color="#FFF" />
         </TouchableOpacity>
         <Text style={s.headerEmoji}>{secaoSelecionada.emoji}</Text>
         <Text style={s.title}>{secaoSelecionada.nome}</Text>
@@ -221,20 +137,29 @@ export default function PlanoIncendioScreen({ navigation }) {
       </LinearGradient>
 
       <ScrollView style={s.content}>
-        {secaoSelecionada.itens.map((item, idx) => (
-          <View key={idx} style={[s.itemCard, {backgroundColor: theme.cardBackground}]}>
-            <View style={[s.itemNumero, {backgroundColor: secaoSelecionada.cor}]}>
-              <Text style={s.itemNumeroTexto}>{idx + 1}</Text>
+        {secaoSelecionada.detalhes ? (
+          secaoSelecionada.detalhes.map((item, idx) => (
+            <View key={idx} style={[s.itemCard, { backgroundColor: theme.cardBackground, flexDirection: 'column', alignItems: 'flex-start' }]}>
+              <Text style={[s.itemTitle, { color: secaoSelecionada.cor }]}>{item.title}</Text>
+              <Text style={[s.itemTexto, { color: theme.textPrimary, marginTop: 4 }]}>{item.content}</Text>
             </View>
-            <Text style={[s.itemTexto, {color: theme.textPrimary}]}>{item}</Text>
-          </View>
-        ))}
+          ))
+        ) : (
+          secaoSelecionada.itens.map((item, idx) => (
+            <View key={idx} style={[s.itemCard, { backgroundColor: theme.cardBackground }]}>
+              <View style={[s.itemNumero, { backgroundColor: secaoSelecionada.cor }]}>
+                <Text style={s.itemNumeroTexto}>{idx + 1}</Text>
+              </View>
+              <Text style={[s.itemTexto, { color: theme.textPrimary }]}>{item}</Text>
+            </View>
+          ))
+        )}
 
-        <View style={[s.lembreteBox, {backgroundColor: theme.lembreteBg, borderColor: theme.lembreteBorder}]}>
+        <View style={[s.lembreteBox, { backgroundColor: theme.lembreteBg, borderColor: theme.lembreteBorder }]}>
           <CustomIcon name="riscos-fisicos" size={48} color="#F44336" />
           <View style={s.lembreteContent}>
-            <Text style={[s.lembreteTitle, {color: theme.badgeWarningText}]}>Lembre-se</Text>
-            <Text style={[s.lembreteTexto, {color: theme.textSecondary}]}>
+            <Text style={[s.lembreteTitle, { color: theme.badgeWarningText }]}>Lembre-se</Text>
+            <Text style={[s.lembreteTexto, { color: theme.textSecondary }]}>
               A vida vem primeiro! Objetos podem ser substituídos. NUNCA volte para uma casa em chamas.
             </Text>
           </View>
@@ -245,55 +170,56 @@ export default function PlanoIncendioScreen({ navigation }) {
 }
 
 const s = StyleSheet.create({
-  container: {flex: 1},
-  header: {paddingTop: 60, paddingBottom: 30, alignItems: 'center', paddingHorizontal: 20},
-  backBtn: {alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.3)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, marginBottom: 15},
-  backText: {color: '#fff', fontSize: 14, fontWeight: 'bold'},
-  headerEmoji: {fontSize: 64, marginBottom: 15},
-  title: {fontSize: 28, fontWeight: 'bold', color: '#fff', marginBottom: 5, textAlign: 'center'},
-  subtitle: {fontSize: 14, color: '#fff', opacity: 0.9},
-  
-  content: {flex: 1, padding: 20},
-  
-  alertCard: {padding: 20, borderRadius: 12, marginBottom: 20, flexDirection: 'row', alignItems: 'center', elevation: 4},
-  alertIcon: {fontSize: 32, marginRight: 15, color: '#fff'},
-  alertText: {flex: 1, fontSize: 14, color: '#fff', lineHeight: 22},
-  
-  statsCard: {flexDirection: 'row', padding: 20, borderRadius: 12, marginBottom: 20, elevation: 2, alignItems: 'center'},
-  statItem: {flex: 1, alignItems: 'center'},
-  statNumber: {fontSize: 32, fontWeight: 'bold', color: '#F44336', marginBottom: 8},
-  statLabel: {fontSize: 13, textAlign: 'center'},
-  statDivider: {width: 1, height: 50, marginHorizontal: 20},
-  
-  sectionTitle: {fontSize: 18, fontWeight: 'bold', marginBottom: 15},
-  
-  secaoCard: {flexDirection: 'row', padding: 18, borderRadius: 12, marginBottom: 12, elevation: 2, alignItems: 'center'},
-  secaoIconBox: {width: 60, height: 60, borderRadius: 30, justifyContent: 'center', alignItems: 'center', marginRight: 15},
-  secaoEmoji: {fontSize: 32},
-  secaoInfo: {flex: 1},
-  secaoNome: {fontSize: 16, fontWeight: 'bold', marginBottom: 4},
-  secaoItens: {fontSize: 13},
-  secaoSeta: {fontSize: 24, fontWeight: 'bold'},
-  
-  itemCard: {flexDirection: 'row', padding: 16, borderRadius: 12, marginBottom: 12, elevation: 2, alignItems: 'flex-start'},
-  itemNumero: {width: 32, height: 32, borderRadius: 16, justifyContent: 'center', alignItems: 'center', marginRight: 12, marginTop: 2},
-  itemNumeroTexto: {color: '#fff', fontSize: 16, fontWeight: 'bold'},
-  itemTexto: {flex: 1, fontSize: 14, lineHeight: 22},
-  
-  infoBox: {flexDirection: 'row', padding: 18, borderRadius: 12, marginTop: 20, marginBottom: 20, borderLeftWidth: 4},
-  infoIcon: {fontSize: 28, marginRight: 12},
-  infoContent: {flex: 1},
-  infoTitle: {fontSize: 15, fontWeight: 'bold', marginBottom: 10},
-  infoText: {fontSize: 13, lineHeight: 22},
-  
-  emergenciaBox: {padding: 25, borderRadius: 16, marginBottom: 30, elevation: 4, alignItems: 'center'},
-  emergenciaIcon: {fontSize: 48, marginBottom: 15, color: '#fff'},
-  emergenciaTitle: {fontSize: 20, fontWeight: 'bold', color: '#fff', marginBottom: 15},
-  emergenciaTexto: {fontSize: 15, color: '#fff', lineHeight: 26, textAlign: 'center'},
-  
-  lembreteBox: {padding: 18, borderRadius: 12, marginTop: 20, marginBottom: 30, borderWidth: 2, flexDirection: 'row'},
-  lembreteIcon: {fontSize: 28, marginRight: 12},
-  lembreteContent: {flex: 1},
-  lembreteTitle: {fontSize: 15, fontWeight: 'bold', marginBottom: 8},
-  lembreteTexto: {fontSize: 13, lineHeight: 20}
+  container: { flex: 1 },
+  header: { paddingTop: 60, paddingBottom: 30, alignItems: 'center', paddingHorizontal: 20 },
+  backBtn: { alignSelf: 'flex-start', marginBottom: 15, width: 40, height: 40, justifyContent: 'center', alignItems: 'center' },
+  headerEmoji: { fontSize: 64, marginBottom: 15 },
+  title: { fontSize: 28, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 5, textAlign: 'center' },
+  subtitle: { fontSize: 14, color: '#FFFFFF', opacity: 0.9 },
+
+  content: { flex: 1, padding: 20 },
+
+  alertCard: { padding: 20, borderRadius: 12, marginBottom: 20, flexDirection: 'row', alignItems: 'center', elevation: 4 },
+  alertIcon: { fontSize: 32, marginRight: 15, color: '#FFFFFF' },
+  alertText: { flex: 1, fontSize: 14, color: '#FFFFFF', lineHeight: 22, marginLeft: 16 },
+
+  statsCard: { flexDirection: 'row', padding: 20, borderRadius: 12, marginBottom: 20, elevation: 2, alignItems: 'center' },
+  statItem: { flex: 1, alignItems: 'center' },
+  statNumber: { fontSize: 32, fontWeight: 'bold', color: '#F44336', marginBottom: 8 },
+  statLabel: { fontSize: 13, textAlign: 'center' },
+  statDivider: { width: 1, height: 50, marginHorizontal: 20 },
+
+  sectionTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 15 },
+
+  secaoCard: { flexDirection: 'row', padding: 18, borderRadius: 12, marginBottom: 12, elevation: 2, alignItems: 'center' },
+  secaoIconBox: { width: 60, height: 60, borderRadius: 30, justifyContent: 'center', alignItems: 'center', marginRight: 15 },
+  secaoEmoji: { fontSize: 32 },
+  secaoInfo: { flex: 1 },
+  secaoNome: { fontSize: 16, fontWeight: 'bold', marginBottom: 4 },
+  secaoItens: { fontSize: 13 },
+  secaoSeta: { fontSize: 24, fontWeight: 'bold' },
+
+  itemCard: { flexDirection: 'row', padding: 16, borderRadius: 12, marginBottom: 12, elevation: 2, alignItems: 'flex-start' },
+  itemNumero: { width: 32, height: 32, borderRadius: 16, justifyContent: 'center', alignItems: 'center', marginRight: 12, marginTop: 2 },
+  itemNumeroTexto: { color: '#FFFFFF', fontSize: 16, fontWeight: 'bold' },
+  itemTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 4 },
+  itemTexto: { flex: 1, fontSize: 14, lineHeight: 22 },
+
+  infoBox: { flexDirection: 'row', padding: 18, borderRadius: 12, marginTop: 20, marginBottom: 20, borderLeftWidth: 4 },
+  infoIcon: { fontSize: 28, marginRight: 12 },
+  infoContent: { flex: 1 },
+  infoTitle: { fontSize: 15, fontWeight: 'bold', marginBottom: 10 },
+  infoText: { fontSize: 13, lineHeight: 22 },
+
+  emergenciaBox: { padding: 25, borderRadius: 16, marginBottom: 30, elevation: 4, alignItems: 'center' },
+  emergenciaIcon: { fontSize: 48, marginBottom: 15, color: '#FFFFFF' },
+  emergenciaTitle: { fontSize: 20, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 15 },
+  emergenciaTexto: { fontSize: 15, color: '#FFFFFF', lineHeight: 26, textAlign: 'center' },
+
+  lembreteBox: { padding: 18, borderRadius: 12, marginTop: 20, marginBottom: 30, borderWidth: 2, flexDirection: 'row' },
+  lembreteIcon: { fontSize: 28, marginRight: 12 },
+  lembreteContent: { flex: 1 },
+  lembreteTitle: { fontSize: 15, fontWeight: 'bold', marginBottom: 8 },
+  lembreteTexto: { fontSize: 13, lineHeight: 20 }
 });
+

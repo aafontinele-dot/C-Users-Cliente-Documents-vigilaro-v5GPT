@@ -62,6 +62,42 @@ export const Colors = {
 };
 
 // ============================================
+// PALETA DARK MODE - PREMIUM
+// ============================================
+
+export const DarkColors = {
+  // Fundos Premium
+  background: '#0f0f1a',        // Azul escuro profundo
+  surface: '#1a1a2e',           // Card background
+  surfaceVariant: '#252538',    // Elevated surface
+  surfaceAccent: '#2d2d44',     // Borders, dividers
+
+  // SOS/Emergência
+  sosFamily: '#DC2626',         // Vermelho intenso
+  sosPets: '#EA580C',           // Laranja
+
+  // Hubs
+  hubQuem: '#7C3AED',           // Roxo Violeta
+  hubOnde: '#059669',           // Verde Esmeralda  
+  hubOque: '#D97706',           // Laranja Âmbar
+  hubComo: '#10B981',           // Verde Turquesa
+
+  // Alertas
+  alertWarning: '#FBBF24',      // Amarelo
+  alertDanger: '#EF4444',       // Vermelho
+  alertInfo: '#3B82F6',         // Azul
+
+  // Textos
+  textPrimary: '#FFFFFF',
+  textSecondary: 'rgba(255, 255, 255, 0.7)',
+  textTertiary: 'rgba(255, 255, 255, 0.5)',
+
+  // Accent
+  primary: '#00D2FF',
+  secondary: '#38E38E',
+};
+
+// ============================================
 // ESPAÇAMENTOS
 // ============================================
 

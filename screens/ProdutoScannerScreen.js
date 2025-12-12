@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Linking, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { buscarProduto, NIVEIS_PERIGO } from '../data/produtos_scanner';
@@ -144,7 +144,7 @@ export default function ProdutoScannerScreen({ route, navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#F5F5F5',
   },
   header: {
     padding: 16,
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   backButtonText: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: '600',
   },
@@ -169,7 +169,7 @@ const styles = StyleSheet.create({
   produtoNome: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
     textAlign: 'center',
     marginBottom: 8,
   },
@@ -191,12 +191,12 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   nivelTexto: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontWeight: 'bold',
     fontSize: 14,
   },
   codigoCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     margin: 16,
     padding: 16,
     borderRadius: 12,
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   section: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     margin: 16,
     marginTop: 0,
     padding: 16,
@@ -343,12 +343,14 @@ const styles = StyleSheet.create({
   botaoTitulo: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
     marginBottom: 4,
   },
   botaoSubtitulo: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
   },
 });
+
+

@@ -1,3 +1,19 @@
+/**
+ * @deprecated This file is marked for future removal.
+ * 
+ * REASON: Functionality migrated to SOSEmergencyModeScreen.js
+ * - Emergency buttons (192/193) -> Already in SOSEmergencyModeScreen
+ * - Custom contacts -> Migrated to SOSEmergencyModeScreen (CONTATOS button)
+ * - Protocols -> Use PrimeirosSocorrosScreen instead
+ * 
+ * MIGRATION PATH:
+ * - For emergency mode -> SOSEmergencyModeScreen.js
+ * - For protocols/guides -> PrimeirosSocorrosScreen.js
+ * 
+ * DO NOT USE THIS SCREEN FOR NEW FEATURES.
+ * Scheduled for removal in Session 7.4 (after testing period).
+ */
+
 import React, { useState } from "react";
 import {
   View,
@@ -86,7 +102,6 @@ export default function EmergenciaScreen({ navigation }) {
     navigation.navigate("ProtocoloDetalhesScreen", { protocolo });
   };
 
-  // Protocolos combinados: Hardcoded (existentes) + Novos do SafetyContent
   const protocolosHumanos = [
     ...PROTOCOLS, // Novos protocolos do Blog/Ebook
     {
@@ -346,7 +361,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   contactPhone: {
-    fontSize: 10,
+    fontSize: 12,
     color: Colors.textSecondary,
   },
   emptyText: {
@@ -465,3 +480,6 @@ const styles = StyleSheet.create({
     color: '#FFF',
   },
 });
+
+
+

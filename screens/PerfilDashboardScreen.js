@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   View,
   Text,
@@ -380,3 +380,4 @@ const getStyles = (theme) =>
       fontWeight: 'bold',
     },
   });
+

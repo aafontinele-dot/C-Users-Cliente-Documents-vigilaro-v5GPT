@@ -1,8 +1,4 @@
-/**
- * ProtocoloDetalhesScreen.js
- * Tela interativa passo-a-passo para emergências
- * Vigilaro Care V5 - Redesign
- */
+
 
 import React, { useState } from "react";
 import {
@@ -232,3 +228,5 @@ const styles = StyleSheet.create({
         fontFamily: Typography.fontFamily.bold,
     },
 });
+
+

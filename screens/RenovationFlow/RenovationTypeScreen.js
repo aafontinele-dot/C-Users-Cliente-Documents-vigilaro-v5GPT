@@ -71,3 +71,5 @@ const styles = StyleSheet.create({
     cardBody: { flex: 1 },
     cardTitle: { fontSize: Typography.sizes.lg, fontWeight: Typography.weights.bold, color: Colors.textPrimary },
 });
+
+

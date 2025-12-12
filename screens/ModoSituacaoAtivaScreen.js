@@ -1,5 +1,4 @@
-// screens/ModoSituacaoAtivaScreen.js
-import React from 'react';
+﻿import React from 'react';
 import { SafeAreaView, View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 
 export default function ModoSituacaoAtivaScreen({ route, navigation }) {
@@ -48,7 +47,7 @@ export default function ModoSituacaoAtivaScreen({ route, navigation }) {
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.primary} onPress={encerrar}>
-            <Text style={{ color: '#fff', fontWeight: '700' }}>Encerrar situação</Text>
+            <Text style={{ color: '#FFFFFF', fontWeight: '700' }}>Encerrar situação</Text>
           </TouchableOpacity>
         </View>
 
@@ -62,12 +61,12 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFF7ED' }, // leve tom laranja
   inner: { padding: 20 },
   banner: { fontSize: 16, fontWeight: '700', color: '#92400E' },
-  summary: { backgroundColor: '#fff', padding: 14, borderRadius: 12, marginTop: 12 },
+  summary: { backgroundColor: '#FFFFFF', padding: 14, borderRadius: 12, marginTop: 12 },
   summaryLabel: { color: '#6B7280' },
   summaryValue: { fontSize: 28, fontWeight: '800', color: '#F97316' },
   summaryNote: { color: '#475569', marginTop: 8 },
   sectionTitle: { fontSize: 16, fontWeight: '700', color: '#0F172A' },
-  recoCard: { backgroundColor: '#fff', padding: 12, borderRadius: 12, marginTop: 8 },
+  recoCard: { backgroundColor: '#FFFFFF', padding: 12, borderRadius: 12, marginTop: 8 },
   ghost: { marginTop: 12, alignItems: 'center' },
   primary: {
     marginTop: 12,
@@ -77,3 +76,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 });
+
+

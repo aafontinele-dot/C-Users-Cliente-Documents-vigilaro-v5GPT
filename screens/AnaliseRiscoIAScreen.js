@@ -1,8 +1,4 @@
-/**
- * AnaliseRiscoIAScreen.js
- * Exibe resultados da análise IA de riscos ambientais
- * Vigilaro Care V5
- */
+﻿
 
 import React from 'react';
 import {
@@ -198,7 +194,7 @@ export default function AnaliseRiscoIAScreen({ route, navigation }) {
             onPress={callCIATOX}
           >
             <Text style={styles.acaoIcon}>📞</Text>
-            <Text style={[styles.acaoTexto, { color: '#fff' }]}>
+            <Text style={[styles.acaoTexto, { color: '#FFFFFF' }]}>
               Ligar para CIATOX
             </Text>
           </TouchableOpacity>
@@ -232,7 +228,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
     borderBottomColor: '#E0E0E0',
   },
@@ -266,7 +262,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   fotoLabel: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -289,7 +285,7 @@ const styles = StyleSheet.create({
     fontSize: 20,
   },
   nivelGeralTexto: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: 'bold',
   },
@@ -309,7 +305,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   riscoCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -350,7 +346,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   riscoNivelTexto: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontSize: 12,
     fontWeight: 'bold',
   },
@@ -360,7 +356,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   objetoChip: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 20,
@@ -374,7 +370,7 @@ const styles = StyleSheet.create({
   recomendacaoItem: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     padding: 16,
     borderRadius: 12,
     marginBottom: 8,
@@ -384,7 +380,7 @@ const styles = StyleSheet.create({
     height: 28,
     borderRadius: 14,
     backgroundColor: '#007AFF',
-    color: '#fff',
+    color: '#FFFFFF',
     textAlign: 'center',
     lineHeight: 28,
     fontWeight: 'bold',
@@ -429,7 +425,7 @@ const styles = StyleSheet.create({
   acaoButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     padding: 16,
     borderRadius: 12,
     elevation: 2,
@@ -472,3 +468,5 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+
+

@@ -1,8 +1,4 @@
-/**
- * MedicationListScreen.js
- * Tela de listagem e controle de medicações
- * Vigilaro Care V5 - Redesign
- */
+
 
 import React, { useState, useEffect } from "react";
 import {
@@ -242,3 +238,5 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily.bold,
   },
 });
+
+

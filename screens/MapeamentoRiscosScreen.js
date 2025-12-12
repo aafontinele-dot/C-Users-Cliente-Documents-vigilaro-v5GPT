@@ -1,10 +1,4 @@
-/**
- * MapeamentoRiscosScreen.js
- * Mapeamento de Riscos por Cômodo da Casa
- * Sistema completo de checklist personalizado por ambiente
- * Vigilaro Care V5 - VERSÃO COMPLETA (Fases 1+2+3)
- * 16 AMBIENTES | 224 ITENS DE CHECKLIST
- */
+﻿
 
 import React, { useState, useEffect } from 'react';
 import {
@@ -20,9 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 
-// AMBIENTES DA CASA - TODAS AS FASES
 const AMBIENTES = [
-  // === FASE 1: ESSENCIAIS ===
   {
     id: 'cozinha',
     nome: 'Cozinha',
@@ -80,8 +72,7 @@ const AMBIENTES = [
     condicional: 'opcional',
     fase: 1,
   },
-  
-  // === FASE 2: COMPLEMENTARES ===
+
   {
     id: 'area_servico',
     nome: 'Área de Serviço',
@@ -130,8 +121,7 @@ const AMBIENTES = [
     descricao: 'Segurança geral',
     fase: 2,
   },
-  
-  // === FASE 3: OPCIONAIS ===
+
   {
     id: 'garagem',
     nome: 'Garagem',
@@ -184,9 +174,7 @@ const AMBIENTES = [
   },
 ];
 
-// CHECKLISTS POR AMBIENTE
 const CHECKLISTS = {
-  // === FASE 1 ===
   cozinha: {
     categorias: [
       {
@@ -503,7 +491,6 @@ const CHECKLISTS = {
     ],
   },
 
-  // === FASE 2 ===
   area_servico: {
     categorias: [
       {
@@ -740,7 +727,6 @@ const CHECKLISTS = {
     ],
   },
 
-  // === FASE 3 ===
   garagem: {
     categorias: [
       {
@@ -958,22 +944,18 @@ export default function MapeamentoRiscosScreen({ navigation }) {
 
   const carregarDados = async () => {
     try {
-      // Carregar perfis para determinar ambientes condicionais
       const perfisJSON = await AsyncStorage.getItem('perfis_familiares');
       const perfisData = perfisJSON ? JSON.parse(perfisJSON) : [];
       setPerfis(perfisData);
 
-      // Carregar ambientes selecionados
       const ambientesJSON = await AsyncStorage.getItem('ambientes_casa');
       const ambientes = ambientesJSON ? JSON.parse(ambientesJSON) : ['cozinha', 'banheiro', 'sala'];
       setAmbientesSelecionados(ambientes);
 
-      // Carregar dados dos checklists
       const checklistJSON = await AsyncStorage.getItem('checklist_ambientes');
       const checklist = checklistJSON ? JSON.parse(checklistJSON) : {};
       setChecklistData(checklist);
 
-      // Carregar fases visíveis
       const fasesJSON = await AsyncStorage.getItem('fases_mapeamento');
       const fases = fasesJSON ? JSON.parse(fasesJSON) : [1];
       setFasesVisiveis(fases);
@@ -1014,10 +996,8 @@ export default function MapeamentoRiscosScreen({ navigation }) {
   };
 
   const ambientesFiltrados = AMBIENTES.filter(ambiente => {
-    // Filtrar por fases visíveis
     if (!fasesVisiveis.includes(ambiente.fase)) return false;
 
-    // Filtrar por condições
     if (!ambiente.condicional) return true;
     if (ambiente.condicional === 'bebe') return temBebe();
     if (ambiente.condicional === 'crianca') return temCrianca();
@@ -1052,14 +1032,14 @@ export default function MapeamentoRiscosScreen({ navigation }) {
     setModalVisible(true);
   };
 
-  const toggleItem = (ambienteId, categoriaIndex, itemIndex) => {
+  const toggleItem = (ambienteId, categoriaIndex, itemIndex, status) => {
     const key = `${ambienteId}_${categoriaIndex}_${itemIndex}`;
     const novoChecklistData = {
       ...checklistData,
-      [key]: !checklistData[key],
+      [key]: status,
     };
     setChecklistData(novoChecklistData);
-    
+
     setTimeout(() => {
       AsyncStorage.setItem('checklist_ambientes', JSON.stringify(novoChecklistData));
     }, 100);
@@ -1084,7 +1064,7 @@ export default function MapeamentoRiscosScreen({ navigation }) {
   };
 
   const calcularProgressoGeral = () => {
-    const ambientesAtivos = ambientesFiltrados.filter(a => 
+    const ambientesAtivos = ambientesFiltrados.filter(a =>
       !a.condicional || ambientesSelecionados.includes(a.id)
     );
 
@@ -1108,7 +1088,7 @@ export default function MapeamentoRiscosScreen({ navigation }) {
         <View style={styles.botaoExpandirContent}>
           <Text style={styles.botaoExpandirEmoji}>{emoji}</Text>
           <Text style={styles.botaoExpandirTexto}>{titulo}</Text>
-          <Ionicons name="chevron-down" size={24} color="#2196F3" />
+          <Ionicons name="chevron-down" size={24} color="Colors.primary" />
         </View>
       </TouchableOpacity>
     );
@@ -1135,10 +1115,10 @@ export default function MapeamentoRiscosScreen({ navigation }) {
               style={styles.toggleButton}
               onPress={() => toggleAmbiente(ambiente.id)}
             >
-              <Ionicons 
-                name={ativo ? 'checkmark-circle' : 'add-circle-outline'} 
-                size={24} 
-                color={ativo ? '#4CAF50' : '#999'} 
+              <Ionicons
+                name={ativo ? 'checkmark-circle' : 'add-circle-outline'}
+                size={24}
+                color={ativo ? '#4CAF50' : '#999'}
               />
             </TouchableOpacity>
           )}
@@ -1180,21 +1160,44 @@ export default function MapeamentoRiscosScreen({ navigation }) {
 
             {categoria.itens.map((item, itemIndex) => {
               const key = `${ambienteAtual.id}_${catIndex}_${itemIndex}`;
-              const marcado = checklistData[key] || false;
+              const status = checklistData[key] || null; // null, 'ok', 'risco', 'na', 'pendente'
 
               return (
-                <TouchableOpacity
-                  key={itemIndex}
-                  style={styles.checklistItem}
-                  onPress={() => toggleItem(ambienteAtual.id, catIndex, itemIndex)}
-                >
-                  <View style={[styles.checkbox, marcado && styles.checkboxMarcado]}>
-                    {marcado && <Ionicons name="checkmark" size={18} color="#FFF" />}
+                <View key={itemIndex} style={styles.checklistItemCard}>
+                  <Text style={styles.itemTexto}>{item}</Text>
+
+                  <View style={styles.statusButtons}>
+                    <TouchableOpacity
+                      style={[styles.statusBtn, status === 'ok' && styles.statusBtnOk]}
+                      onPress={() => toggleItem(ambienteAtual.id, catIndex, itemIndex, 'ok')}
+                    >
+                      <Ionicons name="checkmark" size={16} color={status === 'ok' ? '#FFF' : '#4CAF50'} />
+                      <Text style={[styles.statusBtnText, status === 'ok' && styles.statusBtnTextActive, { color: status === 'ok' ? '#FFF' : '#4CAF50' }]}>OK</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[styles.statusBtn, status === 'risco' && styles.statusBtnRisco]}
+                      onPress={() => toggleItem(ambienteAtual.id, catIndex, itemIndex, 'risco')}
+                    >
+                      <Ionicons name="alert" size={16} color={status === 'risco' ? '#FFF' : '#F44336'} />
+                      <Text style={[styles.statusBtnText, status === 'risco' && styles.statusBtnTextActive, { color: status === 'risco' ? '#FFF' : '#F44336' }]}>Risco</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[styles.statusBtn, status === 'na' && styles.statusBtnNa]}
+                      onPress={() => toggleItem(ambienteAtual.id, catIndex, itemIndex, 'na')}
+                    >
+                      <Text style={[styles.statusBtnText, status === 'na' && styles.statusBtnTextActive, { color: status === 'na' ? '#FFF' : '#9E9E9E' }]}>N/A</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
+                      style={[styles.statusBtn, status === 'pendente' && styles.statusBtnPendente]}
+                      onPress={() => toggleItem(ambienteAtual.id, catIndex, itemIndex, 'pendente')}
+                    >
+                      <Ionicons name="time" size={16} color={status === 'pendente' ? '#FFF' : '#FF9800'} />
+                    </TouchableOpacity>
                   </View>
-                  <Text style={[styles.itemTexto, marcado && styles.itemTextoMarcado]}>
-                    {item}
-                  </Text>
-                </TouchableOpacity>
+                </View>
               );
             })}
           </View>
@@ -1205,6 +1208,35 @@ export default function MapeamentoRiscosScreen({ navigation }) {
             ✅ Marque os itens conforme você verificar cada ponto de segurança
           </Text>
         </View>
+
+        {/* Botão Próximo Ambiente - aparece sempre */}
+        {(() => {
+          const todosAmbientes = [...ambientesFiltrados];
+          const indexAtual = todosAmbientes.findIndex(a => a.id === ambienteAtual.id);
+          const proximoAmbiente = indexAtual < todosAmbientes.length - 1 ? todosAmbientes[indexAtual + 1] : null;
+
+          if (proximoAmbiente) {
+            return (
+              <TouchableOpacity
+                style={styles.proximoAmbienteBtn}
+                onPress={() => setAmbienteAtual(proximoAmbiente)}
+              >
+                <Ionicons name="arrow-forward" size={20} color="#FFF" />
+                <Text style={styles.proximoAmbienteBtnTexto}>
+                  Próximo: {proximoAmbiente.emoji} {proximoAmbiente.nome}
+                </Text>
+              </TouchableOpacity>
+            );
+          }
+          return null;
+        })()}
+
+        <TouchableOpacity
+          style={styles.voltarBtn}
+          onPress={() => setModalVisible(false)}
+        >
+          <Text style={styles.voltarBtnTexto}>Voltar à Lista de Ambientes</Text>
+        </TouchableOpacity>
       </ScrollView>
     );
   };
@@ -1234,7 +1266,7 @@ export default function MapeamentoRiscosScreen({ navigation }) {
       {/* Progresso Geral */}
       <View style={styles.progressoGeralCard}>
         <View style={styles.progressoGeralHeader}>
-          <Ionicons name="home" size={32} color="#2196F3" />
+          <Ionicons name="home" size={32} color="Colors.primary" />
           <View style={styles.progressoGeralInfo}>
             <Text style={styles.progressoGeralTitulo}>Segurança da Casa</Text>
             <Text style={styles.progressoGeralSubtitulo}>
@@ -1311,9 +1343,9 @@ export default function MapeamentoRiscosScreen({ navigation }) {
               style={styles.modalBackButton}
               onPress={() => setModalVisible(false)}
             >
-              <Ionicons name="close" size={28} color="#333" />
+              <Ionicons name="arrow-back" size={24} color="#333" />
             </TouchableOpacity>
-            <Text style={styles.modalTitle}>Checklist</Text>
+            <Text style={styles.modalTitle}>{ambienteAtual?.emoji} {ambienteAtual?.nome || 'Checklist'}</Text>
             <View style={{ width: 40 }} />
           </View>
 
@@ -1659,4 +1691,128 @@ const styles = StyleSheet.create({
     color: '#2E7D32',
     lineHeight: 20,
   },
+  // Enhanced Footer Styles
+  checklistFooterEnhanced: {
+    padding: 16,
+    marginTop: 16,
+  },
+  progressoAmbienteCard: {
+    backgroundColor: '#F5F5F5',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+  },
+  progressoAmbienteLabel: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 8,
+  },
+  progressoAmbienteBar: {
+    height: 12,
+    backgroundColor: '#E0E0E0',
+    borderRadius: 6,
+    overflow: 'hidden',
+    marginBottom: 8,
+  },
+  progressoAmbienteFill: {
+    height: '100%',
+    backgroundColor: '#4CAF50',
+    borderRadius: 6,
+  },
+  progressoAmbienteTexto: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#333',
+    textAlign: 'center',
+  },
+  ambienteCompletoCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#E8F5E9',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+    gap: 8,
+  },
+  ambienteCompletoTexto: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#2E7D32',
+  },
+  proximoAmbienteBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#2196F3',
+    padding: 16,
+    borderRadius: 12,
+    marginBottom: 12,
+    gap: 8,
+  },
+  proximoAmbienteBtnTexto: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#FFF',
+  },
+  voltarBtn: {
+    alignItems: 'center',
+    padding: 12,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#DDD',
+  },
+  voltarBtnTexto: {
+    fontSize: 14,
+    color: '#666',
+  },
+  // Estilos para checklist com 4 opções
+  checklistItemCard: {
+    backgroundColor: '#F9FAFB',
+    padding: 12,
+    borderRadius: 10,
+    marginBottom: 10,
+  },
+  statusButtons: {
+    flexDirection: 'row',
+    gap: 8,
+    marginTop: 10,
+  },
+  statusBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 8,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E0E0E0',
+    backgroundColor: '#FFF',
+    gap: 4,
+  },
+  statusBtnOk: {
+    backgroundColor: '#4CAF50',
+    borderColor: '#4CAF50',
+  },
+  statusBtnRisco: {
+    backgroundColor: '#F44336',
+    borderColor: '#F44336',
+  },
+  statusBtnNa: {
+    backgroundColor: '#9E9E9E',
+    borderColor: '#9E9E9E',
+  },
+  statusBtnPendente: {
+    backgroundColor: '#FF9800',
+    borderColor: '#FF9800',
+  },
+  statusBtnText: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  statusBtnTextActive: {
+    color: '#FFF',
+  },
 });
+
+

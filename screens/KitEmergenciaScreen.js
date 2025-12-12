@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, StatusBar } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../utils/Theme';
 
 const KIT_ITEMS = [
@@ -18,11 +19,33 @@ const KIT_ITEMS = [
 export default function KitEmergenciaScreen({ navigation }) {
   const [checkedItems, setCheckedItems] = useState([]);
 
-  const toggleItem = (id) => {
+  useEffect(() => {
+    loadState();
+  }, []);
+
+  const loadState = async () => {
+    try {
+      const saved = await AsyncStorage.getItem('@kit_emergencia_state');
+      if (saved) {
+        setCheckedItems(JSON.parse(saved));
+      }
+    } catch (error) {
+      console.error('Error loading kit state:', error);
+    }
+  };
+
+  const toggleItem = async (id) => {
+    let newItems;
     if (checkedItems.includes(id)) {
-      setCheckedItems(checkedItems.filter(item => item !== id));
+      newItems = checkedItems.filter(item => item !== id);
     } else {
-      setCheckedItems([...checkedItems, id]);
+      newItems = [...checkedItems, id];
+    }
+    setCheckedItems(newItems);
+    try {
+      await AsyncStorage.setItem('@kit_emergencia_state', JSON.stringify(newItems));
+    } catch (error) {
+      console.error('Error saving kit state:', error);
     }
   };
 
@@ -173,3 +196,4 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
 });
+

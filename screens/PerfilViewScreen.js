@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useTheme } from '../utils/ThemeContext';
@@ -320,9 +320,9 @@ const s = StyleSheet.create({
   container: {flex: 1},
   header: {paddingTop: 60, paddingBottom: 30, alignItems: 'center', paddingHorizontal: 20},
   backBtn: {alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.3)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, marginBottom: 15},
-  backText: {color: '#fff', fontSize: 14, fontWeight: 'bold'},
+  backText: {color: '#FFFFFF', fontSize: 14, fontWeight: 'bold'},
   headerEmoji: {fontSize: 64, marginBottom: 15},
-  title: {fontSize: 28, fontWeight: 'bold', color: '#fff'},
+  title: {fontSize: 28, fontWeight: 'bold', color: '#FFFFFF'},
   
   content: {flex: 1, padding: 20},
   
@@ -349,5 +349,6 @@ const s = StyleSheet.create({
   
   btnEditar: {padding: 18, borderRadius: 12, alignItems: 'center', marginBottom: 15, elevation: 3},
   btnRedefinir: {padding: 18, borderRadius: 12, alignItems: 'center', marginBottom: 20, elevation: 3},
-  btnText: {fontSize: 16, fontWeight: 'bold', color: '#fff'}
+  btnText: {fontSize: 16, fontWeight: 'bold', color: '#FFFFFF'}
 });
+

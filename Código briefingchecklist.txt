@@ -1,0 +1,1069 @@
+{
+  "checklist": [
+    {
+      "id": "Q0001",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_familia",
+      "area": "perfil",
+      "ambiente": "Composição da família",
+      "pergunta": "Há bebê(s) (0–2 anos) na casa?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["perfil", "faixa_etaria"]
+    },
+    {
+      "id": "Q0002",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_familia",
+      "area": "perfil",
+      "ambiente": "Composição da família",
+      "pergunta": "Há criança(s) (2–12 anos) na casa?",
+      "grupos_sensiveis": ["crianca"],
+      "tags": ["perfil", "faixa_etaria"]
+    },
+    {
+      "id": "Q0003",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_familia",
+      "area": "perfil",
+      "ambiente": "Composição da família",
+      "pergunta": "Há adolescente(s) (13–17 anos) na casa?",
+      "grupos_sensiveis": ["adolescente"],
+      "tags": ["perfil", "faixa_etaria"]
+    },
+    {
+      "id": "Q0004",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_familia",
+      "area": "perfil",
+      "ambiente": "Composição da família",
+      "pergunta": "Há adulto(s) (18–59 anos) na casa?",
+      "grupos_sensiveis": ["adulto"],
+      "tags": ["perfil", "faixa_etaria"]
+    },
+    {
+      "id": "Q0005",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_familia",
+      "area": "perfil",
+      "ambiente": "Composição da família",
+      "pergunta": "Há idoso(s) (60+ anos) na casa?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["perfil", "faixa_etaria", "queda"]
+    },
+    {
+      "id": "Q0006",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_familia",
+      "area": "perfil",
+      "ambiente": "Composição da família",
+      "pergunta": "Há gestante(s) na casa?",
+      "grupos_sensiveis": ["gestante"],
+      "tags": ["perfil", "faixa_etaria"]
+    },
+    {
+      "id": "Q0007",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_familia",
+      "area": "perfil",
+      "ambiente": "Composição da família",
+      "pergunta": "Há pessoa(s) com deficiência (PCD) morando ou circulando com frequência na casa?",
+      "grupos_sensiveis": ["pcd"],
+      "tags": ["perfil", "acessibilidade"]
+    },
+    {
+      "id": "Q0008",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_familia",
+      "area": "perfil",
+      "ambiente": "Condições de saúde",
+      "pergunta": "Algum morador possui limitação visual importante?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["perfil", "visao"]
+    },
+    {
+      "id": "Q0009",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_familia",
+      "area": "perfil",
+      "ambiente": "Condições de saúde",
+      "pergunta": "Algum morador possui limitação auditiva importante?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["perfil", "audicao"]
+    },
+    {
+      "id": "Q0010",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_familia",
+      "area": "perfil",
+      "ambiente": "Condições de saúde",
+      "pergunta": "Algum morador possui limitação cognitiva ou de compreensão (como demência, autismo ou deficiência intelectual)?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["perfil", "cognicao"]
+    },
+    {
+      "id": "Q0011",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_rotina",
+      "area": "perfil",
+      "ambiente": "Rotina do imóvel",
+      "pergunta": "A casa fica vazia por longos períodos (viagens, casa de veraneio, trabalho)?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["rotina", "ferias", "seguranca_patrimonial"]
+    },
+    {
+      "id": "Q0012",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_rotina",
+      "area": "perfil",
+      "ambiente": "Rotina do imóvel",
+      "pergunta": "Há pessoas que passam muito tempo sozinhas em casa, como idosos ou PCDs?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["rotina", "isolamento"]
+    },
+    {
+      "id": "Q0013",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_rotina",
+      "area": "perfil",
+      "ambiente": "Rotina do imóvel",
+      "pergunta": "Existem cuidadores formais ou informais (babás, cuidadores de idosos, familiares) envolvidos na rotina da casa?",
+      "grupos_sensiveis": ["bebe", "crianca", "idoso", "pcd"],
+      "tags": ["rotina", "cuidadores"]
+    },
+    {
+      "id": "Q0014",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_rotina",
+      "area": "perfil",
+      "ambiente": "Rotina do imóvel",
+      "pergunta": "A família realiza com frequência reparos, consertos ou pequenas obras e oficinas domésticas no imóvel?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["rotina", "oficina_domestica"]
+    },
+    {
+      "id": "Q0015",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_rotina",
+      "area": "perfil",
+      "ambiente": "Férias e viagens",
+      "pergunta": "A família costuma viajar nas férias, deixando o imóvel fechado por vários dias?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["rotina", "ferias"]
+    },
+    {
+      "id": "Q0016",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_rotina",
+      "area": "perfil",
+      "ambiente": "Férias e viagens",
+      "pergunta": "Em viagens, algum vizinho ou familiar costuma ser avisado para acompanhar a casa?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["ferias", "rede_apoio"]
+    },
+
+    {
+      "id": "Q0101",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Quintal",
+      "pergunta": "O piso do quintal é regular, sem buracos ou desníveis perigosos?",
+      "grupos_sensiveis": ["crianca", "idoso", "pcd", "gestante"],
+      "tags": ["queda", "area_externa"]
+    },
+    {
+      "id": "Q0102",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Quintal",
+      "pergunta": "Há boa iluminação no quintal durante a noite?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "iluminacao", "area_externa"]
+    },
+    {
+      "id": "Q0103",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Quintal",
+      "pergunta": "Produtos de limpeza, ferramentas e materiais de construção não ficam ao alcance de crianças no quintal?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["intoxicacao", "corte", "area_externa"]
+    },
+    {
+      "id": "Q0104",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Quintal",
+      "pergunta": "Quando bebês ou crianças estão brincando no quintal, sempre há supervisão de um adulto?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["supervisao", "area_externa"]
+    },
+    {
+      "id": "Q0105",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Quintal (riscos de acidentes)",
+      "pergunta": "Existem objetos cortantes ou pontiagudos acessíveis no quintal (ferros, madeiras, vidros)?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["corte", "perfurocortante", "area_externa"]
+    },
+    {
+      "id": "Q0106",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Quintal (riscos de acidentes)",
+      "pergunta": "Há pontos de escorregamento no quintal (limo, água parada, gordura)?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante", "crianca"],
+      "tags": ["queda", "escorregamento", "area_externa"]
+    },
+    {
+      "id": "Q0107",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Quintal (riscos de acidentes)",
+      "pergunta": "Há obstáculos na rota de circulação do quintal que aumentem o risco de queda, especialmente para idosos e PCDs?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "obstaculos", "area_externa"]
+    },
+    {
+      "id": "Q0110",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Jardinagem / horta caseira",
+      "pergunta": "As ferramentas de jardinagem (tesouras, enxadas, facões) são guardadas em local trancado ou fora do alcance de crianças?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["corte", "perfurocortante", "area_externa"]
+    },
+    {
+      "id": "Q0111",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Jardinagem / horta caseira",
+      "pergunta": "Não há plantas tóxicas em locais onde bebês ou crianças possam ter acesso fácil?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["intoxicacao", "area_externa"]
+    },
+    {
+      "id": "Q0112",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Jardinagem / horta caseira",
+      "pergunta": "Quem realiza a jardinagem utiliza luvas ou EPIs básicos quando manuseia solo, adubos ou produtos químicos?",
+      "grupos_sensiveis": ["adulto", "idoso", "gestante"],
+      "tags": ["epi", "produtos_quimicos", "area_externa"]
+    },
+    {
+      "id": "Q0115",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Áreas coletivas residenciais",
+      "pergunta": "As áreas coletivas residenciais possuem regras claras de uso, especialmente para crianças?",
+      "grupos_sensiveis": ["bebe", "crianca", "adolescente"],
+      "tags": ["regras", "area_comum"]
+    },
+    {
+      "id": "Q0116",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Áreas coletivas residenciais",
+      "pergunta": "Há sinalização de riscos (pisos molhados, degraus, rampas) nas áreas coletivas?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["queda", "sinalizacao", "area_comum"]
+    },
+    {
+      "id": "Q0117",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Áreas coletivas residenciais",
+      "pergunta": "Idosos e PCDs conseguem acessar as áreas coletivas com segurança (rampas, corrimãos, boa iluminação)?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["acessibilidade", "queda", "area_comum"]
+    },
+    {
+      "id": "Q0120",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Piscina",
+      "pergunta": "A piscina possui barreira física (grade, portão com trava ou capa de proteção)?",
+      "grupos_sensiveis": ["bebe", "crianca", "idoso", "pcd"],
+      "tags": ["afogamento", "area_externa", "lazer"]
+    },
+    {
+      "id": "Q0121",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Piscina",
+      "pergunta": "Crianças nunca ficam sozinhas próximas à piscina?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["afogamento", "supervisao", "lazer"]
+    },
+    {
+      "id": "Q0122",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Piscina",
+      "pergunta": "O entorno da piscina possui piso antiderrapante ou com boa aderência?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante", "crianca"],
+      "tags": ["queda", "escorregamento", "lazer"]
+    },
+    {
+      "id": "Q0123",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Piscina",
+      "pergunta": "Há equipamento de salvamento básico (bóia, alcançador) próximo à piscina?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["afogamento", "lazer"]
+    },
+    {
+      "id": "Q0124",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Piscina",
+      "pergunta": "Gestantes, idosos e PCDs têm apoio adequado para entrar e sair da piscina (degraus, corrimão)?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "afogamento", "lazer"]
+    },
+    {
+      "id": "Q0130",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Oficinas domésticas",
+      "pergunta": "Ferramentas elétricas e manuais são guardadas em armários trancados ou fora do alcance de crianças?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["corte", "choque_eletrico", "oficina"]
+    },
+    {
+      "id": "Q0131",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Oficinas domésticas",
+      "pergunta": "Tomadas e extensões da oficina estão em bom estado, sem fios desencapados?",
+      "grupos_sensiveis": ["adulto", "idoso", "pcd"],
+      "tags": ["choque_eletrico", "incendio", "oficina"]
+    },
+    {
+      "id": "Q0132",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Oficinas domésticas",
+      "pergunta": "Crianças não têm acesso livre à oficina doméstica?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["supervisao", "oficina"]
+    },
+    {
+      "id": "Q0133",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Oficinas domésticas",
+      "pergunta": "Há ventilação adequada quando se utilizam tintas, solventes ou produtos químicos na oficina?",
+      "grupos_sensiveis": ["adulto", "idoso", "gestante", "pcd"],
+      "tags": ["inalacao", "produtos_quimicos", "oficina"]
+    },
+    {
+      "id": "Q0140",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Depósitos 'guarda-tudo'",
+      "pergunta": "O depósito está organizado, sem pilhas instáveis de caixas e objetos que possam cair?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["queda_objetos", "organizacao"]
+    },
+    {
+      "id": "Q0141",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Depósitos 'guarda-tudo'",
+      "pergunta": "Produtos inflamáveis (tintas, solventes, combustíveis) são guardados em recipientes adequados e longe de fontes de calor?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["incendio", "explosao", "produtos_quimicos"]
+    },
+    {
+      "id": "Q0142",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Depósitos 'guarda-tudo'",
+      "pergunta": "O local possui ventilação adequada para evitar acúmulo de vapores tóxicos?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["inalacao", "produtos_quimicos"]
+    },
+    {
+      "id": "Q0143",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Depósitos 'guarda-tudo'",
+      "pergunta": "Crianças e pessoas com déficit cognitivo não têm acesso ao depósito sem supervisão?",
+      "grupos_sensiveis": ["crianca", "bebe", "pcd", "idoso"],
+      "tags": ["supervisao", "organizacao"]
+    },
+    {
+      "id": "Q0150",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Varanda / área / sacadas",
+      "pergunta": "Varandas e sacadas possuem grades ou redes de proteção adequadas, principalmente onde circulam crianças?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["queda", "altura"]
+    },
+    {
+      "id": "Q0151",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Varanda / área / sacadas",
+      "pergunta": "Idosos e PCDs têm apoio firme (corrimãos, guarda-corpos) nas varandas e sacadas?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["queda", "acessibilidade"]
+    },
+    {
+      "id": "Q0152",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Varanda / área / sacadas",
+      "pergunta": "Não há móveis próximos às bordas que permitam que crianças subam e alcancem o guarda-corpo?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["queda", "altura"]
+    },
+    {
+      "id": "Q0153",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Varanda / área / sacadas",
+      "pergunta": "O piso das varandas e áreas externas não é excessivamente escorregadio, especialmente quando molhado?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante", "crianca"],
+      "tags": ["queda", "escorregamento"]
+    },
+    {
+      "id": "Q0160",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Garagem",
+      "pergunta": "A circulação de veículos e pessoas na garagem é bem definida, evitando que crianças circulem entre carros?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["atropelamento", "area_externa"]
+    },
+    {
+      "id": "Q0161",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Garagem",
+      "pergunta": "Há boa iluminação na entrada e dentro da garagem?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "colisao", "iluminacao"]
+    },
+    {
+      "id": "Q0162",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Garagem",
+      "pergunta": "Produtos químicos automotivos (óleos, combustíveis, limpa-vidros) ficam fora do alcance de crianças?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["intoxicacao", "produtos_quimicos"]
+    },
+    {
+      "id": "Q0163",
+      "tipo_edificacao": ["sobrado", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_externa",
+      "ambiente": "Garagem",
+      "pergunta": "Não há acúmulo de objetos na garagem que possa atrapalhar a circulação e servir de obstáculo para idosos ou PCDs?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["queda", "obstaculos"]
+    },
+
+    {
+      "id": "Q0200",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Sala",
+      "pergunta": "Tapetes na sala são firmes ou possuem material antiderrapante na base?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante", "crianca"],
+      "tags": ["queda", "escorregamento", "area_interna"]
+    },
+    {
+      "id": "Q0201",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Sala",
+      "pergunta": "Móveis da sala não obstruem a circulação, especialmente para idosos e PCDs?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["queda", "acessibilidade"]
+    },
+    {
+      "id": "Q0202",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Sala",
+      "pergunta": "Cabos de TV, carregadores e extensões não atravessam áreas de passagem?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["queda", "organizacao"]
+    },
+    {
+      "id": "Q0203",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Sala",
+      "pergunta": "Móveis com quinas vivas possuem proteção em casas com bebês ou crianças?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["impacto", "corte"]
+    },
+    {
+      "id": "Q0210",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Cozinha e copa",
+      "pergunta": "Panelas no fogão ficam com os cabos voltados para dentro, fora do alcance de crianças?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["queimadura", "cozinha"]
+    },
+    {
+      "id": "Q0211",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Cozinha e copa",
+      "pergunta": "Produtos de limpeza na cozinha ficam em armários altos ou trancados, fora do alcance de crianças?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["intoxicacao", "produtos_quimicos", "cozinha"]
+    },
+    {
+      "id": "Q0212",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Cozinha e copa",
+      "pergunta": "Facas e utensílios cortantes são guardados em gavetas com trava ou locais elevados?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["corte", "cozinha"]
+    },
+    {
+      "id": "Q0213",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Cozinha e copa",
+      "pergunta": "O piso da cozinha é mantido seco e limpo para evitar escorregões?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante", "crianca"],
+      "tags": ["queda", "escorregamento", "cozinha"]
+    },
+    {
+      "id": "Q0214",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Cozinha e copa",
+      "pergunta": "Existe tapete antiderrapante em frente à pia ou áreas de maior umidade?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "escorregamento", "cozinha"]
+    },
+    {
+      "id": "Q0220",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Despensa",
+      "pergunta": "Medicamentos não são guardados junto com alimentos na despensa?",
+      "grupos_sensiveis": ["bebe", "crianca", "idoso"],
+      "tags": ["intoxicacao", "organizacao"]
+    },
+    {
+      "id": "Q0221",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Despensa",
+      "pergunta": "Alimentos vencidos ou estragados são descartados regularmente?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["alimento", "saude"]
+    },
+    {
+      "id": "Q0230",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Utensílios domésticos e eletrodomésticos",
+      "pergunta": "Eletrodomésticos possuem tomada e plugues em bom estado, sem fios desencapados?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["choque_eletrico", "incendio"]
+    },
+    {
+      "id": "Q0231",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Utensílios domésticos e eletrodomésticos",
+      "pergunta": "Há tomada adequada e aterramento para eletrodomésticos de maior potência (micro-ondas, geladeira, máquina de lavar)?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["choque_eletrico", "incendio"]
+    },
+    {
+      "id": "Q0232",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Utensílios domésticos e eletrodomésticos",
+      "pergunta": "Bebês e crianças não têm acesso a pequenos objetos que possam causar engasgo?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["engasgo", "asfixia"]
+    },
+    {
+      "id": "Q0240",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Quartos (geral)",
+      "pergunta": "Há caminho livre da cama até a porta, sem obstáculos que possam causar quedas à noite?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "area_interna"]
+    },
+    {
+      "id": "Q0241",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Quartos (geral)",
+      "pergunta": "Tomadas e fios no quarto não ficam expostos onde crianças possam mexer?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["choque_eletrico", "crianca"]
+    },
+    {
+      "id": "Q0242",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "O berço do bebê segue normas de segurança (grades adequadas e sem objetos soltos em excesso)?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["asfixia", "queda", "sono_seguro"]
+    },
+    {
+      "id": "Q0243",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "Não há cordões, fios ou cortinas ao alcance do bebê que representem risco de estrangulamento?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["estrangulamento", "cordoes"]
+    },
+    {
+      "id": "Q0244",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança / adolescentes",
+      "pergunta": "Brinquedos estão em bom estado, sem peças quebradas ou muito pequenas para crianças pequenas?",
+      "grupos_sensiveis": ["crianca", "bebe"],
+      "tags": ["engasgo", "corte"]
+    },
+    {
+      "id": "Q0245",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança / adolescentes",
+      "pergunta": "Medicamentos, produtos de higiene ou cosméticos não ficam ao alcance de crianças no quarto?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["intoxicacao", "crianca"]
+    },
+    {
+      "id": "Q0246",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos / PCD",
+      "pergunta": "Idosos e PCDs conseguem levantar da cama e circular no quarto com segurança (espaço para andador, cadeira de rodas, etc.)?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["acessibilidade", "queda"]
+    },
+    {
+      "id": "Q0247",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos / PCD",
+      "pergunta": "Há apoio próximo à cama (como criados-mudos firmes ou barras) para auxiliar idosos e PCDs?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["queda", "apoio"]
+    },
+    {
+      "id": "Q0250",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Banheiros",
+      "pergunta": "Existem barras de apoio no box/banheira e próximo ao vaso sanitário para idosos, PCDs e gestantes?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "banheiro", "acessibilidade"]
+    },
+    {
+      "id": "Q0251",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Banheiros",
+      "pergunta": "O piso do box possui tapete ou superfície antiderrapante?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante", "crianca"],
+      "tags": ["queda", "escorregamento", "banheiro"]
+    },
+    {
+      "id": "Q0252",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Banheiros",
+      "pergunta": "Medicamentos, produtos de higiene e cosméticos ficam fora do alcance de crianças no banheiro?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["intoxicacao", "crianca"]
+    },
+    {
+      "id": "Q0253",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Banheiros",
+      "pergunta": "O banheiro possui boa ventilação para evitar mofo e excesso de umidade?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["respiratorio", "mofo"]
+    },
+    {
+      "id": "Q0260",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Área de serviço e lavanderia",
+      "pergunta": "Produtos de limpeza e roupas químicas (como alvejantes) ficam em armários fechados ou fora do alcance de crianças?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["intoxicacao", "produtos_quimicos"]
+    },
+    {
+      "id": "Q0261",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Área de serviço e lavanderia",
+      "pergunta": "Baldes com água não ficam no chão cheios, para evitar risco de afogamento de bebês?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["afogamento", "crianca"]
+    },
+    {
+      "id": "Q0262",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Área de serviço e lavanderia",
+      "pergunta": "A máquina de lavar possui trava de segurança e não é utilizada com crianças por perto sem supervisão?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["aprisionamento", "afogamento"]
+    },
+    {
+      "id": "Q0263",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Área de serviço e lavanderia",
+      "pergunta": "Há ventilação adequada na área de serviço, especialmente ao usar produtos químicos?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["inalacao", "produtos_quimicos"]
+    },
+    {
+      "id": "Q0270",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Garagem interna",
+      "pergunta": "Portões e portas entre garagem e área interna possuem travas para evitar que crianças acessem a garagem sozinhas?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["atropelamento", "area_interna"]
+    },
+    {
+      "id": "Q0271",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Garagem interna",
+      "pergunta": "Há ventilação adequada para dissipar gases de escape de veículos na garagem?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["intoxicacao", "fumos"]
+    },
+    {
+      "id": "Q0272",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "area_interna",
+      "ambiente": "Garagem interna",
+      "pergunta": "O caminho entre a garagem e o interior da casa é bem iluminado e livre de obstáculos?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "colisao"]
+    },
+
+    {
+      "id": "Q0300",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "GLP e gás",
+      "pergunta": "Mangueiras e registros de gás estão dentro do prazo de validade?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["glp", "incendio", "explosao"]
+    },
+    {
+      "id": "Q0301",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "GLP e gás",
+      "pergunta": "Não há cheiro de gás ou sinais de vazamento próximo ao fogão, botijão ou central de gás?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["glp", "vazamento"]
+    },
+    {
+      "id": "Q0302",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "GLP e gás",
+      "pergunta": "O botijão ou central de gás está em local ventilado e fora de ambientes totalmente fechados?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["glp", "ventilacao"]
+    },
+    {
+      "id": "Q0303",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "GLP e gás",
+      "pergunta": "Os moradores sabem como fechar o registro principal de gás em caso de emergência?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["glp", "emergencia"]
+    },
+    {
+      "id": "Q0310",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "Instalações elétricas",
+      "pergunta": "Tomadas acessíveis a crianças possuem protetores?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["choque_eletrico", "crianca"]
+    },
+    {
+      "id": "Q0311",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "Instalações elétricas",
+      "pergunta": "Não há fios desencapados, gambiarras ou extensões sobrecarregadas em uso?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["choque_eletrico", "incendio"]
+    },
+    {
+      "id": "Q0312",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "Instalações elétricas",
+      "pergunta": "Iluminação em escadas, corredores e entradas é suficiente para circulação segura, especialmente de idosos e PCDs?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "iluminacao"]
+    },
+    {
+      "id": "Q0313",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "Instalações elétricas",
+      "pergunta": "Equipamentos de grande potência (como chuveiros e aquecedores) estão ligados em circuitos e disjuntores adequados?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["choque_eletrico", "incendio"]
+    },
+    {
+      "id": "Q0320",
+      "tipo_edificacao": ["sobrado"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "Escadas internas",
+      "pergunta": "As escadas possuem corrimão firme em pelo menos um dos lados?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante", "crianca"],
+      "tags": ["queda", "escada"]
+    },
+    {
+      "id": "Q0321",
+      "tipo_edificacao": ["sobrado"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "Escadas internas",
+      "pergunta": "Os degraus das escadas têm altura regular e boa visibilidade (sem degraus escondidos)?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante", "crianca"],
+      "tags": ["queda", "escada"]
+    },
+    {
+      "id": "Q0322",
+      "tipo_edificacao": ["sobrado"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "Escadas internas",
+      "pergunta": "Há barreiras ou portões para impedir que bebês e crianças acessem as escadas sozinhos?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["queda", "escada", "supervisao"]
+    },
+    {
+      "id": "Q0323",
+      "tipo_edificacao": ["sobrado"],
+      "bloco": "sobrado",
+      "area": "temas_transversais",
+      "ambiente": "Escadas internas",
+      "pergunta": "A iluminação das escadas é adequada durante o dia e à noite?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante", "crianca"],
+      "tags": ["queda", "iluminacao", "escada"]
+    },
+    {
+      "id": "Q0330",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_rotina",
+      "area": "temas_transversais",
+      "ambiente": "Férias e viagens",
+      "pergunta": "Antes de viagens, alguém revisa gás, elétrica e trancas de portas e janelas?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["ferias", "seguranca_patrimonial"]
+    },
+    {
+      "id": "Q0331",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_rotina",
+      "area": "temas_transversais",
+      "ambiente": "Férias e viagens",
+      "pergunta": "Durante ausências prolongadas, há alguém de confiança que possa verificar o imóvel periodicamente?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["ferias", "rede_apoio"]
+    },
+    {
+      "id": "Q0332",
+      "tipo_edificacao": ["todas"],
+      "bloco": "perfil_rotina",
+      "area": "temas_transversais",
+      "ambiente": "Férias e viagens",
+      "pergunta": "Eletrodomésticos não essenciais são desligados da tomada antes de viagens mais longas?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["ferias", "incendio"]
+    },
+
+    {
+      "id": "Q0400",
+      "tipo_edificacao": ["apartamento"],
+      "bloco": "apartamento",
+      "area": "area_externa",
+      "ambiente": "Áreas coletivas de condomínio",
+      "pergunta": "As áreas coletivas de uso do condomínio possuem sinalização visível de regras e horários de uso?",
+      "grupos_sensiveis": ["geral"],
+      "tags": ["regras", "area_comum"]
+    },
+    {
+      "id": "Q0401",
+      "tipo_edificacao": ["apartamento"],
+      "bloco": "apartamento",
+      "area": "area_externa",
+      "ambiente": "Áreas coletivas de condomínio",
+      "pergunta": "Pisos de áreas comuns são antiderrapantes ou possuem sinalização quando estão molhados?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "area_comum"]
+    },
+    {
+      "id": "Q0402",
+      "tipo_edificacao": ["apartamento"],
+      "bloco": "apartamento",
+      "area": "area_externa",
+      "ambiente": "Áreas coletivas de condomínio",
+      "pergunta": "Há rotas de circulação bem definidas para pedestres em garagens e áreas de acesso a blocos?",
+      "grupos_sensiveis": ["idoso", "pcd", "crianca"],
+      "tags": ["queda", "atropelamento", "area_comum"]
+    },
+    {
+      "id": "Q0410",
+      "tipo_edificacao": ["apartamento"],
+      "bloco": "apartamento",
+      "area": "area_externa",
+      "ambiente": "Piscina do condomínio",
+      "pergunta": "Regras de uso da piscina (crianças acompanhadas, horários, proibição de vidro) estão claramente afixadas?",
+      "grupos_sensiveis": ["bebe", "crianca", "adolescente", "geral"],
+      "tags": ["afogamento", "lazer", "regras"]
+    },
+    {
+      "id": "Q0411",
+      "tipo_edificacao": ["apartamento"],
+      "bloco": "apartamento",
+      "area": "area_externa",
+      "ambiente": "Piscina do condomínio",
+      "pergunta": "Há controle de acesso à área da piscina (portão fechado, travas ou monitoramento)?",
+      "grupos_sensiveis": ["bebe", "crianca"],
+      "tags": ["afogamento", "lazer"]
+    },
+
+    {
+      "id": "Q0500",
+      "tipo_edificacao": ["conjunto_blocos"],
+      "bloco": "conjunto_blocos",
+      "area": "area_externa",
+      "ambiente": "Circulação entre blocos",
+      "pergunta": "Os caminhos entre os blocos têm iluminação adequada para circulação noturna segura?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante"],
+      "tags": ["queda", "iluminacao", "area_externa"]
+    },
+    {
+      "id": "Q0501",
+      "tipo_edificacao": ["conjunto_blocos"],
+      "bloco": "conjunto_blocos",
+      "area": "area_externa",
+      "ambiente": "Circulação entre blocos",
+      "pergunta": "Os pisos e calçadas entre blocos são nivelados, sem buracos ou desníveis perigosos?",
+      "grupos_sensiveis": ["idoso", "pcd", "gestante", "crianca"],
+      "tags": ["queda", "area_externa"]
+    },
+    {
+      "id": "Q0502",
+      "tipo_edificacao": ["conjunto_blocos"],
+      "bloco": "conjunto_blocos",
+      "area": "area_externa",
+      "ambiente": "Circulação entre blocos",
+      "pergunta": "Há rota segura para pessoas com mobilidade reduzida entre blocos e áreas comuns?",
+      "grupos_sensiveis": ["pcd", "idoso", "gestante"],
+      "tags": ["acessibilidade", "area_externa"]
+    }
+  ]
+}

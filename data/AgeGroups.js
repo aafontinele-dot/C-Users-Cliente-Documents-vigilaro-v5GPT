@@ -13,7 +13,10 @@ export const AGE_GROUPS = [
             { id: 'b4', text: 'Queimaduras (água do banho, mamadeira)' },
             { id: 'b5', text: 'Engasgo com pequenos objetos/alimentos' },
             { id: 'b6', text: 'Intoxicação por medicamentos/produtos' },
-            { id: 'b7', text: 'Estrangulamento (cordões de cortina/chupeta)' }
+            { id: 'b7', text: 'Estrangulamento (cordões de cortina/chupeta)' },
+            { id: 'b8', text: 'Uso de Andadores (Risco de quedas graves - Contraindicado)' },
+            { id: 'b9', text: 'Sufocamento com Protetores de Berço/Kit Berço' },
+            { id: 'b10', text: 'SIDS (Morte Súbita) - Dormir de bruços' }
         ],
         checklist: [
             { id: 'cb1', text: 'Berço livre de objetos soltos?' },
@@ -22,7 +25,10 @@ export const AGE_GROUPS = [
             { id: 'cb4', text: 'Cordões de cortina fora de alcance?' },
             { id: 'cb5', text: 'Remédios e produtos de limpeza trancados?' },
             { id: 'cb6', text: 'Portões de segurança em escadas?' },
-            { id: 'cb7', text: 'Temperatura da água testada antes do banho?' }
+            { id: 'cb7', text: 'Temperatura da água testada antes do banho?' },
+            { id: 'cb8', text: 'Bebê dorme de barriga para cima (prevenção SIDS)?' },
+            { id: 'cb9', text: 'Berço SEM protetores, travesseiros ou bichos de pelúcia?' },
+            { id: 'cb10', text: 'Bebê Conforto: Cabeça não ultrapassa o topo do assento?' }
         ]
     },
     {
@@ -128,7 +134,7 @@ export const AGE_GROUPS = [
         id: 'pcds',
         title: 'PCDs',
         subtitle: 'Acessibilidade',
-        icon: 'wheelchair-outline',
+        icon: 'accessibility-outline',
         color: '#EC4899', // Pink
         description: 'Adaptações para segurança e conforto.',
         risks: [

@@ -1,8 +1,4 @@
-/**
- * PerfisConfiguracoesMenu.js
- * Submenu com lista de opções - Perfis e Configurações
- * Vigilaro Care V5
- */
+﻿
 
 import React from 'react';
 import {
@@ -18,21 +14,27 @@ import { Colors, Typography } from '../utils/Theme';
 
 export default function PerfisConfiguracoesMenu({ navigation }) {
   const menuItems = [
-    { 
-      icon: '👤', 
-      title: 'Perfis Familiares', 
+    {
+      icon: '👤',
+      title: 'Perfis Familiares',
       route: 'PerfilWizard',
       color: '#2196F3'
     },
-    { 
-      icon: '🛡️', 
-      title: 'Dispositivos de Segurança', 
+    {
+      icon: '🎙️',
+      title: 'Voz do Assistente',
+      route: 'VoiceConfig',
+      color: '#6366F1'
+    },
+    {
+      icon: '🛡️',
+      title: 'Dispositivos de Segurança',
       route: 'DispositivosSeguranca',
       color: '#4CAF50'
     },
-    { 
-      icon: 'ℹ️', 
-      title: 'Sobre o Vigilaro Care', 
+    {
+      icon: 'ℹ️',
+      title: 'Sobre o Vigilaro Care',
       route: 'Sobre',
       color: '#9C27B0'
     },
@@ -40,15 +42,15 @@ export default function PerfisConfiguracoesMenu({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <StatusBar 
-        barStyle="light-content" 
+      <StatusBar
+        barStyle="light-content"
         backgroundColor="#9C27B0"
         translucent={false}
       />
-      
+
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
@@ -58,7 +60,7 @@ export default function PerfisConfiguracoesMenu({ navigation }) {
         <View style={styles.headerSpacer} />
       </View>
 
-      <ScrollView 
+      <ScrollView
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
       >
@@ -160,3 +162,4 @@ const styles = StyleSheet.create({
     color: Colors.textTertiary,
   },
 });
+

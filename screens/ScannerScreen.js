@@ -1,8 +1,4 @@
-/**
- * ScannerScreen.js
- * Tela de Scanner Inteligente com IA
- * Vigilaro Care V5
- */
+
 
 import React, { useState, useRef, useEffect } from 'react';
 import {
@@ -22,7 +18,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../utils/Theme';
 import { VisionService } from '../services/VisionService';
-import { GamificationService } from '../services/GamificationService';
+import GamificationService from '../services/GamificationService';
 
 const { width, height } = Dimensions.get('window');
 
@@ -34,7 +30,6 @@ export default function ScannerScreen({ navigation }) {
   const [analysisResult, setAnalysisResult] = useState(null);
   const [facing, setFacing] = useState('back');
 
-  // Animação de pulso para o scanner
   const pulseAnim = useRef(new Animated.Value(1)).current;
 
   useEffect(() => {
@@ -76,7 +71,6 @@ export default function ScannerScreen({ navigation }) {
     try {
       const result = await VisionService.analyzeImage(base64);
       setAnalysisResult(result);
-      // Award XP for using the scanner
       await GamificationService.addPoints('USE_SCANNER');
     } catch (error) {
       Alert.alert("Erro", "Falha na análise da imagem.");
@@ -418,3 +412,4 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
 });
+

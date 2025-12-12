@@ -189,13 +189,13 @@ export default function VisaoGeralScreen({ navigation }) {
   const dicas = getDicasPersonalizadas();
 
   return (
-    <View style={[s.container, {backgroundColor: theme.background}]}>
+    <View style={[s.container, { backgroundColor: theme.background }]}>
       <LinearGradient
         colors={theme.primaryGradient}
         style={s.header}
       >
         <TouchableOpacity style={s.backBtn} onPress={() => navigation.goBack()}>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <CustomIcon name="voltar" size={20} />
             <Text style={s.backText}> Voltar</Text>
           </View>
@@ -207,44 +207,44 @@ export default function VisaoGeralScreen({ navigation }) {
       </LinearGradient>
 
       <ScrollView style={s.content}>
-        
+
         {perfil && (
-          <View style={[s.perfilCard, {backgroundColor: theme.prioridadeBg, borderLeftColor: theme.primary}]}>
-            <Text style={[s.perfilTitulo, {color: theme.primary}]}>📊 Seu Perfil de Risco</Text>
-            <Text style={[s.perfilTexto, {color: theme.textSecondary}]}>
+          <View style={[s.perfilCard, { backgroundColor: theme.prioridadeBg, borderLeftColor: theme.primary }]}>
+            <Text style={[s.perfilTitulo, { color: theme.primary }]}>📊 Seu Perfil de Risco</Text>
+            <Text style={[s.perfilTexto, { color: theme.textSecondary }]}>
               As estatísticas e casos abaixo foram selecionados especificamente para a composição da sua família.
             </Text>
           </View>
         )}
 
         <View style={s.section}>
-          <Text style={[s.sectionTitle, {color: theme.textPrimary}]}>📈 Estatísticas Relevantes</Text>
+          <Text style={[s.sectionTitle, { color: theme.textPrimary }]}>📈 Estatísticas Relevantes</Text>
           {estatisticas.map((stat, idx) => (
-            <View key={idx} style={[s.statCard, {backgroundColor: theme.cardBackground}, stat.relevante && {borderLeftColor: '#F44336', borderLeftWidth: 4}]}>
+            <View key={idx} style={[s.statCard, { backgroundColor: theme.cardBackground }, stat.relevante && { borderLeftColor: '#F44336', borderLeftWidth: 4 }]}>
               {stat.relevante && (
                 <View style={s.relevanteTag}>
                   <Text style={s.relevanteText}>RELEVANTE</Text>
                 </View>
               )}
-              <Text style={[s.statValor, {color: theme.primary}]}>{stat.valor}</Text>
-              <Text style={[s.statDescricao, {color: theme.textPrimary}]}>{stat.descricao}</Text>
-              <Text style={[s.statFonte, {color: '#999'}]}>Fonte: {stat.fonte}</Text>
+              <Text style={[s.statValor, { color: theme.primary }]}>{stat.valor}</Text>
+              <Text style={[s.statDescricao, { color: theme.textPrimary }]}>{stat.descricao}</Text>
+              <Text style={[s.statFonte, { color: '#999' }]}>Fonte: {stat.fonte}</Text>
             </View>
           ))}
         </View>
 
         <View style={s.section}>
-          <Text style={[s.sectionTitle, {color: theme.textPrimary}]}>📖 Casos Reais</Text>
-          <Text style={[s.sectionSubtitle, {color: theme.textSecondary}]}>Aprenda com experiências documentadas</Text>
+          <Text style={[s.sectionTitle, { color: theme.textPrimary }]}>📖 Casos Reais</Text>
+          <Text style={[s.sectionSubtitle, { color: theme.textSecondary }]}>Aprenda com experiências documentadas</Text>
           {casos.map((caso, idx) => (
-            <View key={idx} style={[s.casoCard, {backgroundColor: theme.cardBackground}]}>
+            <View key={idx} style={[s.casoCard, { backgroundColor: theme.cardBackground }]}>
               <Text style={s.casoEmoji}>{caso.emoji}</Text>
               <View style={s.casoContent}>
-                <Text style={[s.casoTitulo, {color: theme.textPrimary}]}>{caso.titulo}</Text>
-                <Text style={[s.casoDescricao, {color: theme.textSecondary}]}>{caso.descricao}</Text>
+                <Text style={[s.casoTitulo, { color: theme.textPrimary }]}>{caso.titulo}</Text>
+                <Text style={[s.casoDescricao, { color: theme.textSecondary }]}>{caso.descricao}</Text>
                 <View style={s.aprendizadoBox}>
                   <Text style={s.aprendizadoLabel}>💡 Aprendizado:</Text>
-                  <Text style={[s.aprendizadoTexto, {color: theme.textSecondary}]}>{caso.aprendizado}</Text>
+                  <Text style={[s.aprendizadoTexto, { color: theme.textSecondary }]}>{caso.aprendizado}</Text>
                 </View>
               </View>
             </View>
@@ -252,64 +252,64 @@ export default function VisaoGeralScreen({ navigation }) {
         </View>
 
         <View style={s.section}>
-          <Text style={[s.sectionTitle, {color: theme.textPrimary}]}>💡 Dicas Essenciais</Text>
-          <Text style={[s.sectionSubtitle, {color: theme.textSecondary}]}>Ações prioritárias para sua casa</Text>
+          <Text style={[s.sectionTitle, { color: theme.textPrimary }]}>💡 Dicas Essenciais</Text>
+          <Text style={[s.sectionSubtitle, { color: theme.textSecondary }]}>Ações prioritárias para sua casa</Text>
           {dicas.map((dica, idx) => (
-            <View key={idx} style={[s.dicaItem, {backgroundColor: theme.cardBackground}]}>
-              <Text style={[s.dicaNumero, {color: theme.primary}]}>{idx + 1}</Text>
-              <Text style={[s.dicaTexto, {color: theme.textPrimary}]}>{dica}</Text>
+            <View key={idx} style={[s.dicaItem, { backgroundColor: theme.cardBackground }]}>
+              <Text style={[s.dicaNumero, { color: theme.primary }]}>{idx + 1}</Text>
+              <Text style={[s.dicaTexto, { color: theme.textPrimary }]}>{dica}</Text>
             </View>
           ))}
         </View>
 
-        <View style={[s.metodoCard, {backgroundColor: theme.prioridadeBg, borderLeftColor: theme.primary}]}>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <View style={[s.metodoCard, { backgroundColor: theme.prioridadeBg, borderLeftColor: theme.primary }]}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <CustomIcon name="alerta" size={20} />
-            <Text style={[s.metodoTitulo, {color: theme.primary}]}> Método Prevenção 3D</Text>
+            <Text style={[s.metodoTitulo, { color: theme.primary }]}> Método Prevenção 3D</Text>
           </View>
           <View style={s.metodoItem}>
             <Text style={s.metodoEmoji}>📅</Text>
             <View style={s.metodoContent}>
-              <Text style={[s.metodoLabel, {color: theme.primary}]}>DIÁRIA</Text>
-              <Text style={[s.metodoTexto, {color: theme.textSecondary}]}>Cuidado constante, não pontual. Segurança como hábito diário.</Text>
+              <Text style={[s.metodoLabel, { color: theme.primary }]}>DIÁRIA</Text>
+              <Text style={[s.metodoTexto, { color: theme.textSecondary }]}>Cuidado constante, não pontual. Segurança como hábito diário.</Text>
             </View>
           </View>
           <View style={s.metodoItem}>
             <Text style={s.metodoEmoji}>🔄</Text>
             <View style={s.metodoContent}>
-              <Text style={[s.metodoLabel, {color: theme.primary}]}>DINÂMICA</Text>
-              <Text style={[s.metodoTexto, {color: theme.textSecondary}]}>Adaptável às mudanças da família e da casa ao longo do tempo.</Text>
+              <Text style={[s.metodoLabel, { color: theme.primary }]}>DINÂMICA</Text>
+              <Text style={[s.metodoTexto, { color: theme.textSecondary }]}>Adaptável às mudanças da família e da casa ao longo do tempo.</Text>
             </View>
           </View>
           <View style={s.metodoItem}>
             <Text style={s.metodoEmoji}>⏳</Text>
             <View style={s.metodoContent}>
-              <Text style={[s.metodoLabel, {color: theme.primary}]}>DURADOURA</Text>
-              <Text style={[s.metodoTexto, {color: theme.textSecondary}]}>Prevenção sustentável que protege hoje e sempre.</Text>
+              <Text style={[s.metodoLabel, { color: theme.primary }]}>DURADOURA</Text>
+              <Text style={[s.metodoTexto, { color: theme.textSecondary }]}>Prevenção sustentável que protege hoje e sempre.</Text>
             </View>
           </View>
         </View>
 
-        <View style={[s.ctaCard, {backgroundColor: theme.success}]}>
+        <View style={[s.ctaCard, { backgroundColor: theme.success }]}>
           <Text style={s.ctaTitulo}>🚀 Próximo Passo</Text>
           <Text style={s.ctaTexto}>
             Use o Checklist 3D para avaliar sistematicamente todos os ambientes da sua casa.
           </Text>
-          <TouchableOpacity style={[s.ctaButton, {backgroundColor: theme.cardBackground}]} onPress={() => navigation.navigate('Checklist')}>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <TouchableOpacity style={[s.ctaButton, { backgroundColor: theme.cardBackground }]} onPress={() => navigation.navigate('Checklist')}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <CustomIcon name="checklists" size={20} />
-              <Text style={[s.ctaButtonText, {color: theme.success}]}> Iniciar Checklist</Text>
+              <Text style={[s.ctaButtonText, { color: theme.success }]}> Iniciar Checklist</Text>
             </View>
           </TouchableOpacity>
         </View>
 
       </ScrollView>
 
-      <View style={[s.footer, {backgroundColor: theme.cardBackground, borderTopColor: theme.divider}]}>
-        <TouchableOpacity style={[s.btnHome, {borderColor: theme.primary}]} onPress={() => navigation.navigate('Home')}>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+      <View style={[s.footer, { backgroundColor: theme.cardBackground, borderTopColor: theme.divider }]}>
+        <TouchableOpacity style={[s.btnHome, { borderColor: theme.primary }]} onPress={() => navigation.navigate('Home')}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <CustomIcon name="home" size={20} />
-            <Text style={[s.btnHomeText, {color: theme.primary}]}> Home</Text>
+            <Text style={[s.btnHomeText, { color: theme.primary }]}> Home</Text>
           </View>
         </TouchableOpacity>
       </View>
@@ -318,49 +318,51 @@ export default function VisaoGeralScreen({ navigation }) {
 }
 
 const s = StyleSheet.create({
-  container: {flex: 1},
-  header: {paddingTop: 60, paddingBottom: 30, alignItems: 'center', paddingHorizontal: 20},
-  backBtn: {alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.3)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, marginBottom: 15},
-  backText: {color: '#fff', fontSize: 14, fontWeight: 'bold'},
-  title: {fontSize: 28, fontWeight: 'bold', color: '#fff', marginBottom: 5},
-  perfilBadge: {fontSize: 12, color: '#fff', backgroundColor: 'rgba(255,255,255,0.2)', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 12, marginTop: 5},
-  content: {flex: 1, padding: 20},
-  perfilCard: {padding: 18, borderRadius: 12, marginBottom: 20, borderLeftWidth: 4},
-  perfilTitulo: {fontSize: 16, fontWeight: 'bold', marginBottom: 8},
-  perfilTexto: {fontSize: 13, lineHeight: 20},
-  section: {marginBottom: 30},
-  sectionTitle: {fontSize: 20, fontWeight: 'bold', marginBottom: 5},
-  sectionSubtitle: {fontSize: 13, marginBottom: 15},
-  statCard: {padding: 18, borderRadius: 12, marginBottom: 12, elevation: 2},
-  relevanteTag: {position: 'absolute', top: 8, right: 8, backgroundColor: '#F44336', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8},
-  relevanteText: {fontSize: 9, color: '#fff', fontWeight: 'bold'},
-  statValor: {fontSize: 32, fontWeight: 'bold', marginBottom: 8},
-  statDescricao: {fontSize: 14, marginBottom: 8, lineHeight: 20},
-  statFonte: {fontSize: 11, fontStyle: 'italic'},
-  casoCard: {padding: 18, borderRadius: 12, marginBottom: 15, elevation: 2, flexDirection: 'row'},
-  casoEmoji: {fontSize: 36, marginRight: 15},
-  casoContent: {flex: 1},
-  casoTitulo: {fontSize: 15, fontWeight: 'bold', marginBottom: 8},
-  casoDescricao: {fontSize: 13, lineHeight: 20, marginBottom: 12},
-  aprendizadoBox: {padding: 12, backgroundColor: '#E8F5E9', borderRadius: 8, borderLeftWidth: 3, borderLeftColor: '#4CAF50'},
-  aprendizadoLabel: {fontSize: 12, fontWeight: 'bold', marginBottom: 4, color: '#4CAF50'},
-  aprendizadoTexto: {fontSize: 12, lineHeight: 18},
-  dicaItem: {padding: 15, borderRadius: 10, marginBottom: 10, flexDirection: 'row', alignItems: 'center', elevation: 1},
-  dicaNumero: {fontSize: 20, fontWeight: 'bold', marginRight: 15, width: 35, textAlign: 'center'},
-  dicaTexto: {flex: 1, fontSize: 14, lineHeight: 20},
-  metodoCard: {padding: 20, borderRadius: 12, marginBottom: 20, borderLeftWidth: 4},
-  metodoTitulo: {fontSize: 18, fontWeight: 'bold', marginBottom: 20, textAlign: 'center'},
-  metodoItem: {flexDirection: 'row', alignItems: 'flex-start', marginBottom: 18},
-  metodoEmoji: {fontSize: 32, marginRight: 15, marginTop: 2},
-  metodoContent: {flex: 1},
-  metodoLabel: {fontSize: 15, fontWeight: 'bold', marginBottom: 6},
-  metodoTexto: {fontSize: 13, lineHeight: 20},
-  ctaCard: {padding: 25, borderRadius: 12, marginBottom: 20, elevation: 3},
-  ctaTitulo: {fontSize: 20, fontWeight: 'bold', color: '#fff', marginBottom: 10, textAlign: 'center'},
-  ctaTexto: {fontSize: 14, color: '#fff', lineHeight: 22, marginBottom: 20, textAlign: 'center'},
-  ctaButton: {padding: 15, borderRadius: 10, alignItems: 'center'},
-  ctaButtonText: {fontSize: 16, fontWeight: 'bold'},
-  footer: {padding: 20, paddingBottom: 40, borderTopWidth: 1},
-  btnHome: {padding: 18, borderRadius: 12, alignItems: 'center', borderWidth: 2},
-  btnHomeText: {fontSize: 18, fontWeight: '600'}
+  container: { flex: 1 },
+  header: { paddingTop: 60, paddingBottom: 30, alignItems: 'center', paddingHorizontal: 20 },
+  backBtn: { alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.3)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, marginBottom: 15 },
+  backText: { color: '#FFFFFF', fontSize: 14, fontWeight: 'bold' },
+  title: { fontSize: 28, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 5 },
+  perfilBadge: { fontSize: 14, color: '#FFFFFF', backgroundColor: 'rgba(255,255,255,0.2)', paddingHorizontal: 12, paddingVertical: 4, borderRadius: 12, marginTop: 5 },
+  content: { flex: 1, padding: 20 },
+  perfilCard: { padding: 18, borderRadius: 12, marginBottom: 20, borderLeftWidth: 4 },
+  perfilTitulo: { fontSize: 16, fontWeight: 'bold', marginBottom: 8 },
+  perfilTexto: { fontSize: 13, lineHeight: 20 },
+  section: { marginBottom: 30 },
+  sectionTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 5 },
+  sectionSubtitle: { fontSize: 13, marginBottom: 15 },
+  statCard: { padding: 18, borderRadius: 12, marginBottom: 12, elevation: 2 },
+  relevanteTag: { position: 'absolute', top: 8, right: 8, backgroundColor: '#F44336', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
+  relevanteText: { fontSize: 9, color: '#FFFFFF', fontWeight: 'bold' },
+  statValor: { fontSize: 32, fontWeight: 'bold', marginBottom: 8 },
+  statDescricao: { fontSize: 14, marginBottom: 8, lineHeight: 20 },
+  statFonte: { fontSize: 11, fontStyle: 'italic' },
+  casoCard: { padding: 18, borderRadius: 12, marginBottom: 15, elevation: 2, flexDirection: 'row' },
+  casoEmoji: { fontSize: 36, marginRight: 15 },
+  casoContent: { flex: 1 },
+  casoTitulo: { fontSize: 15, fontWeight: 'bold', marginBottom: 8 },
+  casoDescricao: { fontSize: 13, lineHeight: 20, marginBottom: 12 },
+  aprendizadoBox: { padding: 12, backgroundColor: '#E8F5E9', borderRadius: 8, borderLeftWidth: 3, borderLeftColor: '#4CAF50' },
+  aprendizadoLabel: { fontSize: 14, fontWeight: 'bold', marginBottom: 4, color: '#4CAF50' },
+  aprendizadoTexto: { fontSize: 14, lineHeight: 18 },
+  dicaItem: { padding: 15, borderRadius: 10, marginBottom: 10, flexDirection: 'row', alignItems: 'center', elevation: 1 },
+  dicaNumero: { fontSize: 20, fontWeight: 'bold', marginRight: 15, width: 35, textAlign: 'center' },
+  dicaTexto: { flex: 1, fontSize: 14, lineHeight: 20 },
+  metodoCard: { padding: 20, borderRadius: 12, marginBottom: 20, borderLeftWidth: 4 },
+  metodoTitulo: { fontSize: 18, fontWeight: 'bold', marginBottom: 20, textAlign: 'center' },
+  metodoItem: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 18 },
+  metodoEmoji: { fontSize: 32, marginRight: 15, marginTop: 2 },
+  metodoContent: { flex: 1 },
+  metodoLabel: { fontSize: 15, fontWeight: 'bold', marginBottom: 6 },
+  metodoTexto: { fontSize: 13, lineHeight: 20 },
+  ctaCard: { padding: 25, borderRadius: 12, marginBottom: 20, elevation: 3 },
+  ctaTitulo: { fontSize: 20, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 10, textAlign: 'center' },
+  ctaTexto: { fontSize: 14, color: '#FFFFFF', lineHeight: 22, marginBottom: 20, textAlign: 'center' },
+  ctaButton: { padding: 15, borderRadius: 10, alignItems: 'center' },
+  ctaButtonText: { fontSize: 16, fontWeight: 'bold' },
+  footer: { padding: 20, paddingBottom: 40, borderTopWidth: 1 },
+  btnHome: { padding: 18, borderRadius: 12, alignItems: 'center', borderWidth: 2 },
+  btnHomeText: { fontSize: 18, fontWeight: '600' }
 });
+
+

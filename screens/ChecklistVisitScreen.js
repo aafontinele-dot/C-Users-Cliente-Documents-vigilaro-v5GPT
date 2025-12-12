@@ -8,7 +8,6 @@ import GamificationService from '../services/GamificationService';
 export default function ChecklistVisitScreen({ route, navigation }) {
     const { visitType, selectedRisks } = route.params || {};
 
-    // Generate items based on params
     const items = useMemo(() => {
         if (!visitType || !VISIT_CHECKLISTS[visitType]) return [];
 
@@ -27,7 +26,6 @@ export default function ChecklistVisitScreen({ route, navigation }) {
 
     const [state, setState] = useState({});
 
-    // Load saved state
     useEffect(() => {
         async function loadState() {
             try {
@@ -36,7 +34,6 @@ export default function ChecklistVisitScreen({ route, navigation }) {
                 if (saved) {
                     setState(JSON.parse(saved));
                 } else {
-                    // Initialize default
                     const initialState = items.reduce((acc, item) => ({ ...acc, [item.key]: false }), {});
                     setState(initialState);
                 }
@@ -47,7 +44,6 @@ export default function ChecklistVisitScreen({ route, navigation }) {
         loadState();
     }, [items, visitType]);
 
-    // Save state on change
     const toggle = async (key) => {
         const newState = { ...state, [key]: !state[key] };
         setState(newState);
@@ -158,3 +154,5 @@ const styles = StyleSheet.create({
     ghostButton: { marginTop: Spacing.md, alignItems: 'center' },
     ghostText: { color: Colors.textSecondary, fontSize: Typography.sizes.sm },
 });
+
+

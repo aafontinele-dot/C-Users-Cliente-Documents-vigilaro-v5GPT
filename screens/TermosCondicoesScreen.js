@@ -1,16 +1,4 @@
-/**
- * TermosCondicoesScreen.js
- * Tela de Termos de Uso e Política de Privacidade
- * Vigilaro Care V5
- * 
- * FEATURES:
- * - Exibição de termos completos e resumidos
- * - Checkbox obrigatório de aceite
- * - Salvamento de aceite no AsyncStorage
- * - Alerta de emergência destacado
- * - Interface responsiva e acessível
- * - Conformidade com LGPD
- */
+
 
 import React, { useState, useEffect } from 'react';
 import {
@@ -24,10 +12,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { 
-  TERMOS_USO, 
-  TERMOS_RESUMO, 
-  TERMOS_METADATA 
+import {
+  TERMOS_USO,
+  TERMOS_RESUMO,
+  TERMOS_METADATA
 } from '../utils/disclaimers';
 
 const { width } = Dimensions.get('window');
@@ -66,7 +54,6 @@ export default function TermosCondicoesScreen({ navigation, route }) {
     }
 
     try {
-      // Salvar aceite com timestamp
       const aceiteData = {
         aceito: true,
         data: new Date().toISOString(),
@@ -76,7 +63,7 @@ export default function TermosCondicoesScreen({ navigation, route }) {
           height: Dimensions.get('window').height,
         },
       };
-      
+
       await AsyncStorage.setItem(
         '@vigilaro_termos_aceite',
         JSON.stringify(aceiteData)
@@ -138,7 +125,6 @@ export default function TermosCondicoesScreen({ navigation, route }) {
         {
           text: 'Enviar',
           onPress: () => {
-            // Aqui você pode implementar envio por e-mail
             Alert.alert(
               'ℹ️ Informação',
               'Para receber uma cópia dos Termos, entre em contato:\ncontato@vigilaro.care'
@@ -178,7 +164,7 @@ export default function TermosCondicoesScreen({ navigation, route }) {
       )}
 
       {/* Conteúdo */}
-      <ScrollView 
+      <ScrollView
         style={styles.scrollView}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={true}
@@ -333,14 +319,14 @@ export default function TermosCondicoesScreen({ navigation, route }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#F5F5F5',
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
     borderBottomColor: '#e0e0e0',
     elevation: 3,
@@ -355,7 +341,7 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 16,
-    color: '#1976D2',
+    color: '#2196F3',
     fontWeight: '600',
   },
   headerTitle: {
@@ -433,27 +419,27 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   toggleButton: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderWidth: 2,
-    borderColor: '#1976D2',
+    borderColor: '#2196F3',
     borderRadius: 10,
     padding: 14,
     alignItems: 'center',
     elevation: 2,
   },
   toggleButtonActive: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#2196F3',
   },
   toggleButtonText: {
-    color: '#1976D2',
+    color: '#2196F3',
     fontSize: 15,
     fontWeight: '600',
   },
   toggleButtonTextActive: {
-    color: '#fff',
+    color: '#FFFFFF',
   },
   termosContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
@@ -507,7 +493,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 20,
     paddingHorizontal: 4,
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     padding: 16,
     borderRadius: 12,
     elevation: 2,
@@ -516,19 +502,19 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderWidth: 2,
-    borderColor: '#1976D2',
+    borderColor: '#2196F3',
     borderRadius: 6,
     marginRight: 12,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
   },
   checkboxChecked: {
-    backgroundColor: '#1976D2',
-    borderColor: '#1976D2',
+    backgroundColor: '#2196F3',
+    borderColor: '#2196F3',
   },
   checkmark: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontSize: 18,
     fontWeight: 'bold',
   },
@@ -540,7 +526,7 @@ const styles = StyleSheet.create({
   },
   checkboxLabelBold: {
     fontWeight: 'bold',
-    color: '#1976D2',
+    color: '#2196F3',
   },
   aceitarButton: {
     backgroundColor: '#4CAF50',
@@ -560,7 +546,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0,
   },
   aceitarButtonText: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontSize: 16,
     fontWeight: 'bold',
   },
@@ -582,7 +568,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   conformidadeBadge: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 16,
@@ -617,7 +603,7 @@ const styles = StyleSheet.create({
     color: '#0277BD',
   },
   footer: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
     alignItems: 'center',
@@ -634,3 +620,5 @@ const styles = StyleSheet.create({
     height: 60,
   },
 });
+
+

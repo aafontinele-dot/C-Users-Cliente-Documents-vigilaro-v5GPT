@@ -1,4 +1,3 @@
-// screens/PerfilOpcoesScreen.js
 
 import React from "react";
 import {
@@ -82,7 +81,7 @@ export default function PerfilOpcoesScreen({ route, navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 25, backgroundColor: "#fff" },
+  container: { flex: 1, padding: 25, backgroundColor: "Colors.white" },
   titulo: {
     fontSize: 26,
     fontWeight: "bold",
@@ -95,7 +94,7 @@ const styles = StyleSheet.create({
     marginBottom: 25,
   },
   menuContainer: {
-    backgroundColor: "#fff",
+    backgroundColor: "Colors.white",
     borderRadius: 14,
     paddingVertical: 4,
   },
@@ -113,3 +112,5 @@ const styles = StyleSheet.create({
     fontSize: 17,
   },
 });
+
+

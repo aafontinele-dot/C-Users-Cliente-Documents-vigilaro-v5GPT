@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView, StatusBar, Linking } from 'react-native';
 import CustomIcon from '../components/CustomIcon';
 
@@ -14,14 +14,14 @@ const ModoEmergenciaScreen = ({ navigation }) => {
       <StatusBar barStyle="light-content" backgroundColor="#E53935" />
 
       <View style={styles.header}>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.exitButton}
           onPress={() => navigation.goBack()}
         >
           <Text style={styles.exitIcon}>✚</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.homeButton}
           onPress={() => navigation.navigate('Home')}
         >
@@ -33,7 +33,7 @@ const ModoEmergenciaScreen = ({ navigation }) => {
       <View style={styles.banner}>
         <Text style={styles.bannerTitle}>MODO DE</Text>
         <Text style={styles.bannerTitle}>EMERGENCIA ATIVO</Text>
-        
+
         <View style={styles.locationRow}>
           <Text style={styles.locationIcon}>📍</Text>
           <Text style={styles.locationText}>123 Main Street, Sao Paulo, SP, Brazil</Text>
@@ -46,7 +46,7 @@ const ModoEmergenciaScreen = ({ navigation }) => {
       </View>
 
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.inicioButton}
           onPress={() => navigation.navigate('Home')}
         >
@@ -62,7 +62,7 @@ const ModoEmergenciaScreen = ({ navigation }) => {
         </TouchableOpacity>
 
         <View style={styles.actionsRow}>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.actionCard}
             onPress={() => navigation.navigate('EmergenciaScreen')}
           >
@@ -71,9 +71,9 @@ const ModoEmergenciaScreen = ({ navigation }) => {
             <Text style={styles.actionSubtitle}>Instrucoes passo a passo</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.actionCard}
-            onPress={() => navigation.navigate('ContatosEmergencia')}
+            onPress={() => navigation.navigate('UrgentContacts')}
           >
             <CustomIcon name="telefone-emergencia" size={24} />
             <Text style={styles.actionTitle}>Contatos de Emergencia</Text>
@@ -81,7 +81,7 @@ const ModoEmergenciaScreen = ({ navigation }) => {
           </TouchableOpacity>
         </View>
 
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.medicalCard}
           onPress={() => setMostrarInfo(!mostrarInfo)}
         >
@@ -369,3 +369,4 @@ const styles = StyleSheet.create({
 });
 
 export default ModoEmergenciaScreen;
+

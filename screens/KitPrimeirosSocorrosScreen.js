@@ -78,7 +78,6 @@ export default function KitPrimeirosSocorrosScreen({ navigation }) {
         try {
             await AsyncStorage.setItem('@first_aid_kit_progress', JSON.stringify(newChecked));
 
-            // Check if complete
             const totalItems = FIRST_AID_ITEMS.reduce((acc, cat) => acc + cat.items.length, 0);
             const checkedCount = Object.values(newChecked).filter(Boolean).length;
 
@@ -322,3 +321,5 @@ const styles = StyleSheet.create({
         textDecorationLine: 'line-through',
     },
 });
+
+

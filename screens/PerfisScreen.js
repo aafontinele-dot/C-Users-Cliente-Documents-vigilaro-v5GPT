@@ -1,9 +1,3 @@
-/**
- * PerfisScreen.js
- * Hub da Família - Listagem de Humanos e Pets
- * Vigilaro Care V5 - Redesign
- */
-
 import React, { useState, useCallback } from "react";
 import {
   View,
@@ -13,15 +7,21 @@ import {
   FlatList,
   StatusBar,
   Image,
+  Alert,
+  Modal,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { LinearGradient } from 'expo-linear-gradient';
 import { useFocusEffect } from "@react-navigation/native";
+import ProfileService from "../services/ProfileService";
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from "../utils/Theme";
 
 export default function PerfisScreen({ navigation }) {
   const [perfis, setPerfis] = useState([]);
+  const [modalVisible, setModalVisible] = useState(false);
+  const insets = useSafeAreaInsets();
+  const TAB_BAR_HEIGHT = 60 + (insets.bottom > 0 ? insets.bottom : 10) + 20; // Approx height + spacing
 
   useFocusEffect(
     useCallback(() => {
@@ -31,13 +31,36 @@ export default function PerfisScreen({ navigation }) {
 
   const carregarPerfis = async () => {
     try {
-      const data = await AsyncStorage.getItem("@perfis");
-      if (data) {
-        setPerfis(JSON.parse(data));
-      }
+      // Usar ProfileService ao inves de chave direta
+      const todosPerfis = await ProfileService.getPerfis();
+      setPerfis(todosPerfis || []);
     } catch (error) {
       console.log("Erro ao carregar perfis:", error);
+      Alert.alert("Erro", "Nao foi possivel carregar os perfis. Tente reiniciar o app.");
     }
+  };
+
+  const handleDelete = (profile) => {
+    Alert.alert(
+      "Excluir Perfil",
+      `Tem certeza que deseja excluir ${profile.nome}?`,
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Excluir",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              // Usar ProfileService ao inves de chave direta
+              await ProfileService.removePerfil(profile.id);
+              carregarPerfis(); // Refresh list
+            } catch (error) {
+              console.log("Erro ao excluir:", error);
+            }
+          },
+        },
+      ]
+    );
   };
 
   const renderPerfil = ({ item }) => {
@@ -49,40 +72,98 @@ export default function PerfisScreen({ navigation }) {
     const badgeColor = isPet ? Colors.secondary : Colors.primary;
 
     return (
-      <TouchableOpacity
-        style={styles.card}
-        onPress={() => navigation.navigate("PerfilDetalhesScreen", { perfil: item })}
-        activeOpacity={0.7}
-      >
-        <View style={[styles.avatarContainer, { backgroundColor: badgeColor + "20" }]}>
-          <Ionicons name={iconName} size={32} color={badgeColor} />
-        </View>
+      <View style={styles.cardContainer}>
+        <TouchableOpacity
+          style={styles.card}
+          onPress={() => navigation.navigate("PerfilDetalhesScreen", { perfil: item })}
+          activeOpacity={0.7}
+        >
+          <View style={[styles.avatarContainer, { backgroundColor: badgeColor + "20" }]}>
+            <Ionicons name={iconName} size={32} color={badgeColor} />
+          </View>
 
-        <View style={styles.cardContent}>
-          <Text style={styles.cardTitle}>{item.nome}</Text>
-          <Text style={styles.cardSubtitle}>
-            {isPet ? `${item.especie} • ${item.raca || "Raça não inf."}` : `${item.faixaEtaria || "Familiar"}`}
-          </Text>
-        </View>
+          <View style={styles.cardContent}>
+            <Text style={styles.cardTitle}>{item.nome || `Perfil ${item.id ? item.id.substr(0, 4) : ''}`}</Text>
+            <Text style={styles.cardSubtitle}>
+              {isPet
+                ? `${item.especie || 'Pet'} • ${item.raca || "Raça não inf."}`
+                : (() => {
+                  let displayAge = item.age;
+                  if (item.birthDate) {
+                    const [day, month, year] = item.birthDate.split('/');
+                    if (day && month && year) {
+                      const birth = new Date(year, month - 1, day);
+                      const today = new Date();
+                      let age = today.getFullYear() - birth.getFullYear();
+                      const m = today.getMonth() - birth.getMonth();
+                      if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) {
+                        age--;
+                      }
+                      displayAge = age;
+                    }
+                  }
 
-        <Ionicons name="chevron-forward" size={24} color={Colors.textTertiary} />
-      </TouchableOpacity>
+                  return (displayAge || item.gender)
+                    ? `${displayAge ? displayAge + ' anos' : ''}${(displayAge && item.gender) ? ' • ' : ''}${item.gender || ''}`
+                    : "Familiar";
+                })()}
+            </Text>
+          </View>
+
+          <Ionicons name="chevron-forward" size={20} color={Colors.textTertiary} />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.deleteAction}
+          onPress={() => handleDelete(item)}
+        >
+          <Ionicons name="trash-outline" size={20} color={Colors.error} />
+        </TouchableOpacity>
+      </View>
     );
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={Colors.background} />
+    <View style={styles.container}>
+      <StatusBar barStyle="light-content" backgroundColor="#F57C00" />
 
       {/* Header */}
-      <View style={styles.header}>
+      <LinearGradient
+        colors={['#F57C00', '#FF9800']} // Amber/Orange Gradient
+        style={styles.header}
+      >
         <View>
-          <Text style={styles.headerTitle}>Minha Família</Text>
-          <Text style={styles.headerSubtitle}>Gerencie quem você protege.</Text>
+          <Text style={styles.headerTitle}>Gestão de Perfis</Text>
+          <Text style={styles.headerSubtitle}>Administre sua casa e família.</Text>
         </View>
-        <TouchableOpacity style={styles.settingsButton}>
-          <Ionicons name="settings-outline" size={24} color={Colors.textPrimary} />
+        <View style={{ flexDirection: 'row', gap: 12 }}>
+          <TouchableOpacity
+            style={styles.headerIcon}
+            onPress={() => navigation.navigate('VoiceConfig')}
+          >
+            <Ionicons name="mic" size={24} color="#FFF" />
+          </TouchableOpacity>
+          <View style={styles.headerIcon}>
+            <Ionicons name="people" size={28} color="#FFF" />
+          </View>
+        </View>
+      </LinearGradient>
+
+      {/* Perfil da Casa (Novo) */}
+      <View style={{ paddingHorizontal: Spacing.md, marginTop: Spacing.md }}>
+        <TouchableOpacity
+          style={styles.houseCard}
+          onPress={() => navigation.navigate('HomeMapping')} // Link to mapping for now
+        >
+          <View style={styles.houseIconBox}>
+            <Ionicons name="home" size={32} color="#FFF" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.houseTitle}>Perfil da Casa</Text>
+            <Text style={styles.houseDesc}>Estrutura, reformas e ambientes.</Text>
+          </View>
         </TouchableOpacity>
+        <Text style={styles.sectionTitle}>Membros da Família</Text>
       </View>
 
       {/* Lista ou Empty State */}
@@ -102,33 +183,74 @@ export default function PerfisScreen({ navigation }) {
           data={perfis}
           keyExtractor={(item) => item.id}
           renderItem={renderPerfil}
-          contentContainerStyle={styles.listContent}
+          contentContainerStyle={[styles.listContent, { paddingBottom: TAB_BAR_HEIGHT + 100 }]}
           showsVerticalScrollIndicator={false}
         />
       )}
 
       {/* Botões de Ação */}
-      <View style={styles.footer}>
-        <Text style={styles.footerTitle}>Adicionar Novo</Text>
+      <View style={[styles.footer, { bottom: TAB_BAR_HEIGHT + 20 }]}>
+        <Text style={styles.footerTitle}>Ações</Text>
         <View style={styles.buttonRow}>
           <TouchableOpacity
             style={[styles.actionButton, { backgroundColor: Colors.primary }]}
-            onPress={() => navigation.navigate("AddPerfilScreen")}
+            onPress={() => setModalVisible(true)}
           >
-            <Ionicons name="person-add-outline" size={24} color="#FFF" />
-            <Text style={styles.actionButtonText}>Pessoa</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.actionButton, { backgroundColor: Colors.secondary }]}
-            onPress={() => navigation.navigate("AddPetScreen")}
-          >
-            <Ionicons name="paw-outline" size={24} color="#FFF" />
-            <Text style={styles.actionButtonText}>Pet</Text>
+            <Ionicons name="add-circle-outline" size={24} color="#FFF" />
+            <Text style={styles.actionButtonText}>Criar Novo Perfil</Text>
           </TouchableOpacity>
         </View>
       </View>
-    </SafeAreaView>
+      {/* Modal de Seleção de Tipo */}
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Text style={styles.modalTitle}>Quem você quer adicionar?</Text>
+            <Text style={styles.modalSubtitle}>Escolha o tipo de perfil para continuar.</Text>
+
+            <View style={styles.modalGrid}>
+              <TouchableOpacity
+                style={styles.modalOption}
+                onPress={() => {
+                  setModalVisible(false);
+                  navigation.navigate("AddPerfil");
+                }}
+              >
+                <View style={[styles.modalIcon, { backgroundColor: '#E3F2FD' }]}>
+                  <Ionicons name="person" size={32} color={Colors.primary} />
+                </View>
+                <Text style={styles.modalOptionText}>Pessoa</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={styles.modalOption}
+                onPress={() => {
+                  setModalVisible(false);
+                  navigation.navigate("AddPetScreen");
+                }}
+              >
+                <View style={[styles.modalIcon, { backgroundColor: '#FFF3E0' }]}>
+                  <Ionicons name="paw" size={32} color={Colors.secondary} />
+                </View>
+                <Text style={styles.modalOptionText}>Pet</Text>
+              </TouchableOpacity>
+            </View>
+
+            <TouchableOpacity
+              style={styles.modalCloseButton}
+              onPress={() => setModalVisible(false)}
+            >
+              <Text style={styles.modalCloseText}>Cancelar</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+    </View >
   );
 }
 
@@ -138,38 +260,62 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
   },
   header: {
-    padding: Spacing.md,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    backgroundColor: Colors.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.surfaceVariant,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.xl,
+    paddingTop: 60,
+    borderBottomLeftRadius: 24,
+    borderBottomRightRadius: 24,
+    ...Shadows.md,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   headerTitle: {
-    fontSize: Typography.sizes.xl,
-    fontFamily: Typography.fontFamily.bold,
-    color: Colors.textPrimary,
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#FFF',
+    marginBottom: 4,
   },
   headerSubtitle: {
-    fontSize: Typography.sizes.sm,
-    fontFamily: Typography.fontFamily.regular,
-    color: Colors.textSecondary,
+    fontSize: 14,
+    color: 'rgba(255,255,255,0.9)',
+  },
+  headerIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   settingsButton: {
     padding: Spacing.sm,
   },
   listContent: {
     padding: Spacing.md,
-    paddingBottom: 120,
+  },
+  cardContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginBottom: Spacing.md,
+    gap: 8,
   },
   card: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
     backgroundColor: Colors.surface,
     padding: Spacing.md,
     borderRadius: BorderRadius.md,
-    marginBottom: Spacing.md,
+    ...Shadows.sm,
+  },
+  deleteAction: {
+    width: 48,
+    height: 48,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: '#FFF0F0',
+    borderRadius: BorderRadius.md,
     ...Shadows.sm,
   },
   avatarContainer: {
@@ -218,39 +364,132 @@ const styles = StyleSheet.create({
   },
   footer: {
     position: "absolute",
-    bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: Colors.surface,
-    padding: Spacing.md,
-    borderTopWidth: 1,
-    borderTopColor: Colors.surfaceVariant,
-    ...Shadows.md,
+    alignItems: 'center', // Center horizontally
+    zIndex: 100,
+    pointerEvents: 'box-none', // Allow clicks through transparent areas
   },
   footerTitle: {
-    fontSize: Typography.sizes.sm,
-    fontFamily: Typography.fontFamily.bold,
-    color: Colors.textSecondary,
-    marginBottom: Spacing.sm,
-    textTransform: "uppercase",
+    display: 'none', // Hide title for floating button look
   },
   buttonRow: {
     flexDirection: "row",
     gap: Spacing.md,
   },
   actionButton: {
-    flex: 1,
+    backgroundColor: Colors.primary,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical: Spacing.md,
-    borderRadius: BorderRadius.md,
-    gap: Spacing.sm,
-    ...Shadows.sm,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 30, // Pill shape
+    gap: 8,
+    ...Shadows.lg,
+    minWidth: 200,
   },
   actionButtonText: {
     color: "#FFF",
     fontSize: Typography.sizes.md,
     fontFamily: Typography.fontFamily.bold,
   },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: Spacing.lg,
+  },
+  modalContent: {
+    width: '100%',
+    backgroundColor: Colors.surface,
+    borderRadius: BorderRadius.lg,
+    padding: Spacing.xl,
+    alignItems: 'center',
+    ...Shadows.lg,
+  },
+  modalTitle: {
+    fontSize: Typography.sizes.lg,
+    fontFamily: Typography.fontFamily.bold,
+    color: Colors.textPrimary,
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  modalSubtitle: {
+    fontSize: Typography.sizes.sm,
+    color: Colors.textSecondary,
+    marginBottom: Spacing.xl,
+    textAlign: 'center',
+  },
+  modalGrid: {
+    flexDirection: 'row',
+    gap: Spacing.md,
+    marginBottom: Spacing.lg,
+  },
+  modalOption: {
+    flex: 1,
+    alignItems: 'center',
+    padding: Spacing.md,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+    borderColor: Colors.surfaceVariant,
+    backgroundColor: Colors.background,
+  },
+  modalIcon: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: Spacing.sm,
+  },
+  modalOptionText: {
+    fontSize: Typography.sizes.md,
+    fontFamily: Typography.fontFamily.bold,
+    color: Colors.textPrimary,
+  },
+  modalCloseText: {
+    fontSize: Typography.sizes.md,
+    color: Colors.textSecondary,
+    fontFamily: Typography.fontFamily.medium,
+  },
+  houseCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFF',
+    padding: Spacing.md,
+    borderRadius: BorderRadius.lg,
+    marginBottom: Spacing.lg,
+    ...Shadows.md,
+    borderLeftWidth: 4,
+    borderLeftColor: Colors.primary,
+  },
+  houseIconBox: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: Colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: Spacing.md,
+  },
+  houseTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.textPrimary,
+  },
+  houseDesc: {
+    fontSize: 14,
+    color: Colors.textSecondary,
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.textPrimary,
+    marginBottom: Spacing.sm,
+    marginLeft: Spacing.xs,
+  },
 });
+
+

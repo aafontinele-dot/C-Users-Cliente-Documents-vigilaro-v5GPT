@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   View, 
   Text, 
@@ -196,14 +196,14 @@ ${localizacao ? `📍 Localização: ${localizacao}` : ''}
         disabled={!titulo.trim() || !descricao.trim()}
         activeOpacity={0.8}
       >
-        <CustomIcon name="compartilhar" size={48} color="#2196F3" />
+        <CustomIcon name="compartilhar" size={48} color="Colors.primary" />
         <Text style={styles.shareButtonText}>COMPARTILHAR ALERTA</Text>
       </TouchableOpacity>
 
       {/* Mensagem de Sucesso */}
       {showSuccess && (
         <View style={styles.successMessage}>
-          <CustomIcon name="check" size={48} color="#4CAF50" />
+          <CustomIcon name="check" size={48} color="Colors.success" />
           <Text style={styles.successText}>Alerta compartilhado com sucesso!</Text>
         </View>
       )}
@@ -239,7 +239,7 @@ ${localizacao ? `📍 Localização: ${localizacao}` : ''}
 
         <View style={styles.exampleCard}>
           <View style={styles.exampleHeader}>
-            <CustomIcon name="info" size={48} color="#2196F3" />
+            <CustomIcon name="info" size={48} color="Colors.primary" />
             <Text style={styles.exampleType}>INFORMAÇÃO</Text>
           </View>
           <Text style={styles.exampleTitle}>
@@ -273,12 +273,12 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: '#fff', // Branco em fundo verde - CONTRASTE CORRETO
+    color: '#FFFFFF', // Branco em fundo verde - CONTRASTE CORRETO
     marginBottom: 8,
   },
   headerSubtitle: {
     fontSize: 14,
-    color: '#fff', // Branco em fundo verde - CONTRASTE CORRETO
+    color: '#FFFFFF', // Branco em fundo verde - CONTRASTE CORRETO
     textAlign: 'center',
     lineHeight: 20,
   },
@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 2,
     borderColor: '#ddd',
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#F5F5F5',
   },
   typeIcon: {
     fontSize: 24,
@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
     color: '#333', // Texto escuro em fundo claro - CONTRASTE CORRETO
   },
   typeNameSelected: {
-    color: '#fff', // Branco quando selecionado - CONTRASTE CORRETO
+    color: '#FFFFFF', // Branco quando selecionado - CONTRASTE CORRETO
   },
   inputContainer: {
     marginBottom: 20,
@@ -394,7 +394,7 @@ const styles = StyleSheet.create({
   shareButtonText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff', // Branco em fundo verde - CONTRASTE CORRETO
+    color: '#FFFFFF', // Branco em fundo verde - CONTRASTE CORRETO
   },
   successMessage: {
     backgroundColor: '#4CAF50',
@@ -413,7 +413,7 @@ const styles = StyleSheet.create({
   successText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff', // Branco em fundo verde - CONTRASTE CORRETO
+    color: '#FFFFFF', // Branco em fundo verde - CONTRASTE CORRETO
   },
   disclaimerCard: {
     backgroundColor: '#FFF3E0', // Laranja claro
@@ -435,7 +435,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   exampleCard: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#F5F5F5',
     padding: 16,
     borderRadius: 12,
     marginBottom: 12,
@@ -471,3 +471,5 @@ const styles = StyleSheet.create({
     height: 32,
   },
 });
+
+

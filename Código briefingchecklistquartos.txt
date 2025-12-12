@@ -1,0 +1,579 @@
+{
+  "checklist": [
+    {
+      "id": "Q1001",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "O quarto do bebê fica localizado próximo ao quarto dos pais ou responsáveis, facilitando o atendimento rápido em caso de anormalidade?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["localizacao_quarto", "resposta_rapida", "vigilancia"]
+    },
+    {
+      "id": "Q1002",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "Há babá eletrônica ou sistema de monitoramento (câmera, aplicativo etc.) funcionando adequadamente no quarto do bebê?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["monitoramento", "tecnologia", "vigilancia"]
+    },
+    {
+      "id": "Q1003",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "Fios da babá eletrônica, câmeras e carregadores não ficam ao alcance do bebê nem passam por cima do berço?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["estrangulamento", "eletricidade", "organizacao"]
+    },
+    {
+      "id": "Q1004",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "O berço possui grades com espaçamento de no máximo 6 cm, evitando que o bebê prenda braços, pernas ou cabeça?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["aprisionamento", "queda", "berco"]
+    },
+    {
+      "id": "Q1005",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "O colchão do berço é firme e bem ajustado, sem frestas entre o colchão e as grades?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["asfixia", "sono_seguro"]
+    },
+    {
+      "id": "Q1006",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "O berço não possui travesseiros fofos, almofadas, protetores volumosos, cobertas em excesso ou bichos de pelúcia onde o bebê dorme?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["asfixia", "sufocacao", "sono_seguro"]
+    },
+    {
+      "id": "Q1007",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "Se houver móbile ou brinquedos pendurados sobre o berço, eles ficam fora do alcance do bebê e sem peças pequenas destacáveis?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["asfixia", "engasgo", "queda_objetos"]
+    },
+    {
+      "id": "Q1008",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "Há iluminação suave no quarto do bebê, permitindo que ele durma bem e que os responsáveis visualizem o ambiente à noite?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["iluminacao", "sono_seguro"]
+    },
+    {
+      "id": "Q1009",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "Cortinas, persianas e cordões não ficam ao alcance do bebê, evitando risco de estrangulamento?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["estrangulamento", "janelas"]
+    },
+    {
+      "id": "Q1010",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto do bebê",
+      "pergunta": "Móveis próximos ao berço (cômodas, prateleiras, armários) estão firmemente fixados à parede para evitar tombamento caso o bebê ou criança se apoie?",
+      "grupos_sensiveis": ["bebe"],
+      "tags": ["queda_objetos", "esmagamento", "mobiliario"]
+    },
+
+    {
+      "id": "Q1011",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança",
+      "pergunta": "A criança é orientada e incentivada a guardar os brinquedos após o uso, evitando brinquedos espalhados pelo chão?",
+      "grupos_sensiveis": ["crianca"],
+      "tags": ["educacao", "organizacao", "queda"]
+    },
+    {
+      "id": "Q1012",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança",
+      "pergunta": "O chão do quarto costuma ficar livre de objetos (sapatos, brinquedos, mochilas) nas rotas de passagem?",
+      "grupos_sensiveis": ["crianca"],
+      "tags": ["queda", "tropeco", "organizacao"]
+    },
+    {
+      "id": "Q1013",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança",
+      "pergunta": "A cama da criança possui grade de proteção adequada à idade, prevenindo quedas durante o sono?",
+      "grupos_sensiveis": ["crianca"],
+      "tags": ["queda", "cama", "sono_seguro"]
+    },
+    {
+      "id": "Q1014",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança",
+      "pergunta": "Se houver beliche, a cama superior possui grade de proteção e existem regras claras sobre qual idade pode utilizá-la?",
+      "grupos_sensiveis": ["crianca", "adolescente"],
+      "tags": ["queda_altura", "beliche"]
+    },
+    {
+      "id": "Q1015",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança",
+      "pergunta": "Se o quarto estiver em andar superior ou em apartamento, a cama não fica encostada ou muito próxima de janelas ou sacadas?",
+      "grupos_sensiveis": ["crianca"],
+      "tags": ["queda_altura", "janelas"]
+    },
+    {
+      "id": "Q1016",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança",
+      "pergunta": "Telas ou grades de proteção das janelas do quarto de criança são verificadas periodicamente para garantir que não estão danificadas ou frouxas?",
+      "grupos_sensiveis": ["crianca"],
+      "tags": ["manutencao", "queda_altura", "janelas"]
+    },
+    {
+      "id": "Q1017",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança",
+      "pergunta": "Prateleiras, estantes e guarda-roupas no quarto da criança estão firmemente fixados à parede para impedir tombamento caso a criança escale ou puxe?",
+      "grupos_sensiveis": ["crianca"],
+      "tags": ["esmagamento", "queda_objetos", "mobiliario"]
+    },
+    {
+      "id": "Q1018",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança",
+      "pergunta": "Há uma luz de presença ou iluminação suave que permita à criança se locomover à noite sem tropeçar?",
+      "grupos_sensiveis": ["crianca"],
+      "tags": ["iluminacao", "queda", "noite"]
+    },
+    {
+      "id": "Q1019",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de criança",
+      "pergunta": "Brinquedos no quarto seguem a faixa etária indicada e não apresentam peças pequenas soltas para crianças menores?",
+      "grupos_sensiveis": ["crianca", "bebe"],
+      "tags": ["engasgo", "asfixia", "brinquedos"]
+    },
+
+    {
+      "id": "Q1020",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adolescentes",
+      "pergunta": "O quarto do adolescente não acumula roupas, mochilas e objetos no chão nas rotas de circulação?",
+      "grupos_sensiveis": ["adolescente"],
+      "tags": ["queda", "tropeco", "organizacao"]
+    },
+    {
+      "id": "Q1021",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adolescentes",
+      "pergunta": "Sapatos, tênis e chinelos não ficam espalhados pelo quarto em áreas de passagem?",
+      "grupos_sensiveis": ["adolescente"],
+      "tags": ["queda", "organizacao"]
+    },
+    {
+      "id": "Q1022",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adolescentes",
+      "pergunta": "Não há restos de comida, embalagens e lixo acumulados que possam atrair insetos e pragas?",
+      "grupos_sensiveis": ["adolescente", "geral"],
+      "tags": ["higiene", "insetos", "saude"]
+    },
+    {
+      "id": "Q1023",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adolescentes",
+      "pergunta": "Cabos de carregadores, extensões e fios de equipamentos eletrônicos não atravessam áreas de circulação e estão organizados?",
+      "grupos_sensiveis": ["adolescente", "geral"],
+      "tags": ["queda", "choque_eletrico", "organizacao"]
+    },
+    {
+      "id": "Q1024",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adolescentes",
+      "pergunta": "O adolescente sabe que, em caso de emergência, não deve trancar a porta de forma que impeça ajuda rápida (como cadeados ou travas difíceis de abrir por terceiros)?",
+      "grupos_sensiveis": ["adolescente"],
+      "tags": ["emergencia", "acesso_quarto"]
+    },
+
+    {
+      "id": "Q1025",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adultos",
+      "pergunta": "Medicamentos de uso eventual ou contínuo não ficam em criado-mudo ou locais acessíveis a crianças?",
+      "grupos_sensiveis": ["crianca", "bebe"],
+      "tags": ["intoxicacao", "remedios", "criancas"]
+    },
+    {
+      "id": "Q1026",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adultos",
+      "pergunta": "Itens de higiene, cosméticos, maquiagens e produtos químicos (como acetona ou removedores) não ficam ao alcance de crianças?",
+      "grupos_sensiveis": ["crianca", "bebe"],
+      "tags": ["intoxicacao", "produtos_quimicos", "criancas"]
+    },
+    {
+      "id": "Q1027",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adultos",
+      "pergunta": "Materiais de costura (agulhas, linhas, alfinetes) e objetos cortantes (tesouras, lâminas) são guardados em locais fechados ou fora da altura das crianças?",
+      "grupos_sensiveis": ["crianca", "bebe"],
+      "tags": ["corte", "perfurocortante", "criancas"]
+    },
+    {
+      "id": "Q1028",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adultos",
+      "pergunta": "Objetos íntimos ou de uso pessoal que despertem a curiosidade de crianças (como isqueiros, cigarros, acessórios diversos) são mantidos fora do alcance delas?",
+      "grupos_sensiveis": ["crianca"],
+      "tags": ["queimadura", "intoxicacao", "curiosidade_infantil"]
+    },
+    {
+      "id": "Q1029",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adultos",
+      "pergunta": "Se crianças ou bebês circulam com frequência no quarto de adultos, o piso ao lado da cama é mantido livre de obstáculos (sapatos, fios, malas)?",
+      "grupos_sensiveis": ["crianca", "bebe", "adulto"],
+      "tags": ["queda", "organizacao"]
+    },
+    {
+      "id": "Q1030",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de adultos",
+      "pergunta": "Tomadas, extensões e carregadores ao lado da cama estão em bom estado, sem fios desencapados ou sobrecarga?",
+      "grupos_sensiveis": ["adulto", "crianca"],
+      "tags": ["choque_eletrico", "incendio"]
+    },
+
+    {
+      "id": "Q1031",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "A cama do idoso tem altura que permite que ele sente e toque os pés totalmente no chão sem esforço excessivo?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["mobilidade", "cama", "queda"]
+    },
+    {
+      "id": "Q1032",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "Existem apoios próximos à cama (barras, poltronas firmes ou móveis estáveis) que auxiliem o idoso a levantar e deitar com segurança?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["apoio", "mobilidade", "queda"]
+    },
+    {
+      "id": "Q1033",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "O quarto do idoso possui apenas a mobília necessária, sem móveis em excesso dificultando a circulação?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["queda", "organizacao"]
+    },
+    {
+      "id": "Q1034",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "As quinas de móveis no quarto do idoso são arredondadas ou protegidas, reduzindo o risco de impacto em caso de desequilíbrio?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["impacto", "colisao", "mobiliario"]
+    },
+    {
+      "id": "Q1035",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "O caminho entre a cama, a porta e o banheiro é livre de obstáculos (cadeiras, tapetes soltos, fios, móveis baixos)?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["queda", "rota_segura"]
+    },
+    {
+      "id": "Q1036",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "Os tapetes, se existirem, são antiderrapantes, finos e mantidos sem pontas dobradas ou soltas?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["queda", "escorregamento", "tapete"]
+    },
+    {
+      "id": "Q1037",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "O idoso utiliza calçados ou chinelos fechados, com sola antiderrapante, evitando modelos frouxos que possam sair do pé?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["queda", "calcados"]
+    },
+    {
+      "id": "Q1038",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "A iluminação do quarto é suficiente durante o dia e à noite, com interruptores ao alcance da mão a partir da cama e na entrada do quarto?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["iluminacao", "queda", "acesso"]
+    },
+    {
+      "id": "Q1039",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "Existe iluminação noturna (como luz de presença ou abajur) no trajeto entre a cama e o banheiro?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["iluminacao", "queda", "noite"]
+    },
+    {
+      "id": "Q1040",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "As portas do quarto do idoso não são trancadas de forma que impeçam o acesso rápido em caso de emergência?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["emergencia", "acesso_quarto"]
+    },
+    {
+      "id": "Q1041",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "As maçanetas do quarto do idoso são do tipo alavanca (mais fáceis de acionar) e não do tipo bolota?",
+      "grupos_sensiveis": ["idoso", "pcd"],
+      "tags": ["acessibilidade", "portas"]
+    },
+    {
+      "id": "Q1042",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "As janelas são leves e fáceis de abrir e fechar, com algum dispositivo que evite fechamento brusco e esmagamento de dedos?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["esmagamento", "janelas"]
+    },
+    {
+      "id": "Q1043",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "Existe algum sistema de chamada ou telefone ao alcance da cama (telefone, botão de alarme, campainha, celular) para emergências?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["emergencia", "comunicacao"]
+    },
+    {
+      "id": "Q1044",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "Em caso de falta de energia, há uma lanterna ou iluminação de emergência acessível ao idoso no quarto?",
+      "grupos_sensiveis": ["idoso"],
+      "tags": ["iluminacao_emergencia", "queda"]
+    },
+    {
+      "id": "Q1045",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de idosos",
+      "pergunta": "As portas do quarto não mantêm chaves no cilindro que possam ser giradas por idosos ou crianças, causando travamento e dificultando o socorro?",
+      "grupos_sensiveis": ["idoso", "crianca", "pcd"],
+      "tags": ["aprisionamento", "emergencia"]
+    },
+
+    {
+      "id": "Q1046",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "A porta do quarto e a circulação interna permitem a passagem confortável de cadeira de rodas ou andador, sem apertos ou obstáculos?",
+      "grupos_sensiveis": ["pcd", "idoso"],
+      "tags": ["acessibilidade", "circulacao", "cadeira_de_rodas"]
+    },
+    {
+      "id": "Q1047",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "Há espaço livre suficiente ao lado da cama para manobrar cadeira de rodas ou andador e realizar transferências com segurança?",
+      "grupos_sensiveis": ["pcd"],
+      "tags": ["acessibilidade", "mobilidade", "cama"]
+    },
+    {
+      "id": "Q1048",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "A altura da cama é compatível com a necessidade da pessoa (por exemplo, semelhante à altura do assento da cadeira de rodas para facilitar transferências)?",
+      "grupos_sensiveis": ["pcd"],
+      "tags": ["transferencia", "mobilidade", "cama"]
+    },
+    {
+      "id": "Q1049",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "Existem apoios adicionais (barras de apoio, barras de transferência, cabeceiras firmes) nas áreas de entrada e saída da cama?",
+      "grupos_sensiveis": ["pcd", "idoso"],
+      "tags": ["apoio", "queda", "mobilidade"]
+    },
+    {
+      "id": "Q1050",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "Interruptores de luz e tomadas de uso frequente estão em altura acessível para a pessoa, sem necessidade de se esticar demais ou se abaixar?",
+      "grupos_sensiveis": ["pcd", "idoso"],
+      "tags": ["acessibilidade", "eletrica", "autonomia"]
+    },
+    {
+      "id": "Q1051",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "O piso do quarto é firme, regular e antiderrapante, sem tapetes soltos que atrapalhem o deslizamento da cadeira de rodas ou causem queda?",
+      "grupos_sensiveis": ["pcd", "idoso"],
+      "tags": ["queda", "escorregamento", "cadeira_de_rodas"]
+    },
+    {
+      "id": "Q1052",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "Guarda-roupas e armários possuem prateleiras, cabideiros e gavetas em alturas acessíveis à pessoa com deficiência, sem necessidade de subir em bancos?",
+      "grupos_sensiveis": ["pcd"],
+      "tags": ["acessibilidade", "armazenamento"]
+    },
+    {
+      "id": "Q1053",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "Para pessoas com deficiência visual, o quarto oferece contraste entre paredes, portas e mobiliário, além de rotas livres e previsíveis?",
+      "grupos_sensiveis": ["pcd"],
+      "tags": ["baixa_visao", "contraste", "queda"]
+    },
+    {
+      "id": "Q1054",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "Não há quinas expostas ou pontiagudas em zonas de impacto que representem risco para usuários com mobilidade reduzida ou deficiência intelectual?",
+      "grupos_sensiveis": ["pcd"],
+      "tags": ["impacto", "colisao", "mobiliario"]
+    },
+    {
+      "id": "Q1055",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "Há recurso de chamada de ajuda ao alcance (botão de emergência, campainha, celular acessível ou dispositivo de voz) que a pessoa consiga acionar sozinha?",
+      "grupos_sensiveis": ["pcd", "idoso"],
+      "tags": ["emergencia", "autonomia", "comunicacao"]
+    },
+    {
+      "id": "Q1056",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "Para PCDs com deficiência intelectual ou autismo, o quarto é mantido organizado e previsível, com objetos potencialmente perigosos fora de alcance?",
+      "grupos_sensiveis": ["pcd"],
+      "tags": ["organizacao", "comportamento", "risco_autoagressao"]
+    },
+    {
+      "id": "Q1057",
+      "tipo_edificacao": ["sobrado", "apartamento", "conjunto_blocos"],
+      "bloco": "quartos",
+      "area": "area_interna",
+      "ambiente": "Quarto de PCDs",
+      "pergunta": "Se o quarto da pessoa com deficiência estiver em andar superior, existe solução segura de acesso (elevador residencial, plataforma, cadeira elevatória) ou o quarto foi priorizado em andar térreo?",
+      "grupos_sensiveis": ["pcd", "idoso"],
+      "tags": ["acessibilidade", "escadas", "mobilidade"]
+    }
+  ]
+}

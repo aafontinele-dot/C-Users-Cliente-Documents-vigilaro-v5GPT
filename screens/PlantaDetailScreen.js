@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Linking } from 'react-native';
+﻿import React from 'react';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Linking, Image } from 'react-native';
 import { useTheme } from '../utils/ThemeContext';
 import CustomIcon from '../components/CustomIcon';
 import { Ionicons } from '@expo/vector-icons';
@@ -35,9 +35,16 @@ export default function PlantaDetailScreen({ route, navigation }) {
           <Ionicons name="arrow-back" size={24} color="#FFF" />
         </TouchableOpacity>
 
-        <Text style={styles.plantaEmoji}>{planta.emoji}</Text>
+        {planta.imagem ? (
+          <Image
+            source={planta.imagem}
+            style={styles.plantaImage}
+            resizeMode="cover"
+          />
+        ) : (
+          <Text style={styles.plantaEmoji}>{planta.emoji}</Text>
+        )}
         <Text style={styles.plantaNome}>{planta.nomePopular}</Text>
-        <Text style={styles.plantaNomeCientifico}>{planta.nomeCientifico}</Text>
 
         <View style={styles.nivelBadge}>
           <Text style={styles.nivelEmoji}>{nivelInfo.emoji}</Text>
@@ -176,7 +183,7 @@ export default function PlantaDetailScreen({ route, navigation }) {
       {/* Dicas de Prevenção */}
       <View style={styles.prevencaoSection}>
         <Text style={styles.prevencaoTitle}>
-          🛡️ Dicas de Prevenção
+          🛡️ Como Prevenir
         </Text>
         <Text style={styles.prevencaoText}>
           • Mantenha a planta fora do alcance de crianças e pets
@@ -231,16 +238,24 @@ const styles = StyleSheet.create({
     fontSize: 80,
     marginBottom: 16,
   },
+  plantaImage: {
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    borderWidth: 4,
+    borderColor: '#FFF',
+    marginBottom: 16,
+  },
   plantaNome: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
     textAlign: 'center',
     marginBottom: 8,
   },
   plantaNomeCientifico: {
     fontSize: 16,
-    color: '#fff',
+    color: '#FFFFFF',
     fontStyle: 'italic',
     marginBottom: 16,
   },
@@ -259,7 +274,7 @@ const styles = StyleSheet.create({
   nivelTexto: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
   },
   emergencyButton: {
     backgroundColor: '#F44336',
@@ -280,12 +295,12 @@ const styles = StyleSheet.create({
   emergencyTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
     marginBottom: 4,
   },
   emergencySubtitle: {
     fontSize: 14,
-    color: '#fff',
+    color: '#FFFFFF',
   },
   section: {
     margin: 16,
@@ -315,7 +330,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   tagText: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: 'bold',
   },
@@ -392,7 +407,7 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 12,
     backgroundColor: '#4CAF50',
-    color: '#fff',
+    color: '#FFFFFF',
     textAlign: 'center',
     lineHeight: 24,
     fontWeight: 'bold',
@@ -501,9 +516,11 @@ const styles = StyleSheet.create({
   finalEmergencyText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
   },
   footer: {
     height: 32,
   },
 });
+
+

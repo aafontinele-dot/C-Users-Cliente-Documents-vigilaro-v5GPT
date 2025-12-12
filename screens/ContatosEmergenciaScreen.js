@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -292,7 +292,7 @@ export default function ContatosEmergenciaScreen({ navigation }) {
                       style={styles.actionButton}
                       onPress={() => editarContato(contato)}
                     >
-                      <CustomIcon name="editar" size={48} color="#2196F3" />
+                      <CustomIcon name="editar" size={48} color="Colors.primary" />
                     </TouchableOpacity>
                     <TouchableOpacity
                       style={[styles.actionButton, styles.deleteButton]}
@@ -307,7 +307,7 @@ export default function ContatosEmergenciaScreen({ navigation }) {
           ) : (
             !modalVisible && (
               <View style={styles.emptyState}>
-                <CustomIcon name="home" size={48} color="#2196F3" />
+                <CustomIcon name="home" size={48} color="Colors.primary" />
                 <Text style={styles.emptyStateTitle}>
                   Nenhum contato cadastrado
                 </Text>
@@ -560,3 +560,4 @@ const getStyles = (theme) =>
       lineHeight: 24,
     },
   });
+

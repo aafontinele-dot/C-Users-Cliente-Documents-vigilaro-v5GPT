@@ -14,6 +14,7 @@ export const useProfiles = () => {
 export const ProfileProvider = ({ children }) => {
   const [profiles, setProfiles] = useState([]);
   const [activeProfiles, setActiveProfiles] = useState([]);
+  const [primaryProfile, setPrimaryProfileState] = useState(null); // Perfil principal ativo
   const [loading, setLoading] = useState(true);
 
   // Carregar perfis do AsyncStorage
@@ -23,12 +24,19 @@ export const ProfileProvider = ({ children }) => {
 
   const loadProfiles = async () => {
     try {
-      const stored = await AsyncStorage.getItem('@vigilaro_profiles');
+      const stored = await AsyncStorage.getItem('@perfis');
+      const storedPrimary = await AsyncStorage.getItem('perfil_ativo');
+
       if (stored) {
         const parsedProfiles = JSON.parse(stored);
         setProfiles(parsedProfiles);
         // Todos os perfis começam ativos
         setActiveProfiles(parsedProfiles.map(p => p.id));
+      }
+
+      // Carregar perfil principal
+      if (storedPrimary) {
+        setPrimaryProfileState(JSON.parse(storedPrimary));
       }
     } catch (error) {
       console.error('Erro ao carregar perfis:', error);
@@ -37,9 +45,23 @@ export const ProfileProvider = ({ children }) => {
     }
   };
 
+  // Definir perfil principal (usado para personalização)
+  const setPrimaryProfile = async (profile) => {
+    try {
+      if (profile) {
+        await AsyncStorage.setItem('perfil_ativo', JSON.stringify(profile));
+      } else {
+        await AsyncStorage.removeItem('perfil_ativo');
+      }
+      setPrimaryProfileState(profile);
+    } catch (error) {
+      console.error('Erro ao salvar perfil principal:', error);
+    }
+  };
+
   const saveProfiles = async (newProfiles) => {
     try {
-      await AsyncStorage.setItem('@vigilaro_profiles', JSON.stringify(newProfiles));
+      await AsyncStorage.setItem('@perfis', JSON.stringify(newProfiles));
       setProfiles(newProfiles);
     } catch (error) {
       console.error('Erro ao salvar perfis:', error);
@@ -109,7 +131,7 @@ export const ProfileProvider = ({ children }) => {
     }
     */
     const active = getActiveProfiles();
-    
+
     if (active.length === 0) {
       return { relevant: true, priority: 'medium' };
     }
@@ -119,7 +141,7 @@ export const ProfileProvider = ({ children }) => {
 
     active.forEach(profile => {
       const ageGroup = getAgeGroup(profile.idade);
-      
+
       if (contentConfig.ageGroups.includes(ageGroup)) {
         relevant = true;
         if (contentConfig.priority === 'high') maxPriority = 'high';
@@ -248,11 +270,13 @@ export const ProfileProvider = ({ children }) => {
   const value = {
     profiles,
     activeProfiles,
+    primaryProfile, // Perfil principal para personalização
     loading,
     addProfile,
     updateProfile,
     deleteProfile,
     toggleActiveProfile,
+    setPrimaryProfile, // Função para definir perfil principal
     getActiveProfiles,
     hasAgeGroup,
     hasPcD,

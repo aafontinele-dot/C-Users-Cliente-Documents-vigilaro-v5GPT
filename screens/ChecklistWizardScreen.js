@@ -1,4 +1,3 @@
-// screens/ChecklistWizardScreen.js
 import React, { useState } from "react";
 import {
   View,
@@ -58,27 +57,20 @@ export default function ChecklistWizardScreen({ navigation }) {
   const [modo, setModo] = useState<"inicio" | "por_comodo">("inicio");
 
   const handlePular = () => {
-    // Fluxo C: permite pular, mas deixa claro o risco.
-    // Aqui enviamos o usuário para a navegação principal.
     navigation.navigate("MainTabs");
   };
 
   const handlePercorrerCasa = () => {
-    // Por enquanto, usamos o mesmo modo "por cômodo",
-    // mas podemos criar um fluxo 100% guiado depois.
     setModo("por_comodo");
   };
 
   const handleAmbientePress = (ambiente) => {
-    // Aqui ligamos com a tela de Checklist que você já tem registrada
-    // no App.js como: <Stack.Screen name="Checklist" component={ChecklistScreen} />
     navigation.navigate("Checklist", {
       ambienteId: ambiente.id,
       ambienteNome: ambiente.nome,
     });
   };
 
-  // Tela inicial: explicação + escolha de modo
   if (modo === "inicio") {
     return (
       <View style={styles.container}>
@@ -114,7 +106,7 @@ export default function ChecklistWizardScreen({ navigation }) {
             <Ionicons
               name="walk-outline"
               size={22}
-              color="#FFFFFF"
+              color="Colors.white"
               style={{ marginRight: 8 }}
             />
             <Text style={styles.botaoPrimarioTexto}>
@@ -147,7 +139,6 @@ export default function ChecklistWizardScreen({ navigation }) {
     );
   }
 
-  // Modo "por cômodo": lista de ambientes
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -214,7 +205,7 @@ export default function ChecklistWizardScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: "Colors.white",
   },
   scrollContent: {
     padding: 20,
@@ -258,7 +249,7 @@ const styles = StyleSheet.create({
     borderRadius: 999,
   },
   botaoPrimarioTexto: {
-    color: "#FFFFFF",
+    color: "Colors.white",
     fontSize: 15,
     fontWeight: "600",
   },
@@ -311,3 +302,5 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
 });
+
+

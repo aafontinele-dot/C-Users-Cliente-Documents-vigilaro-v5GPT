@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
     View,
     Text,
@@ -8,7 +8,6 @@ import {
     Modal,
     Alert,
     StatusBar,
-    ScrollView,
     SectionList
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -25,12 +24,13 @@ const PERIODS = [
 export default function MedicationsScreen({ navigation }) {
     const [medications, setMedications] = useState([]);
     const [modalVisible, setModalVisible] = useState(false);
+    const [manageMode, setManageMode] = useState(null); // 'add', 'edit', 'delete', null
+    const [editingId, setEditingId] = useState(null);
 
-    // Form State
     const [name, setName] = useState('');
     const [dosage, setDosage] = useState('');
     const [time, setTime] = useState('');
-    const [period, setPeriod] = useState('morning'); // morning, afternoon, night
+    const [period, setPeriod] = useState('morning');
 
     useEffect(() => {
         loadMedications();
@@ -53,24 +53,47 @@ export default function MedicationsScreen({ navigation }) {
             return;
         }
 
-        const newMed = {
-            id: Date.now().toString(),
-            name,
-            dosage,
-            time,
-            period,
-            taken: false
-        };
+        let updated;
+        if (manageMode === 'edit' && editingId) {
+            updated = medications.map(m => m.id === editingId ? { ...m, name, dosage, time, period } : m);
+        } else {
+            const newMed = {
+                id: Date.now().toString(),
+                name,
+                dosage,
+                time,
+                period,
+                taken: false
+            };
+            updated = [...medications, newMed];
+        }
 
-        const updated = [...medications, newMed];
         setMedications(updated);
         await AsyncStorage.setItem('@medications_timeline', JSON.stringify(updated));
 
         setModalVisible(false);
         resetForm();
+        setManageMode(null);
     };
 
     const toggleTaken = async (id) => {
+        if (manageMode === 'delete') {
+            deleteMedication(id);
+            return;
+        }
+        if (manageMode === 'edit') {
+            const med = medications.find(m => m.id === id);
+            if (med) {
+                setName(med.name);
+                setDosage(med.dosage);
+                setTime(med.time);
+                setPeriod(med.period);
+                setEditingId(med.id);
+                setModalVisible(true);
+            }
+            return;
+        }
+
         const updated = medications.map(m =>
             m.id === id ? { ...m, taken: !m.taken } : m
         );
@@ -97,6 +120,7 @@ export default function MedicationsScreen({ navigation }) {
         setDosage('');
         setTime('');
         setPeriod('morning');
+        setEditingId(null);
     };
 
     const getSections = () => {
@@ -106,7 +130,19 @@ export default function MedicationsScreen({ navigation }) {
             icon: p.icon,
             color: p.color,
             data: medications.filter(m => m.period === p.id).sort((a, b) => a.time.localeCompare(b.time))
-        })).filter(section => section.data.length > 0 || true); // Keep sections even if empty? Let's keep for structure
+        })).filter(section => section.data.length > 0 || true);
+    };
+
+    const handleManageAction = (action) => {
+        if (action === 'add') {
+            setManageMode('add');
+            resetForm();
+            setModalVisible(true);
+        } else if (action === 'edit') {
+            setManageMode(manageMode === 'edit' ? null : 'edit');
+        } else if (action === 'delete') {
+            setManageMode(manageMode === 'delete' ? null : 'delete');
+        }
     };
 
     return (
@@ -117,53 +153,100 @@ export default function MedicationsScreen({ navigation }) {
                 <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
                     <Ionicons name="arrow-back" size={24} color={Colors.textPrimary} />
                 </TouchableOpacity>
-                <Text style={styles.headerTitle}>Saúde & Rotina</Text>
-                <TouchableOpacity onPress={() => setModalVisible(true)} style={styles.addButton}>
-                    <Ionicons name="add" size={24} color="#FFF" />
-                </TouchableOpacity>
+                <Text style={styles.headerTitle}>Hora do Remédio</Text>
+                <View style={{ width: 24 }} />
             </View>
 
-            <SectionList
-                sections={getSections()}
-                keyExtractor={(item) => item.id}
-                contentContainerStyle={styles.listContent}
-                renderSectionHeader={({ section: { title, icon, color } }) => (
-                    <View style={styles.sectionHeader}>
-                        <View style={[styles.sectionIcon, { backgroundColor: color }]}>
-                            <Ionicons name={icon} size={16} color="#FFF" />
-                        </View>
-                        <Text style={styles.sectionTitle}>{title}</Text>
+            <View style={styles.content}>
+                {/* CARD 1: Meus Remédios */}
+                <View style={styles.mainCard}>
+                    <Text style={styles.cardTitle}>Meus Remédios</Text>
+                    <SectionList
+                        sections={getSections()}
+                        keyExtractor={(item) => item.id}
+                        contentContainerStyle={styles.listContent}
+                        renderSectionHeader={({ section: { title, icon, color } }) => (
+                            <View style={styles.sectionHeader}>
+                                <View style={[styles.sectionIcon, { backgroundColor: color }]}>
+                                    <Ionicons name={icon} size={16} color="#FFF" />
+                                </View>
+                                <Text style={styles.sectionTitle}>{title}</Text>
+                            </View>
+                        )}
+                        renderItem={({ item }) => (
+                            <TouchableOpacity
+                                style={[
+                                    styles.itemCard,
+                                    item.taken && styles.itemCardTaken,
+                                    manageMode === 'delete' && styles.itemCardDelete,
+                                    manageMode === 'edit' && styles.itemCardEdit
+                                ]}
+                                onPress={() => toggleTaken(item.id)}
+                                activeOpacity={0.8}
+                            >
+                                <View style={styles.timeColumn}>
+                                    <Text style={styles.timeText}>{item.time}</Text>
+                                </View>
+
+                                <View style={styles.infoColumn}>
+                                    <Text style={[styles.medName, item.taken && styles.textTaken]}>{item.name}</Text>
+                                    {item.dosage ? <Text style={styles.medDosage}>{item.dosage}</Text> : null}
+                                </View>
+
+                                <View style={[styles.checkCircle, item.taken && styles.checkCircleActive]}>
+                                    {manageMode === 'delete' ? (
+                                        <Ionicons name="trash" size={16} color={Colors.error} />
+                                    ) : manageMode === 'edit' ? (
+                                        <Ionicons name="pencil" size={16} color={Colors.primary} />
+                                    ) : (
+                                        item.taken && <Ionicons name="checkmark" size={16} color="#FFF" />
+                                    )}
+                                </View>
+                            </TouchableOpacity>
+                        )}
+                        ListEmptyComponent={
+                            <View style={styles.emptyState}>
+                                <Text style={styles.emptyText}>Nenhum medicamento cadastrado.</Text>
+                            </View>
+                        }
+                    />
+                </View>
+
+                {/* CARD 2: Gerenciar */}
+                <View style={styles.manageCard}>
+                    <Text style={styles.cardTitle}>Gerenciar</Text>
+                    <View style={styles.manageButtonsRow}>
+                        <TouchableOpacity style={styles.manageBtn} onPress={() => handleManageAction('add')}>
+                            <View style={[styles.manageIcon, { backgroundColor: '#E8F5E9' }]}>
+                                <Ionicons name="add" size={24} color="Colors.success" />
+                            </View>
+                            <Text style={styles.manageLabel}>Incluir</Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                            style={[styles.manageBtn, manageMode === 'edit' && styles.manageBtnActive]}
+                            onPress={() => handleManageAction('edit')}
+                        >
+                            <View style={[styles.manageIcon, { backgroundColor: '#E3F2FD' }]}>
+                                <Ionicons name="create" size={24} color="Colors.primary" />
+                            </View>
+                            <Text style={styles.manageLabel}>Alterar</Text>
+                        </TouchableOpacity>
+
+                        <TouchableOpacity
+                            style={[styles.manageBtn, manageMode === 'delete' && styles.manageBtnActive]}
+                            onPress={() => handleManageAction('delete')}
+                        >
+                            <View style={[styles.manageIcon, { backgroundColor: '#FFEBEE' }]}>
+                                <Ionicons name="trash" size={24} color="#F44336" />
+                            </View>
+                            <Text style={styles.manageLabel}>Excluir</Text>
+                        </TouchableOpacity>
                     </View>
-                )}
-                renderItem={({ item }) => (
-                    <TouchableOpacity
-                        style={[styles.card, item.taken && styles.cardTaken]}
-                        onLongPress={() => deleteMedication(item.id)}
-                        onPress={() => toggleTaken(item.id)}
-                        activeOpacity={0.8}
-                    >
-                        <View style={styles.timeColumn}>
-                            <Text style={styles.timeText}>{item.time}</Text>
-                        </View>
+                </View>
+            </View>
 
-                        <View style={styles.infoColumn}>
-                            <Text style={[styles.medName, item.taken && styles.textTaken]}>{item.name}</Text>
-                            {item.dosage ? <Text style={styles.medDosage}>{item.dosage}</Text> : null}
-                        </View>
-
-                        <View style={[styles.checkCircle, item.taken && styles.checkCircleActive]}>
-                            {item.taken && <Ionicons name="checkmark" size={16} color="#FFF" />}
-                        </View>
-                    </TouchableOpacity>
-                )}
-                ListEmptyComponent={
-                    <View style={styles.emptyState}>
-                        <Text style={styles.emptyText}>Nenhuma rotina cadastrada.</Text>
-                    </View>
-                }
-            />
-
-            {/* Add Modal */}
+            {/* Add/Edit Modal */}
             <Modal
                 animationType="slide"
                 transparent={true}
@@ -172,7 +255,7 @@ export default function MedicationsScreen({ navigation }) {
             >
                 <View style={styles.modalOverlay}>
                     <View style={styles.modalContent}>
-                        <Text style={styles.modalTitle}>Nova Rotina</Text>
+                        <Text style={styles.modalTitle}>{manageMode === 'edit' ? 'Editar Medicamento' : 'Novo Medicamento'}</Text>
 
                         {/* Period Selector */}
                         <View style={styles.periodSelector}>
@@ -202,20 +285,20 @@ export default function MedicationsScreen({ navigation }) {
 
                         <TextInput
                             style={styles.input}
-                            placeholder="O que fazer? (ex: Vitamina C)"
+                            placeholder="Nome do Medicamento"
                             value={name}
                             onChangeText={setName}
                         />
                         <View style={styles.row}>
                             <TextInput
                                 style={[styles.input, { flex: 1, marginRight: 8 }]}
-                                placeholder="Dose (ex: 1 cp)"
+                                placeholder="Dose"
                                 value={dosage}
                                 onChangeText={setDosage}
                             />
                             <TextInput
                                 style={[styles.input, { flex: 1 }]}
-                                placeholder="Horário (ex: 08:00)"
+                                placeholder="Horário (00:00)"
                                 value={time}
                                 onChangeText={setTime}
                                 keyboardType="numbers-and-punctuation"
@@ -262,57 +345,77 @@ const styles = StyleSheet.create({
         fontFamily: Typography.fontFamily.bold,
         color: Colors.textPrimary,
     },
-    addButton: {
-        backgroundColor: Colors.primary,
-        width: 40,
-        height: 40,
-        borderRadius: 20,
-        justifyContent: 'center',
-        alignItems: 'center',
+    content: {
+        flex: 1,
+        padding: Spacing.md,
+    },
+    mainCard: {
+        flex: 1,
+        backgroundColor: Colors.surface,
+        borderRadius: BorderRadius.lg,
+        padding: Spacing.md,
+        marginBottom: Spacing.md,
+        ...Shadows.sm,
+    },
+    manageCard: {
+        backgroundColor: Colors.surface,
+        borderRadius: BorderRadius.lg,
+        padding: Spacing.md,
+        ...Shadows.sm,
+    },
+    cardTitle: {
+        fontSize: Typography.sizes.md,
+        fontFamily: Typography.fontFamily.bold,
+        color: Colors.textPrimary,
+        marginBottom: Spacing.md,
     },
     listContent: {
-        padding: Spacing.md,
-        paddingBottom: 80,
+        paddingBottom: 20,
     },
     sectionHeader: {
         flexDirection: 'row',
         alignItems: 'center',
-        marginTop: Spacing.md,
-        marginBottom: Spacing.sm,
+        marginTop: Spacing.sm,
+        marginBottom: Spacing.xs,
     },
     sectionIcon: {
-        width: 24,
-        height: 24,
-        borderRadius: 12,
+        width: 20,
+        height: 20,
+        borderRadius: 10,
         justifyContent: 'center',
         alignItems: 'center',
         marginRight: 8,
     },
     sectionTitle: {
-        fontSize: Typography.sizes.md,
+        fontSize: Typography.sizes.sm,
         fontFamily: Typography.fontFamily.bold,
         color: Colors.textSecondary,
     },
-    card: {
+    itemCard: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: Colors.surface,
+        backgroundColor: Colors.background,
         borderRadius: BorderRadius.md,
-        padding: Spacing.md,
+        padding: 12,
         marginBottom: 8,
-        ...Shadows.sm,
-        borderLeftWidth: 4,
-        borderLeftColor: Colors.primary,
+        borderWidth: 1,
+        borderColor: Colors.surfaceVariant,
     },
-    cardTaken: {
+    itemCardTaken: {
+        opacity: 0.6,
         backgroundColor: '#F5F5F5',
-        borderLeftColor: Colors.success,
-        opacity: 0.8,
+    },
+    itemCardDelete: {
+        borderColor: Colors.error,
+        backgroundColor: '#FFEBEE',
+    },
+    itemCardEdit: {
+        borderColor: Colors.primary,
+        backgroundColor: '#E3F2FD',
     },
     timeColumn: {
-        marginRight: 16,
-        alignItems: 'center',
-        justifyContent: 'center',
+        marginRight: 12,
+        width: 50,
     },
     timeText: {
         fontSize: Typography.sizes.md,
@@ -326,10 +429,6 @@ const styles = StyleSheet.create({
         fontSize: Typography.sizes.md,
         fontWeight: '600',
         color: Colors.textPrimary,
-    },
-    textTaken: {
-        textDecorationLine: 'line-through',
-        color: Colors.textTertiary,
     },
     medDosage: {
         fontSize: Typography.sizes.sm,
@@ -348,9 +447,34 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.success,
         borderColor: Colors.success,
     },
+    manageButtonsRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-around',
+    },
+    manageBtn: {
+        alignItems: 'center',
+        padding: 8,
+        borderRadius: 8,
+    },
+    manageBtnActive: {
+        backgroundColor: '#F0F0F0',
+    },
+    manageIcon: {
+        width: 48,
+        height: 48,
+        borderRadius: 24,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 4,
+    },
+    manageLabel: {
+        fontSize: Typography.sizes.sm,
+        color: Colors.textPrimary,
+        fontWeight: '500',
+    },
     emptyState: {
         alignItems: 'center',
-        marginTop: 40,
+        marginTop: 20,
     },
     emptyText: {
         color: Colors.textTertiary,
@@ -375,9 +499,8 @@ const styles = StyleSheet.create({
     },
     periodSelector: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        marginBottom: Spacing.lg,
         gap: 8,
+        marginBottom: Spacing.lg,
     },
     periodOption: {
         flex: 1,
@@ -386,7 +509,6 @@ const styles = StyleSheet.create({
         borderRadius: BorderRadius.md,
         borderWidth: 1,
         borderColor: Colors.surfaceVariant,
-        backgroundColor: Colors.background,
     },
     periodText: {
         fontSize: 12,
@@ -397,8 +519,8 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: Colors.surfaceVariant,
         borderRadius: BorderRadius.md,
-        padding: Spacing.md,
-        marginBottom: Spacing.md,
+        padding: 12,
+        marginBottom: 12,
         fontSize: Typography.sizes.md,
     },
     row: {
@@ -406,12 +528,12 @@ const styles = StyleSheet.create({
     },
     modalButtons: {
         flexDirection: 'row',
-        gap: Spacing.md,
-        marginTop: Spacing.md,
+        gap: 12,
+        marginTop: 12,
     },
     modalButton: {
         flex: 1,
-        padding: Spacing.md,
+        padding: 12,
         borderRadius: BorderRadius.md,
         alignItems: 'center',
     },
@@ -422,11 +544,16 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.primary,
     },
     cancelButtonText: {
-        color: Colors.textPrimary,
         fontWeight: 'bold',
     },
     saveButtonText: {
         color: '#FFF',
         fontWeight: 'bold',
     },
+    textTaken: {
+        textDecorationLine: 'line-through',
+        color: Colors.textTertiary,
+    }
 });
+
+

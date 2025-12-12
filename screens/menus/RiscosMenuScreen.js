@@ -33,6 +33,12 @@ export default function RiscosMenuScreen({ navigation }) {
             icon: 'restaurant',
             route: 'UtensiliosDomesticos',
         },
+        {
+            title: 'Ferramentas de Reparos Domésticos',
+            desc: 'Manuais, elétricas e motorizadas.',
+            icon: 'hammer',
+            route: 'FerramentasTrabalho',
+        },
     ];
 
     return (
@@ -45,3 +51,5 @@ export default function RiscosMenuScreen({ navigation }) {
         />
     );
 }
+
+

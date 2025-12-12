@@ -1,8 +1,4 @@
-/**
- * BriefingScreen.js
- * Tela de configuração inicial da residência (Casa/Apto, Piscina, Crianças, etc.)
- * Vigilaro Care V5
- */
+
 
 import React, { useState, useEffect } from "react";
 import {
@@ -38,7 +34,6 @@ const FEATURES = [
 
 import { ESTADOS_BRASIL } from "../data/ciatox_regions";
 
-// ... (imports)
 
 export default function BriefingScreen({ navigation }) {
     const [tipoResidencia, setTipoResidencia] = useState(null);
@@ -46,7 +41,6 @@ export default function BriefingScreen({ navigation }) {
     const [caracteristicas, setCaracteristicas] = useState([]);
     const [loading, setLoading] = useState(true);
 
-    // ... (animation state)
 
     useEffect(() => {
         loadBriefing();
@@ -88,11 +82,9 @@ export default function BriefingScreen({ navigation }) {
             caracteristicas,
         });
 
-        // Navigate to MainTabs after saving
         navigation.replace("MainTabs");
     };
 
-    // ... (success render)
 
     return (
         <SafeAreaView style={styles.container}>
@@ -202,7 +194,6 @@ export default function BriefingScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-    // ... (existing styles)
     container: {
         flex: 1,
         backgroundColor: Colors.background,
@@ -342,3 +333,5 @@ const styles = StyleSheet.create({
         marginTop: Spacing.sm,
     },
 });
+
+

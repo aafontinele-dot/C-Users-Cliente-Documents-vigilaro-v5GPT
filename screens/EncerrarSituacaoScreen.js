@@ -1,5 +1,4 @@
-// screens/EncerrarSituacaoScreen.js
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { SafeAreaView, View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 
 const POST_ITEMS = [
@@ -20,7 +19,6 @@ export default function EncerrarSituacaoScreen({ route, navigation }) {
   }
 
   function finalizar() {
-    // ideal será salvar histórico; por ora apenas navega ao dashboard
     navigation.navigate('DashboardPersonalizado'); // ajuste conforme seu nome de rota
   }
 
@@ -37,7 +35,7 @@ export default function EncerrarSituacaoScreen({ route, navigation }) {
                 <Text style={styles.rowLabel}>{it.label}</Text>
               </View>
               <View style={[styles.checkbox, done[it.key] && styles.checkboxDone]}>
-                {done[it.key] ? <Text style={{ color: '#fff', fontWeight: '700' }}>OK</Text> : <Text style={{ color: '#6B7280' }}>—</Text>}
+                {done[it.key] ? <Text style={{ color: '#FFFFFF', fontWeight: '700' }}>OK</Text> : <Text style={{ color: '#6B7280' }}>—</Text>}
               </View>
             </TouchableOpacity>
           ))}
@@ -49,7 +47,7 @@ export default function EncerrarSituacaoScreen({ route, navigation }) {
         </View>
 
         <TouchableOpacity style={styles.primary} onPress={finalizar}>
-          <Text style={{ color: '#fff', fontWeight: '700' }}>Concluir e voltar ao Dashboard</Text>
+          <Text style={{ color: '#FFFFFF', fontWeight: '700' }}>Concluir e voltar ao Dashboard</Text>
         </TouchableOpacity>
 
         <View style={{ height: 40 }} />
@@ -64,7 +62,7 @@ const styles = StyleSheet.create({
   title: { fontSize: 20, fontWeight: '700', color: '#0F172A' },
   subtitle: { color: '#475569', marginTop: 6 },
   row: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     padding: 12,
     borderRadius: 12,
     marginBottom: 12,
@@ -82,3 +80,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 });
+
+

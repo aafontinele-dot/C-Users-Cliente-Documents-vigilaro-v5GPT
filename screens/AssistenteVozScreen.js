@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -327,7 +327,7 @@ export default function AssistenteVozScreen({ navigation }) {
                 onPress={() => executarComando('abrir checklists', 'Abrir Checklists')}
                 disabled={isSpeaking}
               >
-                <CustomIcon name="check" size={48} color="#4CAF50" />
+                <CustomIcon name="check" size={48} color="Colors.success" />
                 <Text style={styles.commandButtonText}>Checklists</Text>
               </TouchableOpacity>
 
@@ -606,3 +606,4 @@ const getStyles = (theme) =>
       lineHeight: 22,
     },
   });
+

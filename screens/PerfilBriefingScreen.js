@@ -1,8 +1,4 @@
-/**
- * PerfilBriefingScreen.js
- * Tela inicial de criação de perfil inteligente
- * Vigilaro Care V5
- */
+﻿
 
 import React, { useState } from 'react';
 import {
@@ -15,7 +11,7 @@ import {
   StatusBar,
   Alert,
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import ProfileService from '../services/ProfileService';
 
 export default function PerfilBriefingScreen({ navigation }) {
   const [nome, setNome] = useState('');
@@ -27,13 +23,13 @@ export default function PerfilBriefingScreen({ navigation }) {
 
   const salvarPerfil = async () => {
     if (!nome || !idade || !genero) {
-      Alert.alert('Campos obrigatórios', 'Por favor, preencha todas as informações básicas.');
+      Alert.alert('Campos obrigatorios', 'Por favor, preencha todas as informacoes basicas.');
       return;
     }
 
     const perfil = {
       nome,
-      idade,
+      idade: parseInt(idade),
       genero,
       temCriancas,
       temIdosos,
@@ -42,12 +38,13 @@ export default function PerfilBriefingScreen({ navigation }) {
     };
 
     try {
-      await AsyncStorage.setItem('perfil_usuario', JSON.stringify(perfil));
-      Alert.alert('Perfil salvo!', 'Suas preferências iniciais foram registradas.');
+      // Usar ProfileService ao inves de chave direta
+      await ProfileService.addPerfil(perfil, 'humano');
+      Alert.alert('Perfil salvo!', 'Suas preferencias iniciais foram registradas.');
       navigation.replace('DashboardModernizado');
     } catch (error) {
       console.error('Erro ao salvar perfil:', error);
-      Alert.alert('Erro', 'Não foi possível salvar seu perfil. Tente novamente.');
+      Alert.alert('Erro', 'Nao foi possivel salvar seu perfil. Tente novamente.');
     }
   };
 
@@ -145,7 +142,7 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1,
     borderColor: '#ccc',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     paddingHorizontal: 15,
     paddingVertical: 10,
@@ -159,7 +156,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     marginVertical: 6,
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
   },
   opcaoSelecionada: {
     backgroundColor: '#d1e7ff',
@@ -178,7 +175,9 @@ const styles = StyleSheet.create({
   },
   textoBotaoSalvar: {
     fontSize: 18,
-    color: '#fff',
+    color: '#FFFFFF',
     fontWeight: 'bold',
   },
 });
+
+

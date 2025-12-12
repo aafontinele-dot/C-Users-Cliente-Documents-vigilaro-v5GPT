@@ -1,8 +1,4 @@
-/**
- * PerfilAmbienteScreen.js
- * Etapa 3 do perfil inteligente - Ambiente Doméstico
- * Vigilaro Care V5
- */
+﻿
 
 import React, { useState } from 'react';
 import {
@@ -14,7 +10,7 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import ProfileService from '../services/ProfileService';
 
 export default function PerfilAmbienteScreen({ navigation }) {
   const [tipoMoradia, setTipoMoradia] = useState('');
@@ -27,32 +23,31 @@ export default function PerfilAmbienteScreen({ navigation }) {
 
   const salvarAmbiente = async () => {
     if (!tipoMoradia) {
-      Alert.alert('Atenção', 'Informe o tipo de moradia.');
+      Alert.alert('Atencao', 'Informe o tipo de moradia.');
       return;
     }
 
-    const ambiente = {
-      tipoMoradia,
-      andares,
-      temEscadas,
-      temVaranda,
-      temPiscina,
-      temAlarmes,
-      temExtintores,
+    const moradia = {
+      tipo: tipoMoradia,
+      andares: parseInt(andares) || 1,
+      caracteristicas: {
+        escadas: temEscadas,
+        varanda: temVaranda,
+        piscina: temPiscina,
+        alarmes: temAlarmes,
+        extintores: temExtintores,
+      },
       atualizadoEm: new Date().toISOString(),
     };
 
     try {
-      const perfilExistente = await AsyncStorage.getItem('perfil_usuario');
-      const perfil = perfilExistente ? JSON.parse(perfilExistente) : {};
-      const perfilAtualizado = { ...perfil, ambiente };
-
-      await AsyncStorage.setItem('perfil_usuario', JSON.stringify(perfilAtualizado));
-      Alert.alert('Ambiente registrado!', 'As informações sobre seu lar foram salvas com sucesso.');
+      // Usar ProfileService.saveMoradia ao inves de chave direta
+      await ProfileService.saveMoradia(moradia);
+      Alert.alert('Ambiente registrado!', 'As informacoes sobre seu lar foram salvas com sucesso.');
       navigation.replace('DashboardModernizado');
     } catch (error) {
       console.error('Erro ao salvar ambiente:', error);
-      Alert.alert('Erro', 'Não foi possível salvar as informações do ambiente.');
+      Alert.alert('Erro', 'Nao foi possivel salvar as informacoes do ambiente.');
     }
   };
 
@@ -154,7 +149,7 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1,
     borderColor: '#ccc',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     paddingHorizontal: 15,
     paddingVertical: 10,
@@ -168,7 +163,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     marginVertical: 6,
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
   },
   opcaoSelecionada: {
     backgroundColor: '#d1e7ff',
@@ -187,7 +182,9 @@ const styles = StyleSheet.create({
   },
   textoBotaoSalvar: {
     fontSize: 18,
-    color: '#fff',
+    color: '#FFFFFF',
     fontWeight: 'bold',
   },
 });
+
+

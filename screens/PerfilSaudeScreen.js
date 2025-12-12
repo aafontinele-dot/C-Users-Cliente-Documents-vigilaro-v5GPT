@@ -1,8 +1,4 @@
-/**
- * PerfilSaudeScreen.js
- * Etapa 2 do perfil inteligente - Saúde e Rotina
- * Vigilaro Care V5
- */
+﻿
 
 import React, { useState } from 'react';
 import {
@@ -14,7 +10,7 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import ProfileService from '../services/ProfileService';
 
 export default function PerfilSaudeScreen({ navigation }) {
   const [doencas, setDoencas] = useState('');
@@ -33,16 +29,16 @@ export default function PerfilSaudeScreen({ navigation }) {
     };
 
     try {
-      const perfilExistente = await AsyncStorage.getItem('perfil_usuario');
-      const perfil = perfilExistente ? JSON.parse(perfilExistente) : {};
-      const perfilAtualizado = { ...perfil, saude };
-
-      await AsyncStorage.setItem('perfil_usuario', JSON.stringify(perfilAtualizado));
-      Alert.alert('Informações salvas!', 'Sua rotina de saúde foi registrada.');
+      // Usar ProfileService ao inves de chave direta
+      const perfilAtivo = await ProfileService.getPerfilAtivo();
+      if (perfilAtivo) {
+        await ProfileService.updatePerfil(perfilAtivo.id, { saude });
+      }
+      Alert.alert('Informacoes salvas!', 'Sua rotina de saude foi registrada.');
       navigation.replace('DashboardModernizado');
     } catch (error) {
-      console.error('Erro ao salvar informações de saúde:', error);
-      Alert.alert('Erro', 'Não foi possível salvar suas informações. Tente novamente.');
+      console.error('Erro ao salvar informacoes de saude:', error);
+      Alert.alert('Erro', 'Nao foi possivel salvar suas informacoes. Tente novamente.');
     }
   };
 
@@ -134,7 +130,7 @@ const styles = StyleSheet.create({
   input: {
     borderWidth: 1,
     borderColor: '#ccc',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 10,
     paddingHorizontal: 15,
     paddingVertical: 10,
@@ -149,7 +145,9 @@ const styles = StyleSheet.create({
   },
   textoBotaoSalvar: {
     fontSize: 18,
-    color: '#fff',
+    color: '#FFFFFF',
     fontWeight: 'bold',
   },
 });
+
+

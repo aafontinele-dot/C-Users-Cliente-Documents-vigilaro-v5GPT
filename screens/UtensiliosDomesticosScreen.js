@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, TextInput } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
         paddingTop: 0,
         borderTopWidth: 1,
         borderTopColor: Colors.surfaceVariant,
-        backgroundColor: '#FAFAFA',
+        backgroundColor: '#F5F5F5',
     },
     description: {
         fontSize: 14,
@@ -235,3 +235,5 @@ const styles = StyleSheet.create({
         lineHeight: 18,
     },
 });
+
+

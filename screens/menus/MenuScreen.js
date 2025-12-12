@@ -21,18 +21,20 @@ const MenuScreen = ({ navigation, title, subtitle, color, items }) => {
                 <Text style={styles.itemTitle}>{item.title}</Text>
                 <Text style={styles.itemDesc}>{item.desc}</Text>
             </View>
-            <Ionicons name="chevron-forward" size={20} color={Colors.textTertiary} />
+            {/* Seta removida */}
         </TouchableOpacity>
     );
 
     return (
         <View style={styles.container}>
-            <View style={[styles.header, { paddingTop: insets.top + 10, backgroundColor: color }]}>
+            <View style={[styles.header, { paddingTop: insets.top + 10 }]}>
                 <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backBtn}>
-                    <Ionicons name="arrow-back" size={24} color="#FFF" />
+                    <Ionicons name="arrow-back" size={24} color={color} />
                 </TouchableOpacity>
-                <Text style={styles.headerTitle}>{title}</Text>
-                <Text style={styles.headerSubtitle}>{subtitle}</Text>
+                <View>
+                    <Text style={styles.headerTitle}>{title}</Text>
+                    {subtitle && <Text style={styles.headerSubtitle}>{subtitle}</Text>}
+                </View>
             </View>
 
             <FlatList
@@ -53,13 +55,14 @@ const styles = StyleSheet.create({
     },
     header: {
         paddingHorizontal: Spacing.lg,
-        paddingBottom: Spacing.xl,
-        borderBottomLeftRadius: 24,
-        borderBottomRightRadius: 24,
-        ...Shadows.md,
+        paddingBottom: Spacing.md,
+        backgroundColor: Colors.surface, // White Header
+        borderBottomWidth: 1,
+        borderBottomColor: Colors.surfaceVariant,
+        ...Shadows.sm,
     },
     backBtn: {
-        marginBottom: Spacing.md,
+        marginBottom: Spacing.sm,
         width: 40,
         height: 40,
         justifyContent: 'center',
@@ -67,12 +70,12 @@ const styles = StyleSheet.create({
     headerTitle: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#FFF',
+        color: Colors.textPrimary, // Dark Text
         marginBottom: 4,
     },
     headerSubtitle: {
         fontSize: 14,
-        color: 'rgba(255,255,255,0.9)',
+        color: Colors.textSecondary, // Grey Text
     },
     listContent: {
         padding: Spacing.lg,
@@ -110,3 +113,5 @@ const styles = StyleSheet.create({
 });
 
 export default MenuScreen;
+
+

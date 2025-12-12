@@ -1,8 +1,4 @@
-/**
- * EmergenciaModernoScreen.js
- * Tela de Emergência "Red Mode" com foco total em ação rápida.
- * Vigilaro Care V5
- */
+
 
 import React, { useState, useEffect } from 'react';
 import {
@@ -45,7 +41,7 @@ export default function EmergenciaModernoScreen({ navigation }) {
     const handleOpenMap = () => {
         const query = activeTab === 'humanos' ? 'hospital emergencia' : 'veterinario 24h';
         const url = Platform.OS === 'ios'
-            ? `http://maps.apple.com/?q=${query}`
+            ? `https://maps.apple.com/?q=${query}`
             : `https://www.google.com/maps/search/?api=1&query=${query}`;
         Linking.openURL(url);
     };
@@ -191,7 +187,7 @@ const styles = StyleSheet.create({
     exitText: {
         color: '#FFF',
         fontFamily: Typography.fontFamily.bold,
-        fontSize: 12,
+        fontSize: 14,
     },
     titleContainer: {
         alignItems: 'center',
@@ -268,7 +264,7 @@ const styles = StyleSheet.create({
         color: Colors.textPrimary,
     },
     contactRole: {
-        fontSize: 12,
+        fontSize: 14,
         color: Colors.textSecondary,
         marginBottom: 2,
     },
@@ -286,7 +282,7 @@ const styles = StyleSheet.create({
     },
     manageText: {
         color: Colors.textTertiary,
-        fontSize: 12,
+        fontSize: 14,
         textDecorationLine: 'underline',
     },
     toggleContainer: {
@@ -342,11 +338,11 @@ const styles = StyleSheet.create({
         color: Colors.primary,
     },
     mapSubtitle: {
-        fontSize: 12,
+        fontSize: 14,
         color: Colors.textSecondary,
     },
     sectionLabel: {
-        fontSize: 12,
+        fontSize: 14,
         fontFamily: Typography.fontFamily.bold,
         color: Colors.textTertiary,
         textTransform: 'uppercase',
@@ -354,3 +350,6 @@ const styles = StyleSheet.create({
         letterSpacing: 0.5,
     },
 });
+
+
+

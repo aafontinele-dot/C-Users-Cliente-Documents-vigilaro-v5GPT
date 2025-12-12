@@ -1,9 +1,4 @@
-/**
- * EducacaoScreen.js
- * Tela de EducaÃ§Ã£o com 5 Guias de SeguranÃ§a
- * Design premium integrado
- * Vigilaro Care V5
- */
+
 
 import React from 'react';
 import {
@@ -32,10 +27,10 @@ export default function EducacaoScreen({ navigation }) {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerContent}>
-          <Text style={styles.headerEmoji}>ðŸ“š</Text>
+          <Text style={styles.headerEmoji}>??</Text>
           <View style={styles.headerTextContainer}>
-            <Text style={styles.headerTitle}>EducaÃ§Ã£o</Text>
-            <Text style={styles.headerSubtitle}>Guias de SeguranÃ§a</Text>
+            <Text style={styles.headerTitle}>Educação</Text>
+            <Text style={styles.headerSubtitle}>Guias de Segurança</Text>
           </View>
         </View>
       </View>
@@ -45,15 +40,15 @@ export default function EducacaoScreen({ navigation }) {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        {/* IntroduÃ§Ã£o */}
+        {/* Introdução */}
         <View style={styles.introCard}>
           <View style={styles.introHeader}>
             <Ionicons name="bulb" size={32} color="#F59E0B" />
             <Text style={styles.introTitulo}>Aprenda e Proteja</Text>
           </View>
           <Text style={styles.introTexto}>
-            ConheÃ§a os principais riscos domÃ©sticos e saiba como prevenir acidentes. 
-            5 guias completos com informaÃ§Ãµes essenciais para a seguranÃ§a da sua famÃ­lia.
+            Conheça os principais riscos domésticos e saiba como prevenir acidentes. 
+            5 guias completos com informações essenciais para a segurança da sua família.
           </Text>
           <View style={styles.introStats}>
             <View style={styles.statItem}>
@@ -62,16 +57,16 @@ export default function EducacaoScreen({ navigation }) {
             </View>
             <View style={styles.statItem}>
               <Text style={styles.statNumber}>90%</Text>
-              <Text style={styles.statLabel}>EvitÃ¡veis</Text>
+              <Text style={styles.statLabel}>Evitáveis</Text>
             </View>
             <View style={styles.statItem}>
               <Text style={styles.statNumber}>24/7</Text>
-              <Text style={styles.statLabel}>DisponÃ­vel</Text>
+              <Text style={styles.statLabel}>Disponível</Text>
             </View>
           </View>
         </View>
 
-        {/* TÃ­tulo da SeÃ§Ã£o */}
+        {/* Título da Seção */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Guias Essenciais</Text>
           <Text style={styles.sectionSubtitle}>Toque para ler o guia completo</Text>
@@ -105,30 +100,30 @@ export default function EducacaoScreen({ navigation }) {
             <View style={styles.guiaFooter}>
               <View style={[styles.prioridadeBadge, { backgroundColor: guia.cor + '20' }]}>
                 <Text style={[styles.prioridadeTexto, { color: guia.cor }]}>
-                  Prioridade {index === 0 || index === 1 ? 'MÃ¡xima' : 'Alta'}
+                  Prioridade {index === 0 || index === 1 ? 'Máxima' : 'Alta'}
                 </Text>
               </View>
-              <Text style={styles.lerMais}>Ler guia completo â†’</Text>
+              <Text style={styles.lerMais}>Ler guia completo ?</Text>
             </View>
           </TouchableOpacity>
         ))}
 
-        {/* Card de EmergÃªncia */}
+        {/* Card de Emergência */}
         <View style={styles.emergenciaCard}>
           <View style={styles.emergenciaHeader}>
             <Ionicons name="call" size={28} color="#EF4444" />
-            <Text style={styles.emergenciaTitulo}>NÃºmeros de EmergÃªncia</Text>
+            <Text style={styles.emergenciaTitulo}>Números de Emergência</Text>
           </View>
           
           <Text style={styles.emergenciaSubtitulo}>
-            Tenha sempre Ã  mÃ£o em caso de necessidade
+            Tenha sempre à mão em caso de necessidade
           </Text>
 
           <View style={styles.numerosList}>
             <View style={styles.numeroRow}>
               <View style={styles.numeroInfo}>
                 <Text style={styles.numeroLabel}>SAMU</Text>
-                <Text style={styles.numeroDescricao}>AmbulÃ¢ncia</Text>
+                <Text style={styles.numeroDescricao}>Ambulância</Text>
               </View>
               <Text style={styles.numeroTelefone}>192</Text>
             </View>
@@ -136,7 +131,7 @@ export default function EducacaoScreen({ navigation }) {
             <View style={styles.numeroRow}>
               <View style={styles.numeroInfo}>
                 <Text style={styles.numeroLabel}>Bombeiros</Text>
-                <Text style={styles.numeroDescricao}>IncÃªndio, acidentes</Text>
+                <Text style={styles.numeroDescricao}>Incêndio, acidentes</Text>
               </View>
               <Text style={styles.numeroTelefone}>193</Text>
             </View>
@@ -144,15 +139,15 @@ export default function EducacaoScreen({ navigation }) {
             <View style={styles.numeroRow}>
               <View style={styles.numeroInfo}>
                 <Text style={styles.numeroLabel}>CIATOX</Text>
-                <Text style={styles.numeroDescricao}>IntoxicaÃ§Ãµes (24h)</Text>
+                <Text style={styles.numeroDescricao}>Intoxicações (24h)</Text>
               </View>
               <Text style={styles.numeroTelefoneLongo}>0800 722 6001</Text>
             </View>
 
             <View style={styles.numeroRow}>
               <View style={styles.numeroInfo}>
-                <Text style={styles.numeroLabel}>PolÃ­cia Militar</Text>
-                <Text style={styles.numeroDescricao}>SeguranÃ§a</Text>
+                <Text style={styles.numeroLabel}>Polícia Militar</Text>
+                <Text style={styles.numeroDescricao}>Segurança</Text>
               </View>
               <Text style={styles.numeroTelefone}>190</Text>
             </View>
@@ -162,11 +157,11 @@ export default function EducacaoScreen({ navigation }) {
         {/* Card de Dica */}
         <View style={styles.dicaCard}>
           <View style={styles.dicaHeader}>
-            <Text style={styles.dicaEmoji}>ðŸ’¡</Text>
+            <Text style={styles.dicaEmoji}>??</Text>
             <Text style={styles.dicaTitulo}>Dica do Especialista</Text>
           </View>
           <Text style={styles.dicaTexto}>
-            "90% dos acidentes domÃ©sticos podem ser evitados com medidas simples de prevenÃ§Ã£o. 
+            "90% dos acidentes domésticos podem ser evitados com medidas simples de prevenção. 
             Comece implementando 1 dica por semana dos nossos guias!"
           </Text>
           <Text style={styles.dicaAutor}>- Equipe Vigilaro Care</Text>
@@ -263,7 +258,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   statLabel: {
-    fontSize: 12,
+    fontSize: 14,
     color: '#6B7280',
   },
   sectionHeader: {
@@ -317,7 +312,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   guiaSubtitulo: {
-    fontSize: 12,
+    fontSize: 14,
     color: '#6B7280',
   },
   guiaResumo: {
@@ -391,7 +386,7 @@ const styles = StyleSheet.create({
     marginBottom: 2,
   },
   numeroDescricao: {
-    fontSize: 12,
+    fontSize: 14,
     color: '#6B7280',
   },
   numeroTelefone: {
@@ -432,8 +427,11 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   dicaAutor: {
-    fontSize: 12,
+    fontSize: 14,
     color: '#3B82F6',
     fontStyle: 'italic',
   },
 });
+
+
+

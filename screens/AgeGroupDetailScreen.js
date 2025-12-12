@@ -32,26 +32,43 @@ export default function AgeGroupDetailScreen({ route, navigation }) {
                 </View>
 
                 {/* Risks Section */}
-                <Text style={styles.sectionTitle}>Principais Riscos</Text>
-                <View style={styles.listContainer}>
-                    {group.risks.map((risk, index) => (
-                        <View key={risk.id} style={styles.listItem}>
-                            <View style={[styles.bullet, { backgroundColor: Colors.error }]} />
-                            <Text style={styles.listText}>{risk.text}</Text>
+                {group.risks && group.risks.length > 0 && (
+                    <>
+                        <Text style={styles.sectionTitle}>Principais Riscos</Text>
+                        <View style={styles.listContainer}>
+                            {group.risks.map((risk, index) => (
+                                <View key={risk.id || index} style={styles.riskCard}>
+                                    <View style={[styles.riskHeader, { borderLeftColor: risk.cor || Colors.error }]}>
+                                        <Ionicons name={risk.icone || "alert-circle"} size={24} color={risk.cor || Colors.error} />
+                                        <Text style={styles.riskTitle}>{risk.titulo || risk.text}</Text>
+                                    </View>
+                                    {risk.descricao && <Text style={styles.riskDesc}>{risk.descricao}</Text>}
+                                    {risk.prevencao && (
+                                        <View style={styles.preventionBox}>
+                                            <Text style={styles.preventionLabel}>Como Prevenir:</Text>
+                                            <Text style={styles.preventionText}>{risk.prevencao}</Text>
+                                        </View>
+                                    )}
+                                </View>
+                            ))}
                         </View>
-                    ))}
-                </View>
+                    </>
+                )}
 
                 {/* Checklist Section */}
-                <Text style={styles.sectionTitle}>Checklist de Segurança</Text>
-                <View style={styles.listContainer}>
-                    {group.checklist.map((item, index) => (
-                        <View key={item.id} style={styles.listItem}>
-                            <Ionicons name="checkbox-outline" size={20} color={Colors.success} style={{ marginRight: 12 }} />
-                            <Text style={styles.listText}>{item.text}</Text>
+                {group.checklist && group.checklist.length > 0 && (
+                    <>
+                        <Text style={styles.sectionTitle}>Checklist de Segurança</Text>
+                        <View style={styles.listContainer}>
+                            {group.checklist.map((item, index) => (
+                                <View key={item.id || index} style={styles.listItem}>
+                                    <Ionicons name="checkbox-outline" size={20} color={Colors.success} style={{ marginRight: 12 }} />
+                                    <Text style={styles.listText}>{typeof item === 'string' ? item : item.text}</Text>
+                                </View>
+                            ))}
                         </View>
-                    ))}
-                </View>
+                    </>
+                )}
 
             </ScrollView>
         </SafeAreaView>
@@ -150,4 +167,47 @@ const styles = StyleSheet.create({
         color: Colors.textPrimary,
         flex: 1,
     },
+    riskCard: {
+        marginBottom: Spacing.lg,
+        borderBottomWidth: 1,
+        borderBottomColor: Colors.surfaceVariant,
+        paddingBottom: Spacing.md,
+    },
+    riskHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: Spacing.sm,
+        marginBottom: 4,
+        paddingLeft: Spacing.sm,
+        borderLeftWidth: 4,
+    },
+    riskTitle: {
+        fontSize: Typography.sizes.md,
+        fontFamily: Typography.fontFamily.bold,
+        color: Colors.textPrimary,
+    },
+    riskDesc: {
+        fontSize: Typography.sizes.sm,
+        color: Colors.textSecondary,
+        marginBottom: 8,
+        marginTop: 4,
+    },
+    preventionBox: {
+        backgroundColor: Colors.background,
+        padding: Spacing.sm,
+        borderRadius: BorderRadius.sm,
+        marginTop: 4,
+    },
+    preventionLabel: {
+        fontSize: Typography.sizes.xs,
+        fontFamily: Typography.fontFamily.bold,
+        color: Colors.success,
+        marginBottom: 2,
+    },
+    preventionText: {
+        fontSize: Typography.sizes.sm,
+        color: Colors.textPrimary,
+    },
 });
+
+

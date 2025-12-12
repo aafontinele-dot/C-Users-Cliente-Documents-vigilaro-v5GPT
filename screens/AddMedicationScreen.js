@@ -1,8 +1,4 @@
-/**
- * AddMedicationScreen.js
- * Tela para adicionar novos medicamentos
- * Vigilaro Care V5 - Redesign
- */
+
 
 import React, { useState } from "react";
 import {
@@ -168,9 +164,12 @@ const styles = StyleSheet.create({
     ...Shadows.sm,
   },
   textoSalvar: {
-    color: "#fff",
+    color: "Colors.white",
     fontSize: Typography.sizes.md,
     fontWeight: "bold",
     fontFamily: Typography.fontFamily.bold,
   },
 });
+
+
+

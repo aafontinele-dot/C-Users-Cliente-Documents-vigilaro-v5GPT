@@ -1,8 +1,4 @@
-/**
- * GestantesScreen.js
- * Tela completa de Gestação e Primeiros Meses
- * Vigilaro Care V5
- */
+
 
 import React, { useState } from 'react';
 import {
@@ -30,7 +26,7 @@ export default function GestantesScreen({ navigation }) {
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
-          <Text style={styles.backButtonText}>← Voltar</Text>
+          <Text style={styles.backButtonText}>? Voltar</Text>
         </TouchableOpacity>
         <View style={styles.headerInfo}>
           <Text style={styles.headerIcon}>{GESTACAO_DADOS.icone}</Text>
@@ -40,24 +36,24 @@ export default function GestantesScreen({ navigation }) {
       </View>
 
       <ScrollView style={styles.scrollView}>
-        {/* Introdução */}
+        {/* Introdu��o */}
         <View style={[styles.card, styles.cardIntro]}>
           <Text style={styles.introTexto}>{GESTACAO_DADOS.descricao}</Text>
         </View>
 
         {/* Alerta importante */}
         <View style={styles.alertaImportante}>
-          <Text style={styles.alertaIcon}>⚕️</Text>
+          <Text style={styles.alertaIcon}>??</Text>
           <View style={styles.alertaTexto}>
             <Text style={styles.alertaTitulo}>Importante</Text>
             <Text style={styles.alertaDescricao}>
-              Este guia é informativo. SEMPRE consulte seu médico obstetra e pediatra para orientações personalizadas.
+              Este guia � informativo. SEMPRE consulte seu m�dico obstetra e pediatra para orienta��es personalizadas.
             </Text>
           </View>
         </View>
 
-        {/* Fases da Gestação */}
-        <Text style={styles.sectionTitle}>📅 Fases da Gestação e Primeiros Meses</Text>
+        {/* Fases da Gesta��o */}
+        <Text style={styles.sectionTitle}>?? Fases da Gesta��o e Primeiros Meses</Text>
 
         {GESTACAO_DADOS.fases.map((fase, index) => (
           <FaseCard
@@ -69,7 +65,7 @@ export default function GestantesScreen({ navigation }) {
         ))}
 
         {/* Checklists */}
-        <Text style={styles.sectionTitle}>📋 Checklists Essenciais</Text>
+        <Text style={styles.sectionTitle}>?? Checklists Essenciais</Text>
 
         <ChecklistCard
           checklist={CHECKLIST_MATERNIDADE}
@@ -83,13 +79,13 @@ export default function GestantesScreen({ navigation }) {
           onToggle={() => setChecklistAberto(checklistAberto === 'quarto' ? null : 'quarto')}
         />
 
-        {/* Emergências */}
+        {/* Emerg�ncias */}
         <View style={[styles.card, styles.cardEmergencia]}>
-          <Text style={styles.emergenciaTitulo}>🚨 Números de Emergência</Text>
+          <Text style={styles.emergenciaTitulo}>?? N�meros de Emerg�ncia</Text>
           <Text style={styles.emergenciaNumero}>SAMU: 192</Text>
           <Text style={styles.emergenciaNumero}>Bombeiros: 193</Text>
           <Text style={styles.emergenciaTexto}>
-            Em caso de dúvida, SEMPRE procure seu médico ou vá ao hospital!
+            Em caso de d�vida, SEMPRE procure seu m�dico ou v� ao hospital!
           </Text>
         </View>
 
@@ -98,10 +94,6 @@ export default function GestantesScreen({ navigation }) {
     </SafeAreaView>
   );
 }
-
-// ============================================
-// CARD DE FASE
-// ============================================
 
 function FaseCard({ fase, expandida, onToggle }) {
   return (
@@ -118,24 +110,24 @@ function FaseCard({ fase, expandida, onToggle }) {
             <Text style={styles.fasePeriodo}>{fase.periodo}</Text>
           </View>
         </View>
-        <Text style={styles.faseSeta}>{expandida ? '▲' : '▼'}</Text>
+        <Text style={styles.faseSeta}>{expandida ? '?' : '?'}</Text>
       </TouchableOpacity>
 
       {expandida && (
         <View style={styles.faseConteudo}>
           {/* Desenvolvimento */}
           <View style={styles.secao}>
-            <Text style={styles.secaoTitulo}>👶 Desenvolvimento do Bebê</Text>
+            <Text style={styles.secaoTitulo}>?? Desenvolvimento do Beb�</Text>
             <Text style={styles.secaoTexto}>{fase.desenvolvimento}</Text>
           </View>
 
           {/* Sintomas comuns */}
           {fase.sintomas_comuns && (
             <View style={styles.secao}>
-              <Text style={styles.secaoTitulo}>💭 Sintomas Comuns</Text>
+              <Text style={styles.secaoTitulo}>?? Sintomas Comuns</Text>
               {fase.sintomas_comuns.map((sintoma, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  • {sintoma}
+                  � {sintoma}
                 </Text>
               ))}
             </View>
@@ -143,7 +135,7 @@ function FaseCard({ fase, expandida, onToggle }) {
 
           {/* Riscos */}
           <View style={styles.secao}>
-            <Text style={styles.secaoTitulo}>⚠️ Riscos e Prevenções</Text>
+            <Text style={styles.secaoTitulo}>?? Riscos e Preven��es</Text>
             {fase.riscos.map((risco, idx) => (
               <RiscoItem key={idx} risco={risco} />
             ))}
@@ -152,10 +144,10 @@ function FaseCard({ fase, expandida, onToggle }) {
           {/* Consultas e Exames */}
           {fase.consultas_exames && (
             <View style={styles.secao}>
-              <Text style={styles.secaoTitulo}>🏥 Consultas e Exames</Text>
+              <Text style={styles.secaoTitulo}>?? Consultas e Exames</Text>
               {fase.consultas_exames.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  ✓ {item}
+                  ? {item}
                 </Text>
               ))}
             </View>
@@ -164,9 +156,9 @@ function FaseCard({ fase, expandida, onToggle }) {
           {/* Sinais de Alerta */}
           {fase.sinais_alerta && (
             <View style={[styles.secao, styles.secaoAlerta]}>
-              <Text style={styles.secaoTitulo}>🚨 Sinais de Alerta</Text>
+              <Text style={styles.secaoTitulo}>?? Sinais de Alerta</Text>
               <Text style={styles.alertaSubtitulo}>
-                Procure atendimento médico imediatamente se:
+                Procure atendimento m�dico imediatamente se:
               </Text>
               {fase.sinais_alerta.map((sinal, idx) => (
                 <Text key={idx} style={[styles.listaItem, styles.listaItemAlerta]}>
@@ -179,7 +171,7 @@ function FaseCard({ fase, expandida, onToggle }) {
           {/* Sinais de Trabalho de Parto */}
           {fase.sinais_trabalho_parto && (
             <View style={[styles.secao, styles.secaoAlerta]}>
-              <Text style={styles.secaoTitulo}>🚨 Sinais de Trabalho de Parto</Text>
+              <Text style={styles.secaoTitulo}>?? Sinais de Trabalho de Parto</Text>
               {fase.sinais_trabalho_parto.map((sinal, idx) => (
                 <Text key={idx} style={[styles.listaItem, styles.listaItemAlerta]}>
                   {sinal}
@@ -188,29 +180,29 @@ function FaseCard({ fase, expandida, onToggle }) {
             </View>
           )}
 
-          {/* Amamentação */}
+          {/* Amamenta��o */}
           {fase.amamentacao && (
             <View style={styles.secao}>
-              <Text style={styles.secaoTitulo}>🍼 Amamentação</Text>
+              <Text style={styles.secaoTitulo}>?? Amamenta��o</Text>
               
-              <Text style={styles.subSecaoTitulo}>Benefícios:</Text>
+              <Text style={styles.subSecaoTitulo}>Benef�cios:</Text>
               {fase.amamentacao.beneficios.map((item, idx) => (
                 <Text key={idx} style={[styles.listaItem, styles.listaItemSucesso]}>
-                  ✓ {item}
+                  ? {item}
                 </Text>
               ))}
               
               <Text style={styles.subSecaoTitulo}>Dicas:</Text>
               {fase.amamentacao.dicas.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  • {item}
+                  � {item}
                 </Text>
               ))}
               
               <Text style={styles.subSecaoTitulo}>Problemas Comuns:</Text>
               {fase.amamentacao.problemas_comuns.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  • {item}
+                  � {item}
                 </Text>
               ))}
             </View>
@@ -219,10 +211,10 @@ function FaseCard({ fase, expandida, onToggle }) {
           {/* Coto Umbilical */}
           {fase.coto_umbilical && (
             <View style={styles.secao}>
-              <Text style={styles.secaoTitulo}>🩹 Cuidados com Coto Umbilical</Text>
+              <Text style={styles.secaoTitulo}>?? Cuidados com Coto Umbilical</Text>
               {fase.coto_umbilical.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  • {item}
+                  � {item}
                 </Text>
               ))}
             </View>
@@ -231,34 +223,34 @@ function FaseCard({ fase, expandida, onToggle }) {
           {/* Vacinas */}
           {fase.vacinas_primeiro_mes && (
             <View style={styles.secao}>
-              <Text style={styles.secaoTitulo}>💉 Vacinas e Testes</Text>
+              <Text style={styles.secaoTitulo}>?? Vacinas e Testes</Text>
               {fase.vacinas_primeiro_mes.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  ✓ {item}
+                  ? {item}
                 </Text>
               ))}
             </View>
           )}
 
-          {/* Preparação para o bebê */}
+          {/* Prepara��o para o beb� */}
           {fase.preparacao_bebe && (
             <View style={styles.secao}>
-              <Text style={styles.secaoTitulo}>🛍️ Preparação para o Bebê</Text>
+              <Text style={styles.secaoTitulo}>??? Prepara��o para o Beb�</Text>
               {fase.preparacao_bebe.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  ☐ {item}
+                  ? {item}
                 </Text>
               ))}
             </View>
           )}
 
-          {/* Preparação final */}
+          {/* Prepara��o final */}
           {fase.preparacao_final && (
             <View style={styles.secao}>
-              <Text style={styles.secaoTitulo}>✅ Preparação Final</Text>
+              <Text style={styles.secaoTitulo}>? Prepara��o Final</Text>
               {fase.preparacao_final.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  ☐ {item}
+                  ? {item}
                 </Text>
               ))}
             </View>
@@ -267,26 +259,26 @@ function FaseCard({ fase, expandida, onToggle }) {
           {/* Bolsa Maternidade */}
           {fase.bolsa_maternidade && (
             <View style={styles.secao}>
-              <Text style={styles.secaoTitulo}>🎒 Bolsa da Maternidade</Text>
+              <Text style={styles.secaoTitulo}>?? Bolsa da Maternidade</Text>
               
-              <Text style={styles.subSecaoTitulo}>Para a Mãe:</Text>
+              <Text style={styles.subSecaoTitulo}>Para a M�e:</Text>
               {fase.bolsa_maternidade.mae.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  ☐ {item}
+                  ? {item}
                 </Text>
               ))}
               
-              <Text style={styles.subSecaoTitulo}>Para o Bebê:</Text>
+              <Text style={styles.subSecaoTitulo}>Para o Beb�:</Text>
               {fase.bolsa_maternidade.bebe.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  ☐ {item}
+                  ? {item}
                 </Text>
               ))}
               
               <Text style={styles.subSecaoTitulo}>Para o Acompanhante:</Text>
               {fase.bolsa_maternidade.acompanhante.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  ☐ {item}
+                  ? {item}
                 </Text>
               ))}
             </View>
@@ -295,10 +287,10 @@ function FaseCard({ fase, expandida, onToggle }) {
           {/* Dicas de bem-estar */}
           {fase.dicas_bemestar && (
             <View style={[styles.secao, styles.secaoDica]}>
-              <Text style={styles.secaoTitulo}>💚 Dicas de Bem-estar</Text>
+              <Text style={styles.secaoTitulo}>?? Dicas de Bem-estar</Text>
               {fase.dicas_bemestar.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  ✨ {item}
+                  ? {item}
                 </Text>
               ))}
             </View>
@@ -307,10 +299,10 @@ function FaseCard({ fase, expandida, onToggle }) {
           {/* Desenvolvimento esperado */}
           {fase.desenvolvimento_esperado && (
             <View style={styles.secao}>
-              <Text style={styles.secaoTitulo}>👶 Desenvolvimento Esperado</Text>
+              <Text style={styles.secaoTitulo}>?? Desenvolvimento Esperado</Text>
               {fase.desenvolvimento_esperado.map((item, idx) => (
                 <Text key={idx} style={styles.listaItem}>
-                  ✓ {item}
+                  ? {item}
                 </Text>
               ))}
             </View>
@@ -319,10 +311,10 @@ function FaseCard({ fase, expandida, onToggle }) {
           {/* Cuidados essenciais */}
           {fase.cuidados_essenciais && (
             <View style={styles.secao}>
-              <Text style={styles.secaoTitulo}>⭐ Cuidados Essenciais</Text>
+              <Text style={styles.secaoTitulo}>? Cuidados Essenciais</Text>
               {fase.cuidados_essenciais.map((item, idx) => (
                 <Text key={idx} style={[styles.listaItem, styles.listaItemDestaque]}>
-                  • {item}
+                  � {item}
                 </Text>
               ))}
             </View>
@@ -332,10 +324,6 @@ function FaseCard({ fase, expandida, onToggle }) {
     </View>
   );
 }
-
-// ============================================
-// ITEM DE RISCO
-// ============================================
 
 function RiscoItem({ risco }) {
   const [expandido, setExpandido] = useState(false);
@@ -356,16 +344,16 @@ function RiscoItem({ risco }) {
             </View>
           </View>
         </View>
-        <Text style={styles.riscoSeta}>{expandido ? '▲' : '▼'}</Text>
+        <Text style={styles.riscoSeta}>{expandido ? '?' : '?'}</Text>
       </TouchableOpacity>
 
       {expandido && (
         <View style={styles.riscoConteudo}>
           <Text style={styles.riscoDescricao}>{risco.descricao}</Text>
-          <Text style={styles.prevencoesTitulo}>🛡️ Como Prevenir:</Text>
+          <Text style={styles.prevencoesTitulo}>??? Como Prevenir:</Text>
           {risco.prevencoes.map((prev, idx) => (
             <Text key={idx} style={styles.prevencaoItem}>
-              • {prev}
+              � {prev}
             </Text>
           ))}
         </View>
@@ -373,10 +361,6 @@ function RiscoItem({ risco }) {
     </View>
   );
 }
-
-// ============================================
-// CARD DE CHECKLIST
-// ============================================
 
 function ChecklistCard({ checklist, aberto, onToggle }) {
   return (
@@ -390,32 +374,30 @@ function ChecklistCard({ checklist, aberto, onToggle }) {
           <Text style={styles.checklistIcon}>{checklist.icone}</Text>
           <Text style={styles.checklistNome}>{checklist.nome}</Text>
         </View>
-        <Text style={styles.checklistSeta}>{aberto ? '▲' : '▼'}</Text>
+        <Text style={styles.checklistSeta}>{aberto ? '?' : '?'}</Text>
       </TouchableOpacity>
 
       {aberto && (
         <View style={styles.checklistConteudo}>
           {checklist.categorias ? (
-            // Checklist com categorias (Bolsa Maternidade)
             checklist.categorias.map((cat, idx) => (
               <View key={idx} style={styles.checklistCategoria}>
                 <Text style={styles.checklistCategoriaTitulo}>{cat.categoria}</Text>
                 {cat.itens.map((item, itemIdx) => (
                   <Text key={itemIdx} style={styles.checklistItem}>
-                    ☐ {item}
+                    ? {item}
                   </Text>
                 ))}
               </View>
             ))
           ) : (
-            // Checklist simples (Quarto Bebê)
             checklist.itens.map((item, idx) => (
               <View key={idx} style={styles.checklistItemContainer}>
                 <Text style={[
                   styles.checklistItem,
                   item.critico && styles.checklistItemCritico
                 ]}>
-                  {item.critico ? '⚠️' : '☐'} {item.item}
+                  {item.critico ? '??' : '?'} {item.item}
                 </Text>
                 {item.detalhes && (
                   <Text style={styles.checklistDetalhes}>{item.detalhes}</Text>
@@ -429,21 +411,17 @@ function ChecklistCard({ checklist, aberto, onToggle }) {
   );
 }
 
-// ============================================
-// ESTILOS
-// ============================================
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#F5F5F5',
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
     borderBottomColor: '#e0e0e0',
     elevation: 3,
@@ -453,7 +431,7 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 16,
-    color: '#1976D2',
+    color: '#2196F3',
     fontWeight: '600',
   },
   headerInfo: {
@@ -476,9 +454,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   
-  // Cards
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
     marginHorizontal: 16,
@@ -497,7 +474,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   
-  // Alerta
   alertaImportante: {
     flexDirection: 'row',
     backgroundColor: '#E3F2FD',
@@ -527,7 +503,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   
-  // Section Title
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
@@ -537,9 +512,8 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   
-  // Fase Card
   faseCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     marginHorizontal: 16,
     marginBottom: 12,
@@ -580,14 +554,13 @@ const styles = StyleSheet.create({
     paddingBottom: 16,
   },
   
-  // Seções
   secao: {
     marginBottom: 20,
   },
   secaoTitulo: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#1976D2',
+    color: '#2196F3',
     marginBottom: 8,
   },
   secaoTexto: {
@@ -603,7 +576,6 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   
-  // Listas
   listaItem: {
     fontSize: 14,
     color: '#555',
@@ -619,10 +591,9 @@ const styles = StyleSheet.create({
   },
   listaItemDestaque: {
     fontWeight: '600',
-    color: '#1976D2',
+    color: '#2196F3',
   },
   
-  // Seção Alerta
   secaoAlerta: {
     backgroundColor: '#FFEBEE',
     padding: 12,
@@ -637,14 +608,12 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   
-  // Seção Dica
   secaoDica: {
     backgroundColor: '#E8F5E9',
     padding: 12,
     borderRadius: 8,
   },
   
-  // Risco Item
   riscoItem: {
     backgroundColor: '#F5F5F5',
     borderRadius: 8,
@@ -682,9 +651,9 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   nivelText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
   },
   riscoSeta: {
     fontSize: 14,
@@ -713,9 +682,8 @@ const styles = StyleSheet.create({
     marginBottom: 3,
   },
   
-  // Checklist Card
   checklistCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     marginHorizontal: 16,
     marginBottom: 12,
@@ -755,7 +723,7 @@ const styles = StyleSheet.create({
   checklistCategoriaTitulo: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: '#1976D2',
+    color: '#2196F3',
     marginBottom: 8,
   },
   checklistItem: {
@@ -779,7 +747,6 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   
-  // Emergência
   cardEmergencia: {
     backgroundColor: '#FFEBEE',
     borderLeftWidth: 4,
@@ -807,8 +774,10 @@ const styles = StyleSheet.create({
     fontStyle: 'italic',
   },
   
-  // Espaço final
   espacoFinal: {
     height: 40,
   },
 });
+
+
+

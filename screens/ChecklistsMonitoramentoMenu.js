@@ -1,8 +1,4 @@
-/**
- * ChecklistsMonitoramentoMenu.js
- * Submenu com GRID 2x3 - Checklists e Monitoramento
- * Vigilaro Care V5
- */
+﻿
 
 import React from 'react';
 import {
@@ -18,33 +14,33 @@ import { Colors, Typography } from '../utils/Theme';
 
 export default function ChecklistsMonitoramentoMenu({ navigation }) {
   const menuItems = [
-    { 
-      icon: '✅', 
-      title: 'Checklists de Segurança', 
+    {
+      icon: '✅',
+      title: 'Checklists de Segurança',
       route: 'ChecklistScreen',
       color: '#4CAF50'
     },
-    { 
-      icon: '📊', 
-      title: 'Relatórios', 
+    {
+      icon: '📊',
+      title: 'Relatórios',
       route: 'Relatorios',
       color: '#2196F3'
     },
-    { 
-      icon: '🗺️', 
-      title: 'Mapeamento de Riscos', 
+    {
+      icon: '🗺️',
+      title: 'Mapeamento de Riscos',
       route: 'MapeamentoRiscos',
       color: '#FF9800'
     },
-    { 
-      icon: '📈', 
-      title: 'Visão Geral', 
+    {
+      icon: '📈',
+      title: 'Visão Geral',
       route: 'VisaoGeral',
       color: '#9C27B0'
     },
-    { 
-      icon: '📜', 
-      title: 'Histórico', 
+    {
+      icon: '📜',
+      title: 'Histórico',
       route: 'Historico',
       color: '#607D8B'
     },
@@ -52,15 +48,15 @@ export default function ChecklistsMonitoramentoMenu({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <StatusBar 
-        barStyle="light-content" 
-        backgroundColor="#4CAF50"
+      <StatusBar
+        barStyle="light-content"
+        backgroundColor={Colors.success}
         translucent={false}
       />
-      
+
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
@@ -70,7 +66,7 @@ export default function ChecklistsMonitoramentoMenu({ navigation }) {
         <View style={styles.headerSpacer} />
       </View>
 
-      <ScrollView 
+      <ScrollView
         style={styles.scrollView}
         showsVerticalScrollIndicator={false}
       >
@@ -87,7 +83,7 @@ export default function ChecklistsMonitoramentoMenu({ navigation }) {
             </TouchableOpacity>
           ))}
         </View>
-        
+
         <View style={styles.bottomSpace} />
       </ScrollView>
     </View>
@@ -170,3 +166,4 @@ const styles = StyleSheet.create({
     height: 100,
   },
 });
+

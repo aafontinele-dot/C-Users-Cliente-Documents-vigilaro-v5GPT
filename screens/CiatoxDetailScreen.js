@@ -1,9 +1,4 @@
-/**
- * CiatoxDetailScreen.js
- * Tela de detalhes para animais peçonhentos e plantas tóxicas.
- * Fonte: CIATOX/PR
- * Vigilaro Care V5
- */
+
 
 import React, { useState, useEffect } from 'react';
 import {
@@ -312,3 +307,5 @@ const styles = StyleSheet.create({
         textAlign: 'center',
     },
 });
+
+

@@ -8,7 +8,7 @@ export default function ProdutoDetailScreen({ route, navigation }) {
   const { produto } = route.params;
 
   const callEmergency = () => {
-    Linking.openURL('tel:08007226001'); // Centro de Intoxica√ß√£o
+    Linking.openURL('tel:08007226001'); // Centro de IntoxicaÁ„o
   };
 
   const callSAMU = () => {
@@ -17,12 +17,12 @@ export default function ProdutoDetailScreen({ route, navigation }) {
 
   const getNivelPerigo = (nivel) => {
     const niveis = {
-      'Muito Alto': { cor: '#D32F2F', emoji: 'üî¥', texto: 'ALTAMENTE PERIGOSO' },
-      'Alto': { cor: '#F44336', emoji: 'üî¥', texto: 'PERIGOSO' },
-      'M√©dio': { cor: '#FF9800', emoji: 'üü°', texto: 'CUIDADO' },
-      'Baixo': { cor: '#4CAF50', emoji: 'üü¢', texto: 'BAIXO RISCO' },
+      'Muito Alto': { cor: '#D32F2F', emoji: '??', texto: 'ALTAMENTE PERIGOSO' },
+      'Alto': { cor: '#F44336', emoji: '??', texto: 'PERIGOSO' },
+      'MÈdio': { cor: '#FF9800', emoji: '??', texto: 'CUIDADO' },
+      'Baixo': { cor: '#4CAF50', emoji: '??', texto: 'BAIXO RISCO' },
     };
-    return niveis[nivel] || niveis['M√©dio'];
+    return niveis[nivel] || niveis['MÈdio'];
   };
 
   const nivelInfo = getNivelPerigo(produto.nivelPerigo);
@@ -43,15 +43,15 @@ export default function ProdutoDetailScreen({ route, navigation }) {
         </View>
       </View>
 
-      {/* Bot√µes de Emerg√™ncia */}
+      {/* Botıes de EmergÍncia */}
       <View style={styles.emergencyContainer}>
         <TouchableOpacity 
           style={[styles.emergencyButton, { backgroundColor: '#F44336' }]} 
           onPress={callEmergency}
         >
-          <Text style={styles.emergencyIcon}>‚òéÔ∏è</Text>
+          <Text style={styles.emergencyIcon}>??</Text>
           <View style={styles.emergencyTextContainer}>
-            <Text style={styles.emergencyTitle}>INTOXICA√á√ÉO</Text>
+            <Text style={styles.emergencyTitle}>INTOXICA«√O</Text>
             <Text style={styles.emergencySubtitle}>0800 722 6001</Text>
           </View>
         </TouchableOpacity>
@@ -68,10 +68,10 @@ export default function ProdutoDetailScreen({ route, navigation }) {
         </TouchableOpacity>
       </View>
 
-      {/* Descri√ß√£o */}
+      {/* DescriÁ„o */}
       <View style={[styles.section, { backgroundColor: theme.cardBackground }]}>
         <Text style={[styles.sectionTitle, { color: theme.text }]}>
-          üìã Sobre o Produto
+          ?? Sobre o Produto
         </Text>
         <Text style={[styles.descriptionText, { color: theme.text }]}>
           {produto.descricao}
@@ -81,21 +81,21 @@ export default function ProdutoDetailScreen({ route, navigation }) {
       {/* Perigos Principais */}
       <View style={styles.dangerSection}>
         <Text style={styles.dangerTitle}>
-          ‚ö†Ô∏è Perigos Principais
+          ?? Perigos Principais
         </Text>
         {produto.perigoPrincipal.map((perigo, index) => (
           <View key={index} style={styles.dangerItem}>
-            <Text style={styles.dangerIcon}>üî∏</Text>
+            <Text style={styles.dangerIcon}>??</Text>
             <Text style={styles.dangerText}>{perigo}</Text>
           </View>
         ))}
       </View>
 
-      {/* Componentes T√≥xicos */}
+      {/* Componentes TÛxicos */}
       {produto.componentesToxicos && (
         <View style={[styles.section, { backgroundColor: theme.cardBackground }]}>
           <Text style={[styles.sectionTitle, { color: theme.text }]}>
-            ‚ò£Ô∏è Componentes T√≥xicos
+            ?? Componentes TÛxicos
           </Text>
           <View style={styles.tagContainer}>
             {produto.componentesToxicos.map((componente, index) => (
@@ -107,27 +107,27 @@ export default function ProdutoDetailScreen({ route, navigation }) {
         </View>
       )}
 
-      {/* Vias de Intoxica√ß√£o */}
+      {/* Vias de IntoxicaÁ„o */}
       <View style={[styles.section, { backgroundColor: theme.cardBackground }]}>
         <Text style={[styles.sectionTitle, { color: theme.text }]}>
-          üö™ Como Ocorre a Intoxica√ß√£o
+          ?? Como Ocorre a IntoxicaÁ„o
         </Text>
         {produto.viasIntoxicacao.map((via, index) => (
           <View key={index} style={styles.viaItem}>
             <Text style={styles.viaIcon}>
-              {via.includes('Ingest√£o') ? 'üëÑ' : 
-               via.includes('Inala√ß√£o') ? 'üëÉ' : 
-               via.includes('Contato') ? 'üëã' : '‚ö†Ô∏è'}
+              {via.includes('Ingest„o') ? '??' : 
+               via.includes('InalaÁ„o') ? '??' : 
+               via.includes('Contato') ? '??' : '??'}
             </Text>
             <Text style={[styles.viaText, { color: theme.text }]}>{via}</Text>
           </View>
         ))}
       </View>
 
-      {/* Sintomas de Intoxica√ß√£o */}
+      {/* Sintomas de IntoxicaÁ„o */}
       <View style={styles.sintomasSection}>
         <Text style={styles.sintomasTitle}>
-          üè• Sintomas de Intoxica√ß√£o
+          ?? Sintomas de IntoxicaÁ„o
         </Text>
         
         {produto.sintomas.imediatos && (
@@ -135,7 +135,7 @@ export default function ProdutoDetailScreen({ route, navigation }) {
             <Text style={styles.sintomasSubtitle}>Sintomas Imediatos:</Text>
             {produto.sintomas.imediatos.map((sintoma, index) => (
               <View key={index} style={styles.sintomaItem}>
-                <Text style={styles.sintomaIcon}>‚Ä¢</Text>
+                <Text style={styles.sintomaIcon}>ï</Text>
                 <Text style={styles.sintomaText}>{sintoma}</Text>
               </View>
             ))}
@@ -145,11 +145,11 @@ export default function ProdutoDetailScreen({ route, navigation }) {
         {produto.sintomas.graves && (
           <>
             <Text style={[styles.sintomasSubtitle, { marginTop: 12, color: '#D32F2F' }]}>
-              ‚ö†Ô∏è Sintomas Graves:
+              ?? Sintomas Graves:
             </Text>
             {produto.sintomas.graves.map((sintoma, index) => (
               <View key={index} style={styles.sintomaItem}>
-                <Text style={[styles.sintomaIcon, { color: '#D32F2F' }]}>‚Ä¢‚Ä¢</Text>
+                <Text style={[styles.sintomaIcon, { color: '#D32F2F' }]}>ïï</Text>
                 <Text style={[styles.sintomaText, { fontWeight: 'bold' }]}>{sintoma}</Text>
               </View>
             ))}
@@ -160,7 +160,7 @@ export default function ProdutoDetailScreen({ route, navigation }) {
       {/* Primeiros Socorros */}
       <View style={[styles.section, { backgroundColor: theme.cardBackground }]}>
         <Text style={[styles.sectionTitle, { color: theme.text }]}>
-          ü©π Primeiros Socorros
+          ?? Primeiros Socorros
         </Text>
         
         <View style={styles.primeirosSocorrosContainer}>
@@ -177,11 +177,11 @@ export default function ProdutoDetailScreen({ route, navigation }) {
 
           <View style={{flexDirection: 'row', alignItems: 'center'}}>
             <CustomIcon name="fechar" size={20} />
-            <Text style={styles.dontTitle}> NUNCA FA√áA:</Text>
+            <Text style={styles.dontTitle}> NUNCA FA«A:</Text>
           </View>
           {produto.primeirosSocorros.naoFazer.map((item, index) => (
             <View key={index} style={styles.actionItem}>
-              <Text style={styles.actionIcon}>‚úñ</Text>
+              <Text style={styles.actionIcon}>?</Text>
               <Text style={[styles.actionText, { color: theme.text }]}>{item}</Text>
             </View>
           ))}
@@ -191,24 +191,24 @@ export default function ProdutoDetailScreen({ route, navigation }) {
       {/* Armazenamento Seguro */}
       <View style={styles.armazenamentoSection}>
         <Text style={styles.armazenamentoTitle}>
-          üîí Armazenamento Seguro
+          ?? Armazenamento Seguro
         </Text>
         {produto.armazenamentoSeguro.map((dica, index) => (
           <View key={index} style={styles.armazenamentoItem}>
-            <Text style={styles.armazenamentoIcon}>‚úì</Text>
+            <Text style={styles.armazenamentoIcon}>?</Text>
             <Text style={styles.armazenamentoText}>{dica}</Text>
           </View>
         ))}
       </View>
 
-      {/* Preven√ß√£o de Acidentes */}
+      {/* PrevenÁ„o de Acidentes */}
       <View style={styles.prevencaoSection}>
         <Text style={styles.prevencaoTitle}>
-          üõ°Ô∏è Preven√ß√£o de Acidentes
+          ??? PrevenÁ„o de Acidentes
         </Text>
         {produto.prevencao.map((medida, index) => (
           <View key={index} style={styles.prevencaoItem}>
-            <Text style={styles.prevencaoIcon}>‚ñ™</Text>
+            <Text style={styles.prevencaoIcon}>?</Text>
             <Text style={styles.prevencaoText}>{medida}</Text>
           </View>
         ))}
@@ -218,14 +218,14 @@ export default function ProdutoDetailScreen({ route, navigation }) {
       {produto.alternativasSeguras && (
         <View style={styles.alternativasSection}>
           <Text style={styles.alternativasTitle}>
-            üí° Alternativas Mais Seguras
+            ?? Alternativas Mais Seguras
           </Text>
           <Text style={styles.alternativasSubtitle}>
-            Considere substituir por produtos menos t√≥xicos:
+            Considere substituir por produtos menos tÛxicos:
           </Text>
           {produto.alternativasSeguras.map((alt, index) => (
             <View key={index} style={styles.alternativaItem}>
-              <Text style={styles.alternativaEmoji}>‚úì</Text>
+              <Text style={styles.alternativaEmoji}>?</Text>
               <Text style={styles.alternativaText}>{alt}</Text>
             </View>
           ))}
@@ -236,7 +236,7 @@ export default function ProdutoDetailScreen({ route, navigation }) {
       {produto.descarte && (
         <View style={[styles.section, { backgroundColor: theme.cardBackground }]}>
           <Text style={[styles.sectionTitle, { color: theme.text }]}>
-            ‚ôªÔ∏è Descarte Correto
+            ?? Descarte Correto
           </Text>
           <Text style={[styles.descarteText, { color: theme.text }]}>
             {produto.descarte}
@@ -246,29 +246,29 @@ export default function ProdutoDetailScreen({ route, navigation }) {
 
       {/* Aviso Legal */}
       <View style={styles.avisoLegalSection}>
-        <Text style={styles.avisoLegalTitle}>‚öñÔ∏è Aviso Importante</Text>
+        <Text style={styles.avisoLegalTitle}>?? Aviso Importante</Text>
         <Text style={styles.avisoLegalText}>
-          ‚Ä¢ Sempre leia e siga as instru√ß√µes do fabricante
+          ï Sempre leia e siga as instruÁıes do fabricante
         </Text>
         <Text style={styles.avisoLegalText}>
-          ‚Ä¢ Mantenha o produto na embalagem original
+          ï Mantenha o produto na embalagem original
         </Text>
         <Text style={styles.avisoLegalText}>
-          ‚Ä¢ Em caso de d√∫vida, consulte o Centro de Intoxica√ß√£o
+          ï Em caso de d˙vida, consulte o Centro de IntoxicaÁ„o
         </Text>
         <Text style={styles.avisoLegalText}>
-          ‚Ä¢ Esta √© uma orienta√ß√£o geral, n√£o substitui atendimento m√©dico
+          ï Esta È uma orientaÁ„o geral, n„o substitui atendimento mÈdico
         </Text>
       </View>
 
-      {/* Bot√µes de A√ß√£o Final */}
+      {/* Botıes de AÁ„o Final */}
       <View style={styles.finalButtonsContainer}>
         <TouchableOpacity 
           style={styles.finalButton} 
           onPress={callEmergency}
         >
           <CustomIcon name="telefone-emergencia" size={48} color="#E91E63" />
-          <Text style={styles.finalButtonText}>CENTRO DE INTOXICA√á√ÉO</Text>
+          <Text style={styles.finalButtonText}>CENTRO DE INTOXICA«√O</Text>
           <Text style={styles.finalButtonSubtext}>0800 722 6001</Text>
         </TouchableOpacity>
 
@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
   produtoNome: {
     fontSize: 26,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
     textAlign: 'center',
     marginBottom: 12,
   },
@@ -316,7 +316,7 @@ const styles = StyleSheet.create({
   categoriaText: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
   },
   nivelBadge: {
     flexDirection: 'row',
@@ -333,7 +333,7 @@ const styles = StyleSheet.create({
   nivelTexto: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
   },
   emergencyContainer: {
     flexDirection: 'row',
@@ -358,12 +358,12 @@ const styles = StyleSheet.create({
   emergencyTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
     marginBottom: 2,
   },
   emergencySubtitle: {
-    fontSize: 12,
-    color: '#fff',
+    fontSize: 14,
+    color: '#FFFFFF',
   },
   section: {
     margin: 16,
@@ -424,7 +424,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   tagText: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontSize: 13,
     fontWeight: 'bold',
   },
@@ -433,7 +433,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     alignItems: 'center',
     padding: 12,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#F5F5F5',
     borderRadius: 8,
   },
   viaIcon: {
@@ -509,7 +509,7 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 12,
     backgroundColor: '#4CAF50',
-    color: '#fff',
+    color: '#FFFFFF',
     textAlign: 'center',
     lineHeight: 24,
     fontWeight: 'bold',
@@ -580,7 +580,7 @@ const styles = StyleSheet.create({
   prevencaoIcon: {
     fontSize: 16,
     marginRight: 8,
-    color: '#1976D2',
+    color: '#2196F3',
   },
   prevencaoText: {
     flex: 1,
@@ -666,15 +666,18 @@ const styles = StyleSheet.create({
   finalButtonText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
     marginBottom: 4,
   },
   finalButtonSubtext: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
   },
   footer: {
     height: 32,
   },
 });
+
+
+

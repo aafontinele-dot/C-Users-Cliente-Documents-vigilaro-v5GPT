@@ -1,8 +1,4 @@
-/**
- * RiscosPerigosMenu.js
- * Submenu com GRID 2x2 - Riscos e Perigos
- * Vigilaro Care V5
- */
+﻿
 
 import React from 'react';
 import {
@@ -130,7 +126,6 @@ const styles = StyleSheet.create({
   scrollView: {
     flex: 1,
   },
-  // GRID 2x2
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -168,3 +163,4 @@ const styles = StyleSheet.create({
     height: 100,
   },
 });
+

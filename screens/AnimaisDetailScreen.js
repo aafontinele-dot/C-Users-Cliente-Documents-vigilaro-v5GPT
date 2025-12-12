@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Linking } from 'react-native';
+﻿import React from 'react';
+import { View, Text, ScrollView, StyleSheet, TouchableOpacity, Linking, Image } from 'react-native';
 import { useTheme } from '../utils/ThemeContext';
 import CustomIcon from '../components/CustomIcon';
 import { Ionicons } from '@expo/vector-icons'; // Added Ionicons as fallback for CustomIcon if needed
@@ -32,9 +32,17 @@ export default function AnimaisDetailScreen({ route, navigation }) {
     <ScrollView style={[styles.container, { backgroundColor: theme.background }]}>
       {/* Header com Imagem e Nome */}
       <View style={[styles.header, { backgroundColor: nivelInfo.cor }]}>
-        <Text style={styles.animalEmoji}>{animal.emoji}</Text>
+        {animal.imagem ? (
+          <Image
+            source={animal.imagem}
+            style={styles.animalImage}
+            resizeMode="cover"
+          />
+        ) : (
+          <Text style={styles.animalEmoji}>{animal.emoji}</Text>
+        )}
         <Text style={styles.animalNome}>{animal.nome}</Text>
-        <Text style={styles.animalNomeCientifico}>{animal.nomeCientifico}</Text>
+
 
         <View style={styles.nivelBadge}>
           <Text style={styles.nivelEmoji}>{nivelInfo.emoji}</Text>
@@ -313,16 +321,24 @@ const styles = StyleSheet.create({
     fontSize: 80,
     marginBottom: 16,
   },
+  animalImage: {
+    width: 200,
+    height: 200,
+    borderRadius: 100,
+    borderWidth: 4,
+    borderColor: '#FFF',
+    marginBottom: 16,
+  },
   animalNome: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
     textAlign: 'center',
     marginBottom: 8,
   },
   animalNomeCientifico: {
     fontSize: 16,
-    color: '#fff',
+    color: '#FFFFFF',
     fontStyle: 'italic',
     marginBottom: 16,
   },
@@ -341,7 +357,7 @@ const styles = StyleSheet.create({
   nivelTexto: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
   },
   emergencyContainer: {
     flexDirection: 'row',
@@ -365,13 +381,13 @@ const styles = StyleSheet.create({
   emergencyTitle: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
     marginBottom: 2,
   },
   emergencySubtitle: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
   },
   section: {
     margin: 16,
@@ -427,7 +443,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   venenoCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     padding: 12,
     borderRadius: 8,
   },
@@ -529,7 +545,7 @@ const styles = StyleSheet.create({
     height: 24,
     borderRadius: 12,
     backgroundColor: '#4CAF50',
-    color: '#fff',
+    color: '#FFFFFF',
     textAlign: 'center',
     lineHeight: 24,
     fontWeight: 'bold',
@@ -638,7 +654,7 @@ const styles = StyleSheet.create({
   },
   soroInfo: {
     flexDirection: 'row',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     padding: 12,
     borderRadius: 8,
     alignItems: 'center',
@@ -716,15 +732,16 @@ const styles = StyleSheet.create({
   finalButtonText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
     marginBottom: 4,
   },
   finalButtonSubtext: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#FFFFFF',
   },
   footer: {
     height: 32,
   },
 });
+

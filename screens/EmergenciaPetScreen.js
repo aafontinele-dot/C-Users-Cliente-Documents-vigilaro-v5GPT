@@ -10,16 +10,16 @@ const EMERGENCY_ACTIONS = [
     title: 'Veterinário 24h',
     subtitle: 'Encontrar clínica próxima',
     icon: 'location',
-    color: '#EF4444',
+    color: '#10B981',
     action: () => Linking.openURL('geo:0,0?q=veterinario 24h')
   },
   {
-    id: 'poison',
-    title: 'Intoxicação',
-    subtitle: 'O que fazer agora',
-    icon: 'flask',
-    color: '#F59E0B',
-    route: 'ProdutosPerigosos' // Assuming this links to the guide
+    id: 'ciatox',
+    title: 'Emergência Toxicológica',
+    subtitle: 'CIATOX - 0800 722 6001',
+    icon: 'warning',
+    color: '#DC2626',
+    action: () => Linking.openURL('tel:08007226001')
   },
   {
     id: 'card',
@@ -27,7 +27,8 @@ const EMERGENCY_ACTIONS = [
     subtitle: 'Vacinas e dados',
     icon: 'card',
     color: '#3B82F6',
-    route: 'Perfil' // Placeholder
+    route: 'MainTabs',
+    params: { screen: 'Perfil' }
   },
 ];
 
@@ -37,7 +38,7 @@ export default function EmergenciaPetScreen({ navigation }) {
     if (item.action) {
       item.action();
     } else if (item.route) {
-      navigation.navigate(item.route);
+      navigation.navigate(item.route, item.params);
     }
   };
 
@@ -56,7 +57,6 @@ export default function EmergenciaPetScreen({ navigation }) {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.heroCard}>
           <Ionicons name="paw" size={64} color="#FFF" />
-          <Text style={styles.heroTitle}>Socorro Animal</Text>
           <Text style={styles.heroDesc}>
             Ações rápidas para proteger seu amigo.
           </Text>
@@ -75,8 +75,10 @@ export default function EmergenciaPetScreen({ navigation }) {
               <View style={[styles.iconContainer, { backgroundColor: item.color }]}>
                 <Ionicons name={item.icon} size={32} color="#FFF" />
               </View>
-              <Text style={styles.cardTitle}>{item.title}</Text>
-              <Text style={styles.cardSubtitle}>{item.subtitle}</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.cardTitle}>{item.title}</Text>
+                <Text style={styles.cardSubtitle}>{item.subtitle}</Text>
+              </View>
             </TouchableOpacity>
           ))}
         </View>
@@ -167,3 +169,4 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
   },
 });
+

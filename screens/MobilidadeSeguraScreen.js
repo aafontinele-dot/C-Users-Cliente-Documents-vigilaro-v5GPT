@@ -1,8 +1,4 @@
-/**
- * MobilidadeSeguraScreen.js
- * Tela de Mobilidade Segura (DRV, bikes, trânsito)
- * Vigilaro Care V5
- */
+﻿
 
 import React, { useState } from 'react';
 import {
@@ -91,10 +87,6 @@ export default function MobilidadeSeguraScreen({ navigation }) {
     </SafeAreaView>
   );
 }
-
-// ============================================
-// CONTEÚDO: DISPOSITIVOS DE RETENÇÃO (DRV)
-// ============================================
 
 function ConteudoDRV() {
   const [dispositivoExpandido, setDispositivoExpandido] = useState(null);
@@ -246,10 +238,6 @@ function DispositivoCard({ dispositivo, expandido, onToggle }) {
   );
 }
 
-// ============================================
-// CONTEÚDO: MOBILIDADE ATIVA
-// ============================================
-
 function ConteudoAtiva() {
   return (
     <View style={styles.conteudo}>
@@ -371,10 +359,6 @@ function TipoMobilidadeCard({ tipo }) {
   );
 }
 
-// ============================================
-// CONTEÚDO: SEGURANÇA COMO PEDESTRE
-// ============================================
-
 function ConteudoPedestre() {
   return (
     <View style={styles.conteudo}>
@@ -442,10 +426,6 @@ function ConteudoPedestre() {
     </View>
   );
 }
-
-// ============================================
-// CONTEÚDO: SEGURANÇA EM MOTOCICLETAS
-// ============================================
 
 function ConteudoMoto() {
   return (
@@ -518,21 +498,17 @@ function ConteudoMoto() {
   );
 }
 
-// ============================================
-// ESTILOS
-// ============================================
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#F5F5F5',
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
     borderBottomColor: '#e0e0e0',
     elevation: 3,
@@ -542,7 +518,7 @@ const styles = StyleSheet.create({
   },
   backButtonText: {
     fontSize: 16,
-    color: '#1976D2',
+    color: '#2196F3',
     fontWeight: '600',
   },
   headerTitle: {
@@ -555,7 +531,7 @@ const styles = StyleSheet.create({
   },
   tabsContainer: {
     flexDirection: 'row',
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderBottomWidth: 1,
     borderBottomColor: '#e0e0e0',
   },
@@ -567,7 +543,7 @@ const styles = StyleSheet.create({
     borderBottomColor: 'transparent',
   },
   tabAtiva: {
-    borderBottomColor: '#1976D2',
+    borderBottomColor: '#2196F3',
   },
   tabText: {
     fontSize: 13,
@@ -575,7 +551,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
   },
   tabTextAtiva: {
-    color: '#1976D2',
+    color: '#2196F3',
     fontWeight: 'bold',
   },
   scrollView: {
@@ -585,7 +561,6 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   
-  // Alertas e Cards
   alertaImportante: {
     flexDirection: 'row',
     backgroundColor: '#FFEBEE',
@@ -615,7 +590,7 @@ const styles = StyleSheet.create({
   },
   
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
@@ -639,9 +614,8 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   
-  // Dispositivos
   dispositivoCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     marginBottom: 16,
     elevation: 2,
@@ -687,14 +661,13 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   
-  // Seções
   secao: {
     marginBottom: 16,
   },
   secaoTitulo: {
     fontSize: 15,
     fontWeight: 'bold',
-    color: '#1976D2',
+    color: '#2196F3',
     marginBottom: 8,
   },
   secaoTexto: {
@@ -703,7 +676,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   
-  // Listas
   listaItem: {
     fontSize: 14,
     color: '#555',
@@ -717,17 +689,15 @@ const styles = StyleSheet.create({
     color: '#D32F2F',
   },
   
-  // Destaques
   textoDestaque: {
     fontWeight: 'bold',
-    color: '#1976D2',
+    color: '#2196F3',
   },
   
-  // Cards especiais
   cardDestaque: {
     backgroundColor: '#E3F2FD',
     borderLeftWidth: 4,
-    borderLeftColor: '#1976D2',
+    borderLeftColor: '#2196F3',
   },
   cardAviso: {
     backgroundColor: '#FFF3E0',
@@ -767,12 +737,11 @@ const styles = StyleSheet.create({
   destaqueSubtitulo: {
     fontSize: 14,
     fontWeight: 'bold',
-    color: '#1976D2',
+    color: '#2196F3',
     marginTop: 8,
     marginBottom: 4,
   },
   
-  // Emergência
   emergenciaTitulo: {
     fontSize: 16,
     fontWeight: 'bold',
@@ -788,7 +757,6 @@ const styles = StyleSheet.create({
     marginVertical: 4,
   },
   
-  // Outros
   subtitulo: {
     fontSize: 14,
     fontWeight: 'bold',
@@ -809,19 +777,19 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   idadeBotao: {
-    backgroundColor: '#1976D2',
+    backgroundColor: '#2196F3',
     paddingVertical: 10,
     paddingHorizontal: 16,
     borderRadius: 8,
   },
   idadeBotaoText: {
-    color: '#fff',
+    color: '#FFFFFF',
     fontSize: 13,
     fontWeight: '600',
   },
   
   tipoCard: {
-    backgroundColor: '#fff',
+    backgroundColor: '#FFFFFF',
     borderRadius: 12,
     marginBottom: 16,
     elevation: 2,
@@ -922,3 +890,5 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
 });
+
+

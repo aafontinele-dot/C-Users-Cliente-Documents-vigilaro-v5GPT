@@ -12,70 +12,70 @@ import { useTheme } from '../utils/ThemeContext';
 import CustomIcon from '../components/CustomIcon';
 
 const NUMEROS_EMERGENCIA = [
-  { nome: 'SAMU', numero: '192', emoji: 'ğŸš‘', cor: '#F44336' },
-  { nome: 'Bombeiros', numero: '193', emoji: 'ğŸš’', cor: '#FF9800' },
-  { nome: 'PolÃ­cia', numero: '190', emoji: 'ğŸš“', cor: '#2196F3' },
-  { nome: 'Defesa Civil', numero: '199', emoji: 'ğŸ˜ï¸', cor: '#4CAF50' },
-  { nome: 'Centro de IntoxicaÃ§Ã£o', numero: '0800 722 6001', emoji: 'â˜ï¸', cor: '#9C27B0' },
+  { nome: 'SAMU', numero: '192', emoji: '??', cor: '#F44336' },
+  { nome: 'Bombeiros', numero: '193', emoji: '??', cor: '#FF9800' },
+  { nome: 'Polícia', numero: '190', emoji: '??', cor: '#2196F3' },
+  { nome: 'Defesa Civil', numero: '199', emoji: '???', cor: '#4CAF50' },
+  { nome: 'Centro de Intoxicação', numero: '0800 722 6001', emoji: '??', cor: '#9C27B0' },
 ];
 
 const PROCEDIMENTOS = [
   {
     id: 1,
-    emoji: 'ğŸ”¥',
-    titulo: 'IncÃªndio',
+    emoji: '??',
+    titulo: 'Incêndio',
     cor: '#F44336',
     passos: [
       'Mantenha a calma',
-      'Acione o alarme de incÃªndio',
+      'Acione o alarme de incêndio',
       'Ligue 193 (Bombeiros)',
       'Evacue imediatamente pela rota planejada',
-      'Feche portas ao sair (nÃ£o tranque)',
-      'NÃ£o use elevadores',
-      'VÃ¡ para o ponto de encontro',
-      'NÃ£o retorne ao local',
+      'Feche portas ao sair (não tranque)',
+      'Não use elevadores',
+      'Vá para o ponto de encontro',
+      'Não retorne ao local',
     ],
   },
   {
     id: 2,
-    emoji: 'ğŸ’¨',
-    titulo: 'Vazamento de GÃ¡s',
+    emoji: '??',
+    titulo: 'Vazamento de Gás',
     cor: '#FF9800',
     passos: [
-      'NÃƒO acenda luzes ou fÃ³sforos',
+      'NÃO acenda luzes ou fósforos',
       'Abra portas e janelas',
-      'Feche o registro do gÃ¡s',
-      'Evacue a residÃªncia',
+      'Feche o registro do gás',
+      'Evacue a residência',
       'Ligue 193 de local seguro',
-      'NÃ£o retorne atÃ© autorizaÃ§Ã£o',
+      'Não retorne até autorização',
     ],
   },
   {
     id: 3,
-    emoji: 'ğŸ’§',
+    emoji: '??',
     titulo: 'Enchente',
     cor: '#2196F3',
     passos: [
-      'Desligue energia elÃ©trica',
-      'VÃ¡ para local alto',
-      'Leve kit de emergÃªncia',
+      'Desligue energia elétrica',
+      'Vá para local alto',
+      'Leve kit de emergência',
       'Ligue 199 (Defesa Civil)',
-      'NÃ£o atravesse Ã¡gua corrente',
-      'Aguarde resgate se necessÃ¡rio',
+      'Não atravesse água corrente',
+      'Aguarde resgate se necessário',
     ],
   },
   {
     id: 4,
-    emoji: 'âš¡',
+    emoji: '?',
     titulo: 'Falta de Energia',
     cor: '#FFC107',
     passos: [
-      'Use lanternas (nÃ£o velas)',
+      'Use lanternas (não velas)',
       'Desligue aparelhos da tomada',
-      'Verifique se Ã© geral',
-      'Ligue para companhia elÃ©trica',
+      'Verifique se é geral',
+      'Ligue para companhia elétrica',
       'Mantenha geladeira fechada',
-      'Tenha Ã¡gua potÃ¡vel reserva',
+      'Tenha água potável reserva',
     ],
   },
 ];
@@ -131,24 +131,24 @@ export default function PlanoEmergenciaScreen({ navigation }) {
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>ğŸ†˜ Plano de EmergÃªncia</Text>
+          <Text style={styles.headerTitle}>?? Plano de Emergência</Text>
           <Text style={styles.headerSubtitle}>
-            Esteja preparado para situaÃ§Ãµes de emergÃªncia
+            Esteja preparado para situações de emergência
           </Text>
         </View>
 
         <View style={styles.alertCard}>
           <CustomIcon name="alerta" size={48} color="#FF9800" />
           <Text style={styles.alertText}>
-            Em caso de emergÃªncia mÃ©dica grave, ligue imediatamente para o SAMU (192).
-            Em situaÃ§Ãµes de perigo iminente, acione os Bombeiros (193) ou PolÃ­cia (190).
+            Em caso de emergência médica grave, ligue imediatamente para o SAMU (192).
+            Em situações de perigo iminente, acione os Bombeiros (193) ou Polícia (190).
           </Text>
         </View>
 
         <View style={styles.section}>
           <View style={{flexDirection: 'row', alignItems: 'center'}}>
             <CustomIcon name="telefone-emergencia" size={20} />
-            <Text style={styles.sectionTitle}> NÃºmeros de EmergÃªncia</Text>
+            <Text style={styles.sectionTitle}> Números de Emergência</Text>
           </View>
           <Text style={styles.sectionSubtitle}>Toque para ligar</Text>
           {NUMEROS_EMERGENCIA.map(renderNumeroEmergencia)}
@@ -157,52 +157,52 @@ export default function PlanoEmergenciaScreen({ navigation }) {
         <View style={styles.section}>
           <TouchableOpacity
             style={styles.menuButton}
-            onPress={() => navigation.navigate('ContatosEmergencia')}
+            onPress={() => navigation.navigate('UrgentContacts')}
           >
-            <Text style={styles.menuButtonEmoji}>ğŸ‘¥</Text>
+            <Text style={styles.menuButtonEmoji}>??</Text>
             <View style={styles.menuButtonInfo}>
               <Text style={styles.menuButtonTitle}>Contatos Personalizados</Text>
               <Text style={styles.menuButtonSubtitle}>
-                Adicione mÃ©dicos, familiares e vizinhos
+                Adicione médicos, familiares e vizinhos
               </Text>
             </View>
-            <Text style={styles.menuButtonArrow}>â€º</Text>
+            <Text style={styles.menuButtonArrow}>›</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.menuButton}
             onPress={() => navigation.navigate('KitEmergencia')}
           >
-            <Text style={styles.menuButtonEmoji}>ğŸ’</Text>
+            <Text style={styles.menuButtonEmoji}>??</Text>
             <View style={styles.menuButtonInfo}>
-              <Text style={styles.menuButtonTitle}>Kit de EmergÃªncia</Text>
+              <Text style={styles.menuButtonTitle}>Kit de Emergência</Text>
               <Text style={styles.menuButtonSubtitle}>
                 Checklist de itens essenciais
               </Text>
             </View>
-            <Text style={styles.menuButtonArrow}>â€º</Text>
+            <Text style={styles.menuButtonArrow}>›</Text>
           </TouchableOpacity>
         </View>
 
         <View style={styles.section}>
           <View style={{flexDirection: 'row', alignItems: 'center'}}>
             <CustomIcon name="emergencia" size={20} />
-            <Text style={styles.sectionTitle}> Procedimentos de EmergÃªncia</Text>
+            <Text style={styles.sectionTitle}> Procedimentos de Emergência</Text>
           </View>
           <Text style={styles.sectionSubtitle}>
-            O que fazer em cada situaÃ§Ã£o
+            O que fazer em cada situação
           </Text>
           {PROCEDIMENTOS.map(renderProcedimento)}
         </View>
 
         <View style={styles.tipCard}>
-          <Text style={styles.tipTitle}>ğŸ’¡ Dica Importante</Text>
+          <Text style={styles.tipTitle}>?? Dica Importante</Text>
           <Text style={styles.tipText}>
-            â€¢ Revise este plano com toda a famÃ­lia{'\n'}
-            â€¢ FaÃ§a simulaÃ§Ãµes periÃ³dicas{'\n'}
-            â€¢ Mantenha contatos atualizados{'\n'}
-            â€¢ Tenha kit de emergÃªncia preparado{'\n'}
-            â€¢ Defina ponto de encontro externo
+            • Revise este plano com toda a família{'\n'}
+            • Faça simulações periódicas{'\n'}
+            • Mantenha contatos atualizados{'\n'}
+            • Tenha kit de emergência preparado{'\n'}
+            • Defina ponto de encontro externo
           </Text>
         </View>
       </ScrollView>
@@ -380,7 +380,7 @@ const getStyles = (theme) =>
     },
     passoNumero: {
       color: '#FFFFFF',
-      fontSize: 12,
+      fontSize: 14,
       fontWeight: 'bold',
     },
     passoTexto: {
@@ -410,3 +410,6 @@ const getStyles = (theme) =>
       lineHeight: 22,
     },
   });
+
+
+

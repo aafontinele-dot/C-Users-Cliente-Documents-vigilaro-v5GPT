@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from "react";
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch, Alert } from "react-native";
+﻿import React, { useState, useEffect } from "react";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from "../utils/Theme";
 import { ChecklistService } from "../services/ChecklistService";
-import { GamificationService } from "../services/GamificationService";
+import GamificationService from "../services/GamificationService";
 
 export default function ChecklistAuditScreen({ navigation, route }) {
     const { area } = route.params;
-    const [itemsState, setItemsState] = useState({});
+    const [itemsState, setItemsState] = useState({}); // { [itemTitulo]: 'sim' | 'nao' | 'na' }
     const [progress, setProgress] = useState(0);
 
     useEffect(() => {
@@ -23,28 +23,27 @@ export default function ChecklistAuditScreen({ navigation, route }) {
     };
 
     const updateProgress = (currentState) => {
-        const checkedCount = Object.values(currentState).filter(val => val === true).length;
-        const total = area.itens.length;
-        const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+        const totalItems = area.itens.length;
+        if (totalItems === 0) {
+            setProgress(0);
+            return;
+        }
+
+        const answeredCount = Object.values(currentState).filter(val => val).length;
+        const pct = Math.round((answeredCount / totalItems) * 100);
         setProgress(pct);
     };
 
-    const toggleItem = async (itemTitulo) => {
-        const newState = !itemsState[itemTitulo];
-        const updatedState = { ...itemsState, [itemTitulo]: newState };
-
+    const handleAnswer = async (itemTitulo, answer) => {
+        const updatedState = { ...itemsState, [itemTitulo]: answer };
         setItemsState(updatedState);
         updateProgress(updatedState);
-
-        await ChecklistService.saveItemState(area.id, itemTitulo, newState);
+        await ChecklistService.saveItemState(area.id, itemTitulo, answer);
     };
 
     const concluirAuditoria = async () => {
         if (progress === 100) {
             await GamificationService.addPoints('CHECKLIST_COMPLETE');
-            // Alert is handled by the Toast now, but we can keep a specific message if needed.
-            // For now, let's remove the alert to avoid double feedback, or keep it as a "Completion" modal.
-            // Actually, the Toast is better.
         }
         navigation.goBack();
     };
@@ -56,13 +55,13 @@ export default function ChecklistAuditScreen({ navigation, route }) {
                 <TouchableOpacity onPress={() => navigation.goBack()}>
                     <Ionicons name="arrow-back" size={24} color="#FFF" />
                 </TouchableOpacity>
-                <Text style={styles.headerTitle}>{area.titulo}</Text>
+                <Text style={styles.headerTitle} numberOfLines={1}>{area.titulo}</Text>
                 <View style={{ width: 24 }} />
             </View>
 
             {/* Progress Bar */}
             <View style={styles.progressContainer}>
-                <Text style={styles.progressLabel}>Segurança da Área: {progress}%</Text>
+                <Text style={styles.progressLabel}>Progresso da Auditoria: {progress}%</Text>
                 <View style={styles.progressBarBg}>
                     <View style={[styles.progressBarFill, { width: `${progress}%`, backgroundColor: area.cor }]} />
                 </View>
@@ -70,52 +69,61 @@ export default function ChecklistAuditScreen({ navigation, route }) {
 
             <ScrollView contentContainerStyle={styles.content}>
                 {area.itens.map((item, index) => {
-                    const isChecked = itemsState[item.titulo];
+                    const currentAnswer = itemsState[item.titulo]; // 'sim', 'nao', 'na'
+
                     return (
-                        <TouchableOpacity
-                            key={index}
-                            style={[
-                                styles.itemCard,
-                                isChecked && { backgroundColor: area.cor + '10', borderColor: area.cor, borderWidth: 1 }
-                            ]}
-                            onPress={() => toggleItem(item.titulo)}
-                            activeOpacity={0.7}
-                        >
-                            <View style={[
-                                styles.checkbox,
-                                isChecked && { backgroundColor: area.cor, borderColor: area.cor }
-                            ]}>
-                                {isChecked && <Ionicons name="checkmark" size={20} color="#FFF" />}
+                        <View key={index} style={styles.itemCard}>
+                            <View style={styles.itemHeader}>
+                                <Text style={styles.itemTitle}>{item.titulo}</Text>
+                                {item.tipo === 'perigo' && (
+                                    <Ionicons name="warning" size={20} color="#D32F2F" style={{ marginLeft: 8 }} />
+                                )}
                             </View>
 
-                            <View style={{ flex: 1 }}>
-                                <Text style={[
-                                    styles.itemTitle,
-                                    isChecked && { color: area.cor, textDecorationLine: 'line-through' }
-                                ]}>
-                                    {item.titulo}
-                                </Text>
-                                <View style={styles.tagRow}>
-                                    {item.tipo === 'perigo' && (
-                                        <View style={styles.tagPerigo}>
-                                            <Ionicons name="warning" size={12} color="#D32F2F" />
-                                            <Text style={styles.tagPerigoText}>Risco Crítico</Text>
-                                        </View>
-                                    )}
-                                    {item.tags && item.tags.map(t => (
-                                        <View key={t} style={styles.tagInfo}>
-                                            <Text style={styles.tagInfoText}>#{t}</Text>
-                                        </View>
-                                    ))}
-                                </View>
+                            {/* Tags */}
+                            <View style={styles.tagRow}>
+                                {item.tipo === 'perigo' && (
+                                    <View style={styles.tagPerigo}>
+                                        <Text style={styles.tagPerigoText}>Risco Crítico</Text>
+                                    </View>
+                                )}
+                                {item.tags && item.tags.map(t => (
+                                    <View key={t} style={styles.tagInfo}>
+                                        <Text style={styles.tagInfoText}>#{t}</Text>
+                                    </View>
+                                ))}
                             </View>
-                        </TouchableOpacity>
+
+                            {/* Action Buttons */}
+                            <View style={styles.actionRow}>
+                                <TouchableOpacity
+                                    style={[styles.optionBtn, currentAnswer === 'sim' && styles.optionBtnSelected, { borderColor: '#4CAF50' }]}
+                                    onPress={() => handleAnswer(item.titulo, 'sim')}
+                                >
+                                    <Text style={[styles.optionText, currentAnswer === 'sim' && styles.optionTextSelected, { color: currentAnswer === 'sim' ? '#FFF' : '#4CAF50' }]}>Sim</Text>
+                                </TouchableOpacity>
+
+                                <TouchableOpacity
+                                    style={[styles.optionBtn, currentAnswer === 'nao' && styles.optionBtnSelected, { borderColor: '#F44336' }]}
+                                    onPress={() => handleAnswer(item.titulo, 'nao')}
+                                >
+                                    <Text style={[styles.optionText, currentAnswer === 'nao' && styles.optionTextSelected, { color: currentAnswer === 'nao' ? '#FFF' : '#F44336' }]}>Não</Text>
+                                </TouchableOpacity>
+
+                                <TouchableOpacity
+                                    style={[styles.optionBtn, currentAnswer === 'na' && styles.optionBtnSelected, { borderColor: '#9E9E9E' }]}
+                                    onPress={() => handleAnswer(item.titulo, 'na')}
+                                >
+                                    <Text style={[styles.optionText, currentAnswer === 'na' && styles.optionTextSelected, { color: currentAnswer === 'na' ? '#FFF' : '#9E9E9E' }]}>N/A</Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
                     );
                 })}
 
                 <TouchableOpacity style={[styles.finishButton, { backgroundColor: area.cor }]} onPress={concluirAuditoria}>
                     <Ionicons name="save-outline" size={24} color="#FFF" style={{ marginRight: 8 }} />
-                    <Text style={styles.finishButtonText}>Salvar Progresso</Text>
+                    <Text style={styles.finishButtonText}>Salvar e Finalizar</Text>
                 </TouchableOpacity>
             </ScrollView>
         </SafeAreaView>
@@ -138,6 +146,8 @@ const styles = StyleSheet.create({
         fontSize: Typography.sizes.lg,
         fontFamily: Typography.fontFamily.bold,
         color: "#FFF",
+        flex: 1,
+        textAlign: 'center',
     },
     progressContainer: {
         padding: Spacing.md,
@@ -165,37 +175,36 @@ const styles = StyleSheet.create({
         padding: Spacing.md,
     },
     itemCard: {
-        flexDirection: "row",
-        alignItems: "center",
         backgroundColor: Colors.surface,
         padding: Spacing.md,
         borderRadius: BorderRadius.lg,
         marginBottom: Spacing.md,
-        borderWidth: 1,
-        borderColor: 'transparent',
         ...Shadows.sm,
-        gap: Spacing.md,
+    },
+    itemHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'flex-start',
+        marginBottom: 8,
     },
     itemTitle: {
         fontSize: Typography.sizes.md,
         color: Colors.textPrimary,
         fontFamily: Typography.fontFamily.medium,
-        marginBottom: 6,
         lineHeight: 22,
+        flex: 1,
     },
     tagRow: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         gap: 8,
+        marginBottom: 16,
     },
     tagPerigo: {
-        flexDirection: 'row',
-        alignItems: 'center',
         backgroundColor: '#FFEBEE',
         paddingHorizontal: 8,
         paddingVertical: 4,
         borderRadius: 8,
-        gap: 4,
     },
     tagPerigoText: {
         fontSize: 12,
@@ -212,14 +221,27 @@ const styles = StyleSheet.create({
         fontSize: 12,
         color: '#757575',
     },
-    checkbox: {
-        width: 28,
-        height: 28,
+    actionRow: {
+        flexDirection: 'row',
+        gap: 12,
+    },
+    optionBtn: {
+        flex: 1,
+        paddingVertical: 10,
         borderRadius: 8,
-        borderWidth: 2,
-        borderColor: Colors.textTertiary,
-        alignItems: "center",
-        justifyContent: "center",
+        borderWidth: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#FFF',
+    },
+    optionBtnSelected: {
+    },
+    optionText: {
+        fontSize: 14,
+        fontWeight: '600',
+    },
+    optionTextSelected: {
+        color: '#FFF',
     },
     finishButton: {
         flexDirection: 'row',
@@ -237,3 +259,5 @@ const styles = StyleSheet.create({
         fontFamily: Typography.fontFamily.bold,
     },
 });
+
+

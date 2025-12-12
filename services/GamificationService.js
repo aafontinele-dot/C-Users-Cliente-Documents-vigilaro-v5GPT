@@ -16,6 +16,7 @@ const ACTIONS = {
     READ_GUIDE: { xp: 20, label: 'Leitura de Guia' },
     USE_SCANNER: { xp: 30, label: 'Scanner IA' },
     PROFILE_COMPLETE: { xp: 100, label: 'Perfil Completo' },
+    VACCINE_SCAN: { xp: 50, label: 'Vacina Escaneada' },
 };
 
 class GamificationService {
@@ -101,6 +102,12 @@ class GamificationService {
         }
 
         return result;
+    }
+
+    async unlockBadge(badgeId) {
+        // Placeholder for badge logic to prevent crashes
+        console.log(`Badge unlocked: ${badgeId}`);
+        return true;
     }
 
     async save() {

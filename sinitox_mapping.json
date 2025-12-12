@@ -1,0 +1,558 @@
+{
+  "animais": [
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/01a_%20Crotalus_durissus_0.JPG",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\crotalus_durissus_cascavel.JPG",
+      "relativePath": "assets/images/sinitox/animais/crotalus_durissus_cascavel.JPG",
+      "nomeCientifico": "Crotalus durissus",
+      "nomePopular": "Cascavel",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/05a_%20Crotalus_durissus.JPG",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\crotalus_durissus_cascavel_1.JPG",
+      "relativePath": "assets/images/sinitox/animais/crotalus_durissus_cascavel_1.JPG",
+      "nomeCientifico": "Crotalus durissus",
+      "nomePopular": "Cascavel",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/06a_%20Crotalus_durissus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\crotalus_durissus_cascavel_2.jpg",
+      "relativePath": "assets/images/sinitox/animais/crotalus_durissus_cascavel_2.jpg",
+      "nomeCientifico": "Crotalus durissus",
+      "nomePopular": "Cascavel",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/07a_%20Crotalus_durissus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\crotalus_durissus_cascavel_3.jpg",
+      "relativePath": "assets/images/sinitox/animais/crotalus_durissus_cascavel_3.jpg",
+      "nomeCientifico": "Crotalus durissus",
+      "nomePopular": "Cascavel",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/08a_%20Crotalus_durissus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\crotalus_durissus_cascavel_4.jpg",
+      "relativePath": "assets/images/sinitox/animais/crotalus_durissus_cascavel_4.jpg",
+      "nomeCientifico": "Crotalus durissus",
+      "nomePopular": "Cascavel",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/09a_%20Crotalus_durissus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\crotalus_durissus_cascavel_5.jpg",
+      "relativePath": "assets/images/sinitox/animais/crotalus_durissus_cascavel_5.jpg",
+      "nomeCientifico": "Crotalus durissus",
+      "nomePopular": "Cascavel",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/10a_%20Bothrops_jararaca.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_jararaca_jararaca.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_jararaca_jararaca.jpg",
+      "nomeCientifico": "Bothrops jararaca",
+      "nomePopular": "Jararaca",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/11a_%20Bothrops_jararaca.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_jararaca_jararaca_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_jararaca_jararaca_1.jpg",
+      "nomeCientifico": "Bothrops jararaca",
+      "nomePopular": "Jararaca",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/12a_%20Bothrops_jararaca.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_jararaca_jararaca_2.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_jararaca_jararaca_2.jpg",
+      "nomeCientifico": "Bothrops jararaca",
+      "nomePopular": "Jararaca",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/13a_%20Bothrops_jararacussu.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_jararacussu_jararacu_u.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_jararacussu_jararacu_u.jpg",
+      "nomeCientifico": "Bothrops jararacussu",
+      "nomePopular": "Jararacuçu",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/14a_%20Bothrops_jararacussu.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_jararacussu_jararacu_u_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_jararacussu_jararacu_u_1.jpg",
+      "nomeCientifico": "Bothrops jararacussu",
+      "nomePopular": "Jararacuçu",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/15a_%20Bothrops_jararacussu.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_jararacussu_jararacu_u_2.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_jararacussu_jararacu_u_2.jpg",
+      "nomeCientifico": "Bothrops jararacussu",
+      "nomePopular": "Jararacuçu",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/16a_%20Bothrops_jararacussu_albina.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_jararacussu__albina__jararacu_u_albina.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_jararacussu__albina__jararacu_u_albina.jpg",
+      "nomeCientifico": "Bothrops jararacussu (albina)",
+      "nomePopular": "Jararacuçu albina",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/17a_%20Bothrops_jararacussu_albina.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_jararacussu__albina__jararacu_u_albina_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_jararacussu__albina__jararacu_u_albina_1.jpg",
+      "nomeCientifico": "Bothrops jararacussu (albina)",
+      "nomePopular": "Jararacuçu albina",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/18a_%20Lachesis_muta.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\lachesia_muta_surucucu.jpg",
+      "relativePath": "assets/images/sinitox/animais/lachesia_muta_surucucu.jpg",
+      "nomeCientifico": "Lachesia muta",
+      "nomePopular": "Surucucu",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/19a_%20Lachesis_muta.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\lachesia_muta_surucucu_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/lachesia_muta_surucucu_1.jpg",
+      "nomeCientifico": "Lachesia muta",
+      "nomePopular": "Surucucu",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/20a_%20Micrurus%20corallinus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\micrurus_corallinus_cobra_coral.jpg",
+      "relativePath": "assets/images/sinitox/animais/micrurus_corallinus_cobra_coral.jpg",
+      "nomeCientifico": "Micrurus corallinus",
+      "nomePopular": "Cobra-coral",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/21a_%20Micrurus%20corallinus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\micrurus_corallinus_cobra_coral_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/micrurus_corallinus_cobra_coral_1.jpg",
+      "nomeCientifico": "Micrurus corallinus",
+      "nomePopular": "Cobra-coral",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/22a_%20Loxosceles%20intermedia.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\loxosceles_intermedia_aranha_marrom.jpg",
+      "relativePath": "assets/images/sinitox/animais/loxosceles_intermedia_aranha_marrom.jpg",
+      "nomeCientifico": "Loxosceles intermedia",
+      "nomePopular": "Aranha-marrom",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/23a_%20Loxosceles%20intermedia.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\loxosceles_intermedia_aranha_marrom_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/loxosceles_intermedia_aranha_marrom_1.jpg",
+      "nomeCientifico": "Loxosceles intermedia",
+      "nomePopular": "Aranha-marrom",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/24a_%20Loxosceles%20intermedia.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\loxosceles_intermedia_aranha_marrom_2.jpg",
+      "relativePath": "assets/images/sinitox/animais/loxosceles_intermedia_aranha_marrom_2.jpg",
+      "nomeCientifico": "Loxosceles intermedia",
+      "nomePopular": "Aranha-marrom",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/25a_%20Loxosceles%20intermedia.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\loxosceles_intermedia_aranha_marrom_3.jpg",
+      "relativePath": "assets/images/sinitox/animais/loxosceles_intermedia_aranha_marrom_3.jpg",
+      "nomeCientifico": "Loxosceles intermedia",
+      "nomePopular": "Aranha-marrom",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/26a_%20Tityus_serrulatus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\tityus_serrulatus_escorpi_o_amarelo.jpg",
+      "relativePath": "assets/images/sinitox/animais/tityus_serrulatus_escorpi_o_amarelo.jpg",
+      "nomeCientifico": "Tityus serrulatus",
+      "nomePopular": "Escorpião-amarelo",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/27a_%20Tityus_serrulatus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\tityus_serrulatus_escorpi_o_amarelo_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/tityus_serrulatus_escorpi_o_amarelo_1.jpg",
+      "nomeCientifico": "Tityus serrulatus",
+      "nomePopular": "Escorpião-amarelo",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/41a_%20Tityus_serrulatus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\41a__20tityus_serrulatus_unknown.jpg",
+      "relativePath": "assets/images/sinitox/animais/41a__20tityus_serrulatus_unknown.jpg",
+      "nomeCientifico": "41a_%20Tityus_serrulatus",
+      "nomePopular": "Unknown",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/02a_%20Scolopendra%20cf%20gigantea.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\scolopendra_cf_gigantea_lacraia.jpg",
+      "relativePath": "assets/images/sinitox/animais/scolopendra_cf_gigantea_lacraia.jpg",
+      "nomeCientifico": "Scolopendra cf gigantea",
+      "nomePopular": "Lacraia",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/03a_%20Scolopendra%20cf%20gigantea.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\scolopendra_cf_gigantea_lacraia_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/scolopendra_cf_gigantea_lacraia_1.jpg",
+      "nomeCientifico": "Scolopendra cf gigantea",
+      "nomePopular": "Lacraia",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/28a_%20Scolopendra_gigantea.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\scolopendra_gigantea_lacraia.jpg",
+      "relativePath": "assets/images/sinitox/animais/scolopendra_gigantea_lacraia.jpg",
+      "nomeCientifico": "Scolopendra gigantea",
+      "nomePopular": "Lacraia",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/29a_%20Scolopendra_gigantea.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\scolopendra_gigantea_lacraia_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/scolopendra_gigantea_lacraia_1.jpg",
+      "nomeCientifico": "Scolopendra gigantea",
+      "nomePopular": "Lacraia",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/30a_%20Scolopendra_gigantea.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\scolopendra_gigantea_lacraia_2.jpg",
+      "relativePath": "assets/images/sinitox/animais/scolopendra_gigantea_lacraia_2.jpg",
+      "nomeCientifico": "Scolopendra gigantea",
+      "nomePopular": "Lacraia",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/31a_%20Scolopendra_gigantea.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\scolopendra_gigantea_lacraia_3.jpg",
+      "relativePath": "assets/images/sinitox/animais/scolopendra_gigantea_lacraia_3.jpg",
+      "nomeCientifico": "Scolopendra gigantea",
+      "nomePopular": "Lacraia",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/04a_%20Grammostola%20mollicoma.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\grammostola_mollicoma_aranha_caranguejeira.jpg",
+      "relativePath": "assets/images/sinitox/animais/grammostola_mollicoma_aranha_caranguejeira.jpg",
+      "nomeCientifico": "Grammostola mollicoma",
+      "nomePopular": "Aranha caranguejeira",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/32a_%20Grammostola_mollicoma.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\grammostola_mollicoma_aranha_caranguejeira_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/grammostola_mollicoma_aranha_caranguejeira_1.jpg",
+      "nomeCientifico": "Grammostola mollicoma",
+      "nomePopular": "Aranha caranguejeira",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/33a_%20Grammostola_mollicoma.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\grammostola_mollicoma_aranha_caranguejeira_2.jpg",
+      "relativePath": "assets/images/sinitox/animais/grammostola_mollicoma_aranha_caranguejeira_2.jpg",
+      "nomeCientifico": "Grammostola mollicoma",
+      "nomePopular": "Aranha caranguejeira",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/34a_%20Grammostola_mollicoma.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\grammostola_mollicoma_aranha_caranguejeira_3.jpg",
+      "relativePath": "assets/images/sinitox/animais/grammostola_mollicoma_aranha_caranguejeira_3.jpg",
+      "nomeCientifico": "Grammostola mollicoma",
+      "nomePopular": "Aranha caranguejeira",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/35a_%20Grammostola_mollicoma.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\grammostola_mollicoma_aranha_caranguejeira_4.jpg",
+      "relativePath": "assets/images/sinitox/animais/grammostola_mollicoma_aranha_caranguejeira_4.jpg",
+      "nomeCientifico": "Grammostola mollicoma",
+      "nomePopular": "Aranha caranguejeira",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/36a_%20Latrodectus_curacaviensis.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\latrodectus_curacaviensis_vi_va_negra.jpg",
+      "relativePath": "assets/images/sinitox/animais/latrodectus_curacaviensis_vi_va_negra.jpg",
+      "nomeCientifico": "Latrodectus curacaviensis",
+      "nomePopular": "VIúva negra",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/37a_%20Latrodectus_curacaviensis.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\latrodectus_curacaviensis_vi_va_negra_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/latrodectus_curacaviensis_vi_va_negra_1.jpg",
+      "nomeCientifico": "Latrodectus curacaviensis",
+      "nomePopular": "VIúva negra",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/38a_%20Latrodectus_curacaviensis.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\latrodectus_curacaviensis_vi_va_negra_2.jpg",
+      "relativePath": "assets/images/sinitox/animais/latrodectus_curacaviensis_vi_va_negra_2.jpg",
+      "nomeCientifico": "Latrodectus curacaviensis",
+      "nomePopular": "VIúva negra",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/39a_%20Phoneutria_pert.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\phoneutria_pert_armadeira.jpg",
+      "relativePath": "assets/images/sinitox/animais/phoneutria_pert_armadeira.jpg",
+      "nomeCientifico": "Phoneutria pert",
+      "nomePopular": "Armadeira",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/40a_%20Phoneutria_pert.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\phoneutria_pert_armadeira_1.jpg",
+      "relativePath": "assets/images/sinitox/animais/phoneutria_pert_armadeira_1.jpg",
+      "nomeCientifico": "Phoneutria pert",
+      "nomePopular": "Armadeira",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/42a_%20Crotalus_durissus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\crotalus_durissus_cascavel_6.jpg",
+      "relativePath": "assets/images/sinitox/animais/crotalus_durissus_cascavel_6.jpg",
+      "nomeCientifico": "Crotalus durissus",
+      "nomePopular": "Cascavel",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/43a_%20Crotalus_durissus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\crotalus_durissus_cascavel_7.jpg",
+      "relativePath": "assets/images/sinitox/animais/crotalus_durissus_cascavel_7.jpg",
+      "nomeCientifico": "Crotalus durissus",
+      "nomePopular": "Cascavel",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/44a_%20Micrurus_corallinus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\micrurus_corallinus_cobra_coral_2.jpg",
+      "relativePath": "assets/images/sinitox/animais/micrurus_corallinus_cobra_coral_2.jpg",
+      "nomeCientifico": "Micrurus corallinus",
+      "nomePopular": "Cobra-coral",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/45a_%20Bothrops_jararaca.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_jararaca_jararaca_3.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_jararaca_jararaca_3.jpg",
+      "nomeCientifico": "Bothrops jararaca",
+      "nomePopular": "Jararaca",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/46a_%20Bothrops_jararacussu.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_jararacussu_jararacu_u_3.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_jararacussu_jararacu_u_3.jpg",
+      "nomeCientifico": "Bothrops jararacussu",
+      "nomePopular": "Jararacuçu",
+      "type": "animal"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/47a_%20Bothrops_moojeni.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\animais\\bothrops_moojeni_jararaca.jpg",
+      "relativePath": "assets/images/sinitox/animais/bothrops_moojeni_jararaca.jpg",
+      "nomeCientifico": "Bothrops moojeni",
+      "nomePopular": "Jararaca",
+      "type": "animal"
+    }
+  ],
+  "plantas": [
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/01a_Calandium_bicolor_0.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\calandium_bicolor_tinhor_o.jpg",
+      "relativePath": "assets/images/sinitox/plantas/calandium_bicolor_tinhor_o.jpg",
+      "nomeCientifico": "Calandium bicolor",
+      "nomePopular": "Tinhorão",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/02a_Catharanthus_roseus_0.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\catharanthus_roseus_vinca.jpg",
+      "relativePath": "assets/images/sinitox/plantas/catharanthus_roseus_vinca.jpg",
+      "nomeCientifico": "Catharanthus roseus",
+      "nomePopular": "Vinca",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/03a_Dieffenbachia_picta_0.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\dieffenbachia_picta_comigo_ningu_m_pode.jpg",
+      "relativePath": "assets/images/sinitox/plantas/dieffenbachia_picta_comigo_ningu_m_pode.jpg",
+      "nomeCientifico": "Dieffenbachia picta",
+      "nomePopular": "Comigo-ninguém-pode",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/04a_Euphorbia_pulcherrima_0.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\euphorbia_pulcherrima_bico_de_papagaio.jpg",
+      "relativePath": "assets/images/sinitox/plantas/euphorbia_pulcherrima_bico_de_papagaio.jpg",
+      "nomeCientifico": "Euphorbia pulcherrima",
+      "nomePopular": "Bico-de-papagaio",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/05a_Euphorbia_pulcherrima_0.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\euphorbia_pulcherrima_bico_de_papagaio_1.jpg",
+      "relativePath": "assets/images/sinitox/plantas/euphorbia_pulcherrima_bico_de_papagaio_1.jpg",
+      "nomeCientifico": "Euphorbia pulcherrima",
+      "nomePopular": "Bico-de-papagaio",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/06a_Isotoma_longiflora_0.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\isotoma_longiflora_cega_olho.jpg",
+      "relativePath": "assets/images/sinitox/plantas/isotoma_longiflora_cega_olho.jpg",
+      "nomeCientifico": "Isotoma longiflora",
+      "nomePopular": "Cega-olho",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/07a_Jatropha%20gossypiifolia_0.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\jatropha_gossypiifolia_pinh_o_roxo.jpg",
+      "relativePath": "assets/images/sinitox/plantas/jatropha_gossypiifolia_pinh_o_roxo.jpg",
+      "nomeCientifico": "Jatropha gossypiifolia",
+      "nomePopular": "Pinhão roxo",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/08a_Lantana_camara_0.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\lantana_camara_latana.jpg",
+      "relativePath": "assets/images/sinitox/plantas/lantana_camara_latana.jpg",
+      "nomeCientifico": "Lantana camara",
+      "nomePopular": "Latana",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/09a_Monstera_deliciosa_0.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\monstera_deliciosa_costela_de_ad_o.jpg",
+      "relativePath": "assets/images/sinitox/plantas/monstera_deliciosa_costela_de_ad_o.jpg",
+      "nomeCientifico": "Monstera deliciosa",
+      "nomePopular": "Costela-de-Adão",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/09a_Monstera_deliciosa_1.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\nerium_oleander_espirradeira.jpg",
+      "relativePath": "assets/images/sinitox/plantas/nerium_oleander_espirradeira.jpg",
+      "nomeCientifico": "Nerium oleander",
+      "nomePopular": "Espirradeira",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/11a_Nerium_oleander_0.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\nerium_oleander_espirradeira_1.jpg",
+      "relativePath": "assets/images/sinitox/plantas/nerium_oleander_espirradeira_1.jpg",
+      "nomeCientifico": "Nerium oleander",
+      "nomePopular": "Espirradeira",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/12a_Allamanda%20cathartica.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\allamanda_cathartica_alamanda.jpg",
+      "relativePath": "assets/images/sinitox/plantas/allamanda_cathartica_alamanda.jpg",
+      "nomeCientifico": "Allamanda cathartica",
+      "nomePopular": "Alamanda",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/13a_Anthurium%20andraeanum.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\anthurium_andraeanum_ant_rio.jpg",
+      "relativePath": "assets/images/sinitox/plantas/anthurium_andraeanum_ant_rio.jpg",
+      "nomeCientifico": "Anthurium andraeanum",
+      "nomePopular": "Antúrio",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/14a_Brunfelsia%20uniflora.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\brunfelsia_uniflora_manac_.jpg",
+      "relativePath": "assets/images/sinitox/plantas/brunfelsia_uniflora_manac_.jpg",
+      "nomeCientifico": "Brunfelsia uniflora",
+      "nomePopular": "Manacá",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/15a_Catharanthus%20roseus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\catharanthus_roseus_vinca_1.jpg",
+      "relativePath": "assets/images/sinitox/plantas/catharanthus_roseus_vinca_1.jpg",
+      "nomeCientifico": "Catharanthus roseus",
+      "nomePopular": "Vinca",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/16a_Catharanthus%20roseus.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\catharanthus_roseus_vinca_2.jpg",
+      "relativePath": "assets/images/sinitox/plantas/catharanthus_roseus_vinca_2.jpg",
+      "nomeCientifico": "Catharanthus roseus",
+      "nomePopular": "Vinca",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/17a_Euphobia%20milii.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\euphobia_milii_coroa_de_cristo.jpg",
+      "relativePath": "assets/images/sinitox/plantas/euphobia_milii_coroa_de_cristo.jpg",
+      "nomeCientifico": "Euphobia milii",
+      "nomePopular": "Coroa-de-Cristo",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/18a_Nerium%20oleander.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\nerium_oleander_espirradeira_2.jpg",
+      "relativePath": "assets/images/sinitox/plantas/nerium_oleander_espirradeira_2.jpg",
+      "nomeCientifico": "Nerium oleander",
+      "nomePopular": "Espirradeira",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/19a_Ricinus%20communis.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\ricinus_communis_mamona.jpg",
+      "relativePath": "assets/images/sinitox/plantas/ricinus_communis_mamona.jpg",
+      "nomeCientifico": "Ricinus communis",
+      "nomePopular": "Mamona",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/20a_Ricinus%20communis.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\ricinus_communis_mamona_1.jpg",
+      "relativePath": "assets/images/sinitox/plantas/ricinus_communis_mamona_1.jpg",
+      "nomeCientifico": "Ricinus communis",
+      "nomePopular": "Mamona",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/21a_Schinus%20brasiliens.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\schinus_brasiliens_aroeira.jpg",
+      "relativePath": "assets/images/sinitox/plantas/schinus_brasiliens_aroeira.jpg",
+      "nomeCientifico": "Schinus brasiliens",
+      "nomePopular": "Aroeira",
+      "type": "planta"
+    },
+    {
+      "originalUrl": "https://sinitox.icict.fiocruz.br/sites/sinitox.icict.fiocruz.br/files/galeriaImagens/22a_Thevetia%20peruviana.jpg",
+      "localPath": "D:\\Agnaldo\\Downloads\\vigilaro-v5GPT\\assets\\images\\sinitox\\plantas\\thevetia_peruviana_chap_u_de_napole_o.jpg",
+      "relativePath": "assets/images/sinitox/plantas/thevetia_peruviana_chap_u_de_napole_o.jpg",
+      "nomeCientifico": "Thevetia peruviana",
+      "nomePopular": "Chapéu-de-Napoleão",
+      "type": "planta"
+    }
+  ]
+}

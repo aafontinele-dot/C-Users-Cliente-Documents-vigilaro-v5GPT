@@ -9,13 +9,17 @@ import {
     KeyboardAvoidingView,
     Platform,
     ActivityIndicator,
-    StatusBar
+    StatusBar,
+    Share,
+    Linking,
+    Alert
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../utils/Theme';
 import OpenAIService from '../services/OpenAIService';
 import VoiceService from '../services/VoiceService';
+
 
 export default function ChatScreen({ navigation }) {
     const [messages, setMessages] = useState([
@@ -29,16 +33,36 @@ export default function ChatScreen({ navigation }) {
     const [isLoading, setIsLoading] = useState(false);
     const [isRecording, setIsRecording] = useState(false);
     const [autoSpeak, setAutoSpeak] = useState(true); // Default to speaking
+    const [currentVoice, setCurrentVoice] = useState('nova');
     const flatListRef = useRef(null);
 
-    // Stop speaking when leaving screen
+    // Carregar preferência de voz ao iniciar
+    useEffect(() => {
+        OpenAIService.getSelectedVoice().then(voice => setCurrentVoice(voice));
+    }, []);
+
+    // Função para selecionar voz
+    const handleVoiceSelection = () => {
+        const voices = OpenAIService.getAvailableVoices();
+        Alert.alert(
+            '🎙️ Escolher Voz',
+            'Selecione a voz do assistente:',
+            voices.map(v => ({
+                text: `${v.name} - ${v.description}${v.id === currentVoice ? ' ✓' : ''}`,
+                onPress: async () => {
+                    await OpenAIService.setVoice(v.id);
+                    setCurrentVoice(v.id);
+                }
+            })).concat([{ text: 'Cancelar', style: 'cancel' }])
+        );
+    };
+
     useEffect(() => {
         return () => {
             VoiceService.stopSpeaking();
         };
     }, []);
 
-    // Speak welcome message on mount
     useEffect(() => {
         const speakWelcome = async () => {
             if (autoSpeak && messages.length > 0) {
@@ -71,7 +95,6 @@ export default function ChatScreen({ navigation }) {
         setIsLoading(true);
 
         try {
-            // Passar histórico para manter contexto (Memory)
             const history = messages.map(m => ({ role: m.role, content: m.content }));
             const response = await OpenAIService.sendMessage(userMsg.content, history);
 
@@ -105,7 +128,6 @@ export default function ChatScreen({ navigation }) {
 
     const handleMicPress = async () => {
         if (isRecording) {
-            // Stop Recording
             setIsRecording(false);
             setIsLoading(true);
             try {
@@ -122,7 +144,6 @@ export default function ChatScreen({ navigation }) {
                 setIsLoading(false);
             }
         } else {
-            // Start Recording
             const started = await VoiceService.startRecording();
             if (started) {
                 setIsRecording(true);
@@ -135,6 +156,44 @@ export default function ChatScreen({ navigation }) {
             flatListRef.current.scrollToEnd({ animated: true });
         }
     }, [messages]);
+
+    // Compartilhar resposta da IA
+    const handleShare = (content) => {
+        Alert.alert(
+            'Compartilhar Resposta',
+            'Como deseja enviar esta informação?',
+            [
+                {
+                    text: 'Compartilhar',
+                    onPress: async () => {
+                        try {
+                            await Share.share({
+                                message: `📋 Vigilaro Care - Orientação de Segurança:\n\n${content}\n\n🛡️ Enviado pelo app Vigilaro Care`,
+                            });
+                        } catch (error) {
+                            console.log('Share error:', error);
+                        }
+                    },
+                },
+                {
+                    text: 'WhatsApp',
+                    onPress: () => {
+                        const message = encodeURIComponent(`📋 *Vigilaro Care - Orientação de Segurança:*\n\n${content}\n\n🛡️ _Enviado pelo app Vigilaro Care_`);
+                        Linking.openURL(`whatsapp://send?text=${message}`);
+                    },
+                },
+                {
+                    text: 'Email',
+                    onPress: () => {
+                        const subject = encodeURIComponent('Orientação de Segurança - Vigilaro Care');
+                        const body = encodeURIComponent(`${content}\n\n---\nEnviado pelo app Vigilaro Care`);
+                        Linking.openURL(`mailto:?subject=${subject}&body=${body}`);
+                    },
+                },
+                { text: 'Cancelar', style: 'cancel' },
+            ]
+        );
+    };
 
     const renderItem = ({ item }) => {
         const isUser = item.role === 'user';
@@ -158,6 +217,16 @@ export default function ChatScreen({ navigation }) {
                     ]}>
                         {item.content}
                     </Text>
+                    {/* Botão de compartilhar para respostas da IA */}
+                    {!isUser && item.id !== 'welcome' && (
+                        <TouchableOpacity
+                            style={styles.shareButton}
+                            onPress={() => handleShare(item.content)}
+                        >
+                            <Ionicons name="share-outline" size={16} color={Colors.primary} />
+                            <Text style={styles.shareText}>Salvar / Enviar</Text>
+                        </TouchableOpacity>
+                    )}
                 </View>
             </View>
         );
@@ -176,10 +245,14 @@ export default function ChatScreen({ navigation }) {
                     <Text style={styles.headerTitle}>Vigilaro Intelligence</Text>
                     <View style={styles.statusRow}>
                         <View style={styles.statusDot} />
-                        <Text style={styles.headerSubtitle}>Online • Voz Ativa</Text>
+                        <Text style={styles.headerSubtitle}>Online • Voz: {currentVoice.charAt(0).toUpperCase() + currentVoice.slice(1)}</Text>
                     </View>
                 </View>
-                <TouchableOpacity onPress={() => setAutoSpeak(!autoSpeak)} style={{ padding: 8 }}>
+                <TouchableOpacity
+                    onPress={() => setAutoSpeak(!autoSpeak)}
+                    onLongPress={handleVoiceSelection}
+                    style={{ padding: 8 }}
+                >
                     <Ionicons name={autoSpeak ? "volume-high" : "volume-mute"} size={24} color={Colors.primary} />
                 </TouchableOpacity>
             </View>
@@ -268,7 +341,7 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.success,
     },
     headerSubtitle: {
-        fontSize: 10,
+        fontSize: 12,
         color: Colors.textSecondary,
     },
     listContent: {
@@ -365,4 +438,21 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.textTertiary,
         elevation: 0,
     },
+    shareButton: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginTop: Spacing.sm,
+        paddingTop: Spacing.sm,
+        borderTopWidth: 1,
+        borderTopColor: Colors.surfaceVariant,
+        gap: 4,
+    },
+    shareText: {
+        fontSize: 12,
+        color: Colors.primary,
+        fontWeight: '500',
+    },
 });
+
+
+

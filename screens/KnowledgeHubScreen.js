@@ -1,92 +1,183 @@
-import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, StatusBar, Image } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Ionicons } from "@expo/vector-icons";
-import { Colors, Spacing, Typography, BorderRadius, Shadows } from "../utils/Theme";
+/**
+ * KnowledgeHubScreen.js
+ * Central de Aprendizado - Biblioteca de Guias e Manuais
+ * Vigilaro Care V5
+ */
 
-const CATEGORIAS_CONHECIMENTO = [
+import React from 'react';
+import {
+    View,
+    Text,
+    StyleSheet,
+    ScrollView,
+    TouchableOpacity,
+    StatusBar,
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../utils/Theme';
+
+const CATEGORIAS = [
     {
-        id: "prevencao",
-        titulo: "Prevenção de Incêndios",
-        descricao: "Extintores, cozinha e elétrica.",
-        icone: "flame",
-        cor: Colors.error,
-        rota: "GuiaSegurancaScreen", // Por enquanto, reaproveita a tela de guias
-        filtro: "Geral"
+        id: 'primeiros_socorros',
+        titulo: 'Primeiros Socorros',
+        descricao: 'Emergencias e procedimentos basicos',
+        icone: 'medkit',
+        cor: '#F44336',
+        bg: '#FFEBEE',
+        route: 'PrimeirosSocorros',
     },
     {
-        id: "primeiros_socorros",
-        titulo: "Primeiros Socorros",
-        descricao: "O que fazer em emergências.",
-        icone: "medkit",
-        cor: Colors.primary,
-        rota: "Emergencia",
-        filtro: null
+        id: 'prevencao_acidentes',
+        titulo: 'Prevencao de Acidentes',
+        descricao: 'Como evitar acidentes domesticos',
+        icone: 'shield-checkmark',
+        cor: '#4CAF50',
+        bg: '#E8F5E9',
+        route: 'PrevencaoAcidentes',
     },
     {
-        id: "guias_gerais",
-        titulo: "Guias de Segurança",
-        descricao: "Dicas para todos os ambientes.",
-        icone: "book",
-        cor: Colors.secondary,
-        rota: "GuiaSegurancaScreen",
-        filtro: "Todos"
+        id: 'seguranca_idade',
+        titulo: 'Seguranca por Idade',
+        descricao: 'Cuidados especificos para cada faixa etaria',
+        icone: 'people',
+        cor: '#2196F3',
+        bg: '#E3F2FD',
+        route: 'FasesVidaMenu',
     },
     {
-        id: "pets",
-        titulo: "Segurança Pet",
-        descricao: "Cuidados com animais.",
-        icone: "paw",
-        cor: "#8B5CF6",
-        rota: "GuiaSegurancaScreen", // Poderia ter um filtro específico
-        filtro: "Geral" // Ajustar conforme tags
-    }
+        id: 'seguranca_ambiente',
+        titulo: 'Seguranca por Ambiente',
+        descricao: 'Protecao em cada comodo da casa',
+        icone: 'home',
+        cor: '#FF9800',
+        bg: '#FFF3E0',
+        route: 'OndeProteger',
+    },
+    {
+        id: 'pets',
+        titulo: 'Seguranca para Pets',
+        descricao: 'Proteja seus animais de estimacao',
+        icone: 'paw',
+        cor: '#9C27B0',
+        bg: '#F3E5F5',
+        route: 'PetsMenu',
+    },
+    {
+        id: 'emergencias',
+        titulo: 'Planos de Emergencia',
+        descricao: 'Rotas de fuga e planos familiares',
+        icone: 'flame',
+        cor: '#E91E63',
+        bg: '#FCE4EC',
+        route: 'PlanoIncendio',
+    },
+    {
+        id: 'kit_emergencia',
+        titulo: 'Kit de Emergencia',
+        descricao: 'O que ter sempre preparado',
+        icone: 'briefcase',
+        cor: '#00BCD4',
+        bg: '#E0F7FA',
+        route: 'KitsHub',
+    },
+    {
+        id: 'intro_safety',
+        titulo: 'Conceitos Fundamentais',
+        descricao: 'Prevenção 3D e bases da segurança',
+        icone: 'bulb',
+        cor: '#673AB7',
+        bg: '#EDE7F6',
+        route: 'IntroSafetyMenu',
+    },
 ];
 
 export default function KnowledgeHubScreen({ navigation }) {
+    const renderCard = (categoria) => (
+        <TouchableOpacity
+            key={categoria.id}
+            style={[styles.card, { backgroundColor: categoria.bg }]}
+            onPress={() => navigation.navigate(categoria.route)}
+            activeOpacity={0.8}
+        >
+            <View style={[styles.iconContainer, { backgroundColor: categoria.cor }]}>
+                <Ionicons name={categoria.icone} size={24} color="#FFF" />
+            </View>
+            <View style={styles.textContainer}>
+                <Text style={styles.cardTitle}>{categoria.titulo}</Text>
+                <Text style={styles.cardSubtitle}>{categoria.descricao}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={categoria.cor} />
+        </TouchableOpacity>
+    );
+
     return (
         <SafeAreaView style={styles.container}>
-            <StatusBar barStyle="dark-content" backgroundColor={Colors.background} />
+            <StatusBar barStyle="light-content" />
 
             {/* Header */}
-            <View style={styles.header}>
-                <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-                    <Ionicons name="arrow-back" size={24} color={Colors.textPrimary} />
+            <LinearGradient
+                colors={['#6366F1', '#8B5CF6']}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.header}
+            >
+                <TouchableOpacity
+                    onPress={() => navigation.goBack()}
+                    style={styles.backButton}
+                >
+                    <Ionicons name="arrow-back" size={24} color="#FFF" />
                 </TouchableOpacity>
-                <Text style={styles.headerTitle}>Centro de Conhecimento</Text>
-            </View>
+                <View style={styles.headerContent}>
+                    <Text style={styles.headerTitle}>Central de Aprendizado</Text>
+                    <Text style={styles.headerSubtitle}>
+                        Conhecimento que salva vidas
+                    </Text>
+                </View>
+                <View style={styles.headerIconContainer}>
+                    <Ionicons name="library" size={28} color="#FFF" />
+                </View>
+            </LinearGradient>
 
-            <ScrollView contentContainerStyle={styles.content}>
-                <Text style={styles.subtitle}>
-                    Aprenda a prevenir acidentes e proteger sua família.
-                </Text>
+            <ScrollView
+                contentContainerStyle={styles.content}
+                showsVerticalScrollIndicator={false}
+            >
+                {/* Featured Card */}
+                <TouchableOpacity
+                    style={styles.featuredCard}
+                    onPress={() => navigation.navigate('GuiaSeguranca')}
+                    activeOpacity={0.9}
+                >
+                    <LinearGradient
+                        colors={['#11998e', '#38ef7d']}
+                        start={{ x: 0, y: 0 }}
+                        end={{ x: 1, y: 1 }}
+                        style={styles.featuredGradient}
+                    >
+                        <View style={styles.featuredContent}>
+                            <Ionicons name="book" size={32} color="#FFF" />
+                            <Text style={styles.featuredTitle}>
+                                Guia Completo de Seguranca
+                            </Text>
+                            <Text style={styles.featuredSubtitle}>
+                                Tudo sobre protecao e prevencao
+                            </Text>
+                        </View>
+                        <View style={styles.featuredIconBg}>
+                            <Ionicons name="arrow-forward" size={24} color="rgba(255,255,255,0.8)" />
+                        </View>
+                    </LinearGradient>
+                </TouchableOpacity>
 
+                {/* Categorias */}
+                <Text style={styles.sectionTitle}>Categorias</Text>
                 <View style={styles.grid}>
-                    {CATEGORIAS_CONHECIMENTO.map((item) => (
-                        <TouchableOpacity
-                            key={item.id}
-                            style={[styles.card, { borderTopColor: item.cor }]}
-                            onPress={() => navigation.navigate(item.rota)}
-                        >
-                            <View style={[styles.iconContainer, { backgroundColor: item.cor + '15' }]}>
-                                <Ionicons name={item.icone} size={32} color={item.cor} />
-                            </View>
-                            <Text style={styles.cardTitle}>{item.titulo}</Text>
-                            <Text style={styles.cardDesc}>{item.descricao}</Text>
-                        </TouchableOpacity>
-                    ))}
+                    {CATEGORIAS.map(renderCard)}
                 </View>
 
-                {/* Destaque Educativo */}
-                <View style={styles.tipCard}>
-                    <Ionicons name="bulb" size={24} color="#FBC02D" />
-                    <View style={styles.tipContent}>
-                        <Text style={styles.tipTitle}>Você sabia?</Text>
-                        <Text style={styles.tipText}>
-                            A maioria dos acidentes domésticos acontece na cozinha e no banheiro. Mantenha o piso seco!
-                        </Text>
-                    </View>
-                </View>
+                <View style={{ height: 40 }} />
             </ScrollView>
         </SafeAreaView>
     );
@@ -98,43 +189,92 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.background,
     },
     header: {
+        paddingHorizontal: Spacing.lg,
+        paddingVertical: Spacing.xl,
+        paddingTop: 10,
         flexDirection: 'row',
         alignItems: 'center',
-        padding: Spacing.md,
-        borderBottomWidth: 1,
-        borderBottomColor: Colors.surfaceVariant,
     },
     backButton: {
-        marginRight: Spacing.md,
+        width: 40,
+        height: 40,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    headerContent: {
+        flex: 1,
+        marginLeft: Spacing.sm,
     },
     headerTitle: {
+        fontSize: Typography.sizes.xl,
+        fontFamily: Typography.fontFamily.bold,
+        color: '#FFF',
+    },
+    headerSubtitle: {
+        fontSize: Typography.sizes.sm,
+        color: 'rgba(255,255,255,0.8)',
+        marginTop: 4,
+    },
+    headerIconContainer: {
+        width: 56,
+        height: 56,
+        borderRadius: 28,
+        backgroundColor: 'rgba(255,255,255,0.2)',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    content: {
+        padding: Spacing.lg,
+    },
+    featuredCard: {
+        borderRadius: BorderRadius.xl,
+        overflow: 'hidden',
+        marginBottom: Spacing.xl,
+        ...Shadows.md,
+    },
+    featuredGradient: {
+        padding: Spacing.lg,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+    },
+    featuredContent: {
+        flex: 1,
+    },
+    featuredTitle: {
+        fontSize: Typography.sizes.lg,
+        fontFamily: Typography.fontFamily.bold,
+        color: '#FFF',
+        marginTop: Spacing.sm,
+        marginBottom: 4,
+    },
+    featuredSubtitle: {
+        fontSize: Typography.sizes.sm,
+        color: 'rgba(255,255,255,0.9)',
+    },
+    featuredIconBg: {
+        width: 48,
+        height: 48,
+        borderRadius: 24,
+        backgroundColor: 'rgba(255,255,255,0.2)',
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    sectionTitle: {
         fontSize: Typography.sizes.lg,
         fontFamily: Typography.fontFamily.bold,
         color: Colors.textPrimary,
-    },
-    content: {
-        padding: Spacing.md,
-    },
-    subtitle: {
-        fontSize: Typography.sizes.md,
-        color: Colors.textSecondary,
-        marginBottom: Spacing.lg,
-        lineHeight: 22,
+        marginBottom: Spacing.md,
     },
     grid: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
         gap: 12,
-        marginBottom: Spacing.lg,
     },
     card: {
-        width: '48%',
-        backgroundColor: Colors.surface,
-        borderRadius: BorderRadius.md,
-        padding: Spacing.md,
-        borderTopWidth: 4,
+        flexDirection: 'row',
+        alignItems: 'center',
+        padding: 16,
+        borderRadius: BorderRadius.lg,
         ...Shadows.sm,
-        minHeight: 140,
     },
     iconContainer: {
         width: 48,
@@ -142,38 +282,19 @@ const styles = StyleSheet.create({
         borderRadius: 24,
         justifyContent: 'center',
         alignItems: 'center',
-        marginBottom: Spacing.sm,
+        marginRight: 16,
+    },
+    textContainer: {
+        flex: 1,
     },
     cardTitle: {
         fontSize: Typography.sizes.md,
         fontFamily: Typography.fontFamily.bold,
         color: Colors.textPrimary,
-        marginBottom: 4,
-    },
-    cardDesc: {
-        fontSize: Typography.sizes.sm,
-        color: Colors.textSecondary,
-        lineHeight: 18,
-    },
-    tipCard: {
-        flexDirection: 'row',
-        backgroundColor: '#FFF9C4', // Amarelo claro
-        padding: Spacing.md,
-        borderRadius: BorderRadius.md,
-        alignItems: 'flex-start',
-    },
-    tipContent: {
-        flex: 1,
-        marginLeft: Spacing.md,
-    },
-    tipTitle: {
-        fontSize: Typography.sizes.sm,
-        fontWeight: 'bold',
-        color: '#FBC02D', // Amarelo escuro
         marginBottom: 2,
     },
-    tipText: {
+    cardSubtitle: {
         fontSize: Typography.sizes.sm,
-        color: Colors.textPrimary,
+        color: Colors.textSecondary,
     },
 });

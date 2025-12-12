@@ -1,13 +1,8 @@
-/**
- * telefones_ciatox.js
- * Telefones dos Centros de Informação e Assistência Toxicológica
- * Por estado brasileiro
- */
+
 
 export const TELEFONES_CIATOX = {
   nacional: '0800-722-6001', // Disque Intoxicação Nacional
   
-  // Por estado (em ordem alfabética)
   AC: { nome: 'Acre', telefone: null, capital: 'Rio Branco' },
   AL: { nome: 'Alagoas', telefone: '0800-282-4469', capital: 'Maceió' },
   AM: { nome: 'Amazonas', telefone: '0800-092-6001', capital: 'Manaus' },
@@ -77,3 +72,5 @@ export const listarCiatoxDisponiveis = () => {
 };
 
 export default TELEFONES_CIATOX;
+
+

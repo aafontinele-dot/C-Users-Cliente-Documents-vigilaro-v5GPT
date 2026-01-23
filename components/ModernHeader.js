@@ -20,7 +20,6 @@ const ModernHeader = ({
 
         {showLogo ? (
           <Image
-            // eslint-disable-next-line @typescript-eslint/no-require-imports, no-undef
             source={require('../assets/logo-horizontal-new.png')}
             style={styles.logo}
             resizeMode="contain"

@@ -20,6 +20,7 @@ import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Colors, Spacing, Typography, BorderRadius, Shadows } from '../utils/Theme';
+import ProfileService from '../services/ProfileService';
 
 const PERFIL_KEY = '@perfil_principal';
 const PERFIS_KEY = '@perfis';

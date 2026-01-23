@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, Animated, Platform, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, Animated, Platform, TouchableOpacity, Vibration } from 'react-native';
 import NetInfo from '@react-native-community/netinfo';
 import { Audio } from 'expo-av';
 import { Ionicons } from '@expo/vector-icons';

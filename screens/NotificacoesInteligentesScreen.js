@@ -51,6 +51,7 @@ export default function NotificacoesInteligentesScreen({ navigation }) {
         trigger: { seconds: segundos },
       });
     } catch (error) {
+      // Ignore scheduling error
     }
   };
 

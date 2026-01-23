@@ -275,7 +275,9 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
         if (recordingRef.current) {
             try {
                 await recordingRef.current.stopAndUnloadAsync();
-            } catch (e) { }
+            } catch (e) {
+                // Ignore stop error
+            }
             recordingRef.current = null;
         }
         // Parar VoiceService (OpenAI TTS) e fallback Speech

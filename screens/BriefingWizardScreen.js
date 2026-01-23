@@ -208,8 +208,6 @@ export default function BriefingWizardScreen({ navigation, route }) {
             const newProfile = {
                 id: profileId,
                 nome: name || `Perfil ${profileId.substr(0, 4)}`,
-                id: profileId,
-                nome: name || `Perfil ${profileId.substr(0, 4)}`,
                 tipo: profileType,
                 birthDate,
                 gender,

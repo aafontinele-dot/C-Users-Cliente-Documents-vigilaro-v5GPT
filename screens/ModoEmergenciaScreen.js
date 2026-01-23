@@ -64,7 +64,7 @@ const ModoEmergenciaScreen = ({ navigation }) => {
         <View style={styles.actionsRow}>
           <TouchableOpacity
             style={styles.actionCard}
-            onPress={() => navigation.navigate('EmergenciaScreen')}
+            onPress={() => navigation.navigate('PrimeirosSocorros')}
           >
             <CustomIcon name="hospital" size={24} />
             <Text style={styles.actionTitle}>SOS Familia</Text>

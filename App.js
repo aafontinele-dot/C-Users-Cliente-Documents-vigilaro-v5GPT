@@ -46,6 +46,7 @@ import ChecklistVisitScreen from "./screens/ChecklistVisitScreen";
 
 // SCANNER & GAMIFICATION & TERMS
 import ScannerScreen from "./screens/ScannerScreen";
+import TermosCondicoesScreen from "./screens/TermosCondicoesScreen";
 import TermsModal from "./components/TermsModal";
 import AchievementToast from "./components/AchievementToast";
 import GamificationService from "./services/GamificationService";
@@ -375,6 +376,7 @@ export default function App() {
                 <Stack.Screen name="ProfileSelector" component={require('./screens/ProfileSelectorScreen').default} />
 
                 <Stack.Screen name="UpgradePremium" component={require('./screens/UpgradePremiumScreen').default} options={{ presentation: 'modal' }} />
+                <Stack.Screen name="TermosCondicoes" component={TermosCondicoesScreen} />
               </Stack.Navigator>
 
               {/* FAB Global: Assistente de Voz (aparece em todas as telas) */}

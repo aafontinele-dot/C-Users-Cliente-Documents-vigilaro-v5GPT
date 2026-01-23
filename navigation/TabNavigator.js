@@ -17,7 +17,6 @@ import MedicationsScreen from '../screens/MedicationsScreen';
 import BriefingWizardScreen from '../screens/BriefingWizardScreen';
 
 
-import EmergenciaScreen from "../screens/EmergenciaScreen";
 import EmergenciaModernoScreen from "../screens/EmergenciaModernoScreen";
 import PerfisScreen from "../screens/PerfisScreen";
 

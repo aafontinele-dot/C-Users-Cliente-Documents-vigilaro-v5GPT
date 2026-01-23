@@ -33,6 +33,12 @@ export default function PerfisConfiguracoesMenu({ navigation }) {
       color: '#4CAF50'
     },
     {
+      icon: '📜',
+      title: 'Termos de Uso',
+      route: 'TermosCondicoes',
+      color: '#FF9800'
+    },
+    {
       icon: 'ℹ️',
       title: 'Sobre o Vigilaro Care',
       route: 'Sobre',

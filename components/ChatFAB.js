@@ -78,6 +78,9 @@ export default function ChatFAB({ onPress, style }) {
                 onPress={onPress}
                 activeOpacity={0.85}
                 style={styles.touchable}
+                accessibilityLabel="Chat com Assistente IA"
+                accessibilityRole="button"
+                accessibilityHint="Toque para abrir o chat de suporte"
             >
                 <LinearGradient
                     colors={['#6366F1', '#8B5CF6']}

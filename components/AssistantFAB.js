@@ -20,6 +20,9 @@ export default function AssistantFAB({ onPress }) {
             style={[styles.container, { bottom: 100 + insets.bottom }]}
             onPress={onPress}
             activeOpacity={0.8}
+            accessibilityLabel="Assistente de Prevenção por IA"
+            accessibilityRole="button"
+            accessibilityHint="Toque para abrir a câmera e analisar riscos"
         >
             <View style={styles.content}>
                 <Ionicons name="camera" size={28} color={Colors.white} />

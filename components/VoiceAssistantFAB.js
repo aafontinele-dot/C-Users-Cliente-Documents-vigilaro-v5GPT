@@ -340,6 +340,9 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 activeOpacity={0.9}
+                accessibilityLabel={state === STATES.LISTENING ? "Parar gravação" : "Assistente de Voz"}
+                accessibilityRole="button"
+                accessibilityHint="Toque para falar com o assistente. Segure para modo contínuo."
             >
                 <LinearGradient
                     colors={state === STATES.LISTENING ? ['#DC2626', '#EF4444'] : ['#6366F1', '#8B5CF6']}

@@ -173,6 +173,9 @@ export default function EmergencyFAB({ style }) {
             <TouchableWithoutFeedback
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
+                accessibilityLabel="Botão SOS de Emergência"
+                accessibilityRole="button"
+                accessibilityHint="Toque para abrir opções de emergência. Segure para ativar o pânico."
             >
                 <Animated.View
                     style={[

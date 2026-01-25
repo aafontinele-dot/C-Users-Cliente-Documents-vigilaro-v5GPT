@@ -173,6 +173,10 @@ export default function EmergencyFAB({ style }) {
             <TouchableWithoutFeedback
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
+                accessibilityRole="button"
+                accessibilityLabel={isPanicActive ? "Desativar Modo Pânico" : "Botão SOS de Emergência"}
+                accessibilityHint={isPanicActive ? "Toque para desativar o monitoramento silencioso." : "Toque para abrir a tela SOS. Segure por 3 segundos para ativar o Modo Pânico silencioso."}
+                accessibilityState={{ checked: isPanicActive }}
             >
                 <Animated.View
                     style={[

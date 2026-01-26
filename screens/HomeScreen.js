@@ -113,6 +113,17 @@ function EmergencyCard({ navigation }) {
       onPressOut={handlePressOut}
       onPress={isPanicActive ? handleDeactivate : undefined}
       activeOpacity={0.9}
+      accessibilityRole="button"
+      accessibilityLabel={
+        isPanicActive
+          ? 'Modo Proteção Ativo. Toque para desativar.'
+          : 'Chamadas em Emergências. Segure para pânico silencioso.'
+      }
+      accessibilityHint={
+        isPanicActive
+          ? 'Toque duas vezes para desativar o modo de pânico.'
+          : 'Toque duas vezes para ver números de emergência. Toque e segure por 3 segundos para ativar pânico silencioso.'
+      }
     >
       <View style={styles.emergencyIconContainer}>
         <MaterialCommunityIcons
@@ -383,6 +394,9 @@ export default function HomeScreen({ navigation }) {
         <TouchableOpacity
           style={styles.smartSelector}
           onPress={() => navigation.navigate('QuemProteger')}
+          accessibilityRole="button"
+          accessibilityLabel={`Perfil selecionado: ${currentProfile ? currentProfile.nome : "Minha Família"}. Toque para alterar.`}
+          accessibilityHint="Abre a lista de perfis para seleção"
         >
           <View style={[styles.smartAvatar, { backgroundColor: currentProfile ? (currentProfile.tipo === 'pet' ? Colors.secondary : Colors.primary) : Colors.primary }]}>
             <Ionicons
@@ -436,6 +450,8 @@ export default function HomeScreen({ navigation }) {
                     style={[styles.smartAlertCard, { backgroundColor: bgColor, borderLeftColor: alertColor }]}
                     onPress={() => navigation.navigate('ProfileRiskSummary')}
                     activeOpacity={0.8}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Alerta ${alert.nivel}: ${alert.titulo}. ${alert.descricao}`}
                   >
                     <View style={[styles.smartAlertIconBox, { backgroundColor: alertColor + '20' }]}>
                       <Ionicons name={alert.icon || 'alert-circle-outline'} size={20} color={alertColor} />
@@ -463,6 +479,8 @@ export default function HomeScreen({ navigation }) {
           style={[styles.card, { marginTop: 16 }]}
           onPress={() => navigation.navigate('ProfileRiskSummary')}
           activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel={`Nível de Preparo: ${getScoreStatus(pontuacao).text}, Pontuação ${pontuacao}. Toque para detalhes.`}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
             <View style={styles.scoreCircle}>
@@ -493,6 +511,8 @@ export default function HomeScreen({ navigation }) {
                 style={styles.miniHubCard}
                 onPress={() => navigation.navigate('QuemProteger')}
                 activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel={`Quem Proteger: ${scoreBreakdown.familia || 0}% completo`}
               >
                 <LinearGradient
                   colors={['#667eea', '#764ba2']}
@@ -514,6 +534,8 @@ export default function HomeScreen({ navigation }) {
                 style={styles.miniHubCard}
                 onPress={() => navigation.navigate('OndeProteger')}
                 activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel={`Onde Proteger: ${scoreBreakdown.estrutura || 0}% completo`}
               >
                 <LinearGradient
                   colors={['#11998e', '#38ef7d']}
@@ -535,6 +557,8 @@ export default function HomeScreen({ navigation }) {
                 style={styles.miniHubCard}
                 onPress={() => navigation.navigate('RiscosMenu')}
                 activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel={`O Que Prevenir: ${scoreBreakdown.riscos || 0}% completo`}
               >
                 <LinearGradient
                   colors={['#F2994A', '#F2C94C']}
@@ -556,6 +580,8 @@ export default function HomeScreen({ navigation }) {
                 style={styles.miniHubCard}
                 onPress={() => navigation.navigate('KitsHub')}
                 activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel={`Como Preparar: ${scoreBreakdown.inventario || 0}% completo`}
               >
                 <LinearGradient
                   colors={['#56ab2f', '#a8e063']}
@@ -589,6 +615,8 @@ export default function HomeScreen({ navigation }) {
             <TouchableOpacity
               style={[styles.quickCard, { backgroundColor: '#FFEBEE' }]}
               onPress={() => navigation.navigate('UrgentContacts')}
+              accessibilityRole="button"
+              accessibilityLabel="SOS Família. Contatos de emergência."
             >
               <View style={[styles.iconCircle, { backgroundColor: '#FFCDD2' }]}>
                 <Ionicons name="people" size={28} color="#D32F2F" />
@@ -599,6 +627,8 @@ export default function HomeScreen({ navigation }) {
             <TouchableOpacity
               style={[styles.quickCard, { backgroundColor: '#FFEBEE' }]}
               onPress={() => navigation.navigate('EmergenciaPet')}
+              accessibilityRole="button"
+              accessibilityLabel="SOS Pet. Emergência veterinária."
             >
               <View style={[styles.iconCircle, { backgroundColor: '#FFCDD2' }]}>
                 <Ionicons name="paw" size={28} color="#D32F2F" />
@@ -617,6 +647,8 @@ export default function HomeScreen({ navigation }) {
             style={styles.firstAidCard}
             onPress={() => navigation.navigate('PrimeirosSocorrosEmergencia')}
             activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel="Primeiros Socorros. Aja enquanto espera o socorro."
           >
             <LinearGradient
               colors={['#C62828', '#E53935']}
@@ -639,6 +671,8 @@ export default function HomeScreen({ navigation }) {
             <TouchableOpacity
               style={[styles.quickCard, { backgroundColor: '#EDE7F6' }]}
               onPress={() => navigation.navigate('CentralSeguranca')}
+              accessibilityRole="button"
+              accessibilityLabel="Central de Segurança."
             >
               <View style={[styles.iconCircle, { backgroundColor: '#D1C4E9' }]}>
                 <Ionicons name="shield-checkmark" size={28} color="#5E35B1" />
@@ -649,6 +683,8 @@ export default function HomeScreen({ navigation }) {
             <TouchableOpacity
               style={[styles.quickCard, { backgroundColor: '#E8F5E9' }]}
               onPress={() => navigation.navigate('MapeamentoRiscos')}
+              accessibilityRole="button"
+              accessibilityLabel="Inspeção Completa. Mapeamento de riscos."
             >
               <View style={[styles.iconCircle, { backgroundColor: '#C8E6C9' }]}>
                 <Ionicons name="search" size={28} color="#2E7D32" />
@@ -662,6 +698,8 @@ export default function HomeScreen({ navigation }) {
         <TouchableOpacity
           style={styles.menuButton}
           onPress={() => navigation.navigate('HomeCompleta')}
+          accessibilityRole="button"
+          accessibilityLabel="Menu Central de Prevenção. Ver todas as opções."
         >
           <Ionicons name="grid-outline" size={24} color={Colors.primary} style={{ marginRight: 12 }} />
           <Text style={styles.menuText}>Central de Prevenção</Text>

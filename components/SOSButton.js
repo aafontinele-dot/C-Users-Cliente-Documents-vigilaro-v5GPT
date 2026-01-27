@@ -77,6 +77,9 @@ export default function SOSButton({ onTrigger }) {
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 style={styles.touchable}
+                accessibilityLabel="Botão SOS"
+                accessibilityHint="Mantenha pressionado por 3 segundos para ativar o pedido de socorro"
+                accessibilityRole="button"
             >
                 <Animated.View style={[styles.button, { transform: [{ scale }] }]}>
                     {/* Progress Ring */}

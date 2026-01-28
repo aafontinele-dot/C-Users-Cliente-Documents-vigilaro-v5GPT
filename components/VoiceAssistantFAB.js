@@ -340,6 +340,10 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 activeOpacity={0.9}
+                accessibilityLabel={state === STATES.LISTENING ? "Parar gravação" : "Assistente de Voz"}
+                accessibilityRole="button"
+                accessibilityHint="Toque para falar ou segure para o modo de conversa em tempo real"
+                accessibilityState={{ busy: state === STATES.PROCESSING }}
             >
                 <LinearGradient
                     colors={state === STATES.LISTENING ? ['#DC2626', '#EF4444'] : ['#6366F1', '#8B5CF6']}
@@ -373,7 +377,12 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                                 <Ionicons name="sparkles" size={20} color="#FFF" />
                             </View>
                             <Text style={styles.headerTitle}>Vigilaro</Text>
-                            <TouchableOpacity onPress={cancel} style={styles.closeButton}>
+                            <TouchableOpacity
+                                onPress={cancel}
+                                style={styles.closeButton}
+                                accessibilityLabel="Fechar assistente"
+                                accessibilityRole="button"
+                            >
                                 <Ionicons name="close" size={24} color="#6B7280" />
                             </TouchableOpacity>
                         </View>

@@ -293,7 +293,7 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                         <Animated.View style={[styles.micCircle, { transform: [{ scale: pulseAnim }] }]}>
                             <Ionicons name="mic" size={48} color="#FFF" />
                         </Animated.View>
-                        <Text style={styles.statusText}>Ouvindo...</Text>
+                        <Text style={styles.statusText} accessibilityLiveRegion="polite">Ouvindo...</Text>
                         <Text style={styles.hintText}>Toque para enviar</Text>
                     </View>
                 );
@@ -302,7 +302,7 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                 return (
                     <View style={styles.modalContent}>
                         <ActivityIndicator size="large" color="#6366F1" />
-                        <Text style={styles.statusText}>Processando...</Text>
+                        <Text style={styles.statusText} accessibilityLiveRegion="polite">Processando...</Text>
                         {transcript && transcript !== 'Transcrevendo...' && (
                             <Text style={styles.transcriptText}>"{transcript}"</Text>
                         )}
@@ -316,7 +316,12 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                             <Ionicons name="volume-high" size={48} color="#FFF" />
                         </View>
                         <Text style={styles.responseText} numberOfLines={5}>{response}</Text>
-                        <TouchableOpacity style={styles.stopButton} onPress={cancel}>
+                        <TouchableOpacity
+                            style={styles.stopButton}
+                            onPress={cancel}
+                            accessibilityLabel="Parar resposta"
+                            accessibilityRole="button"
+                        >
                             <Text style={styles.stopButtonText}>Parar</Text>
                         </TouchableOpacity>
                     </View>
@@ -340,6 +345,9 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 activeOpacity={0.9}
+                accessibilityLabel="Assistente de Voz"
+                accessibilityRole="button"
+                accessibilityHint="Toque para falar, ou mantenha pressionado para modo conversa contínua"
             >
                 <LinearGradient
                     colors={state === STATES.LISTENING ? ['#DC2626', '#EF4444'] : ['#6366F1', '#8B5CF6']}
@@ -373,7 +381,12 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                                 <Ionicons name="sparkles" size={20} color="#FFF" />
                             </View>
                             <Text style={styles.headerTitle}>Vigilaro</Text>
-                            <TouchableOpacity onPress={cancel} style={styles.closeButton}>
+                            <TouchableOpacity
+                                onPress={cancel}
+                                style={styles.closeButton}
+                                accessibilityLabel="Fechar assistente"
+                                accessibilityRole="button"
+                            >
                                 <Ionicons name="close" size={24} color="#6B7280" />
                             </TouchableOpacity>
                         </View>

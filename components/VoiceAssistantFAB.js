@@ -316,7 +316,12 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                             <Ionicons name="volume-high" size={48} color="#FFF" />
                         </View>
                         <Text style={styles.responseText} numberOfLines={5}>{response}</Text>
-                        <TouchableOpacity style={styles.stopButton} onPress={cancel}>
+                        <TouchableOpacity
+                            style={styles.stopButton}
+                            onPress={cancel}
+                            accessibilityLabel="Parar resposta"
+                            accessibilityRole="button"
+                        >
                             <Text style={styles.stopButtonText}>Parar</Text>
                         </TouchableOpacity>
                     </View>
@@ -340,6 +345,10 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 activeOpacity={0.9}
+                accessibilityLabel="Assistente de Voz"
+                accessibilityRole="button"
+                accessibilityHint="Toque para falar ou mantenha pressionado para modo conversa em tempo real"
+                accessibilityState={{ selected: state === STATES.LISTENING }}
             >
                 <LinearGradient
                     colors={state === STATES.LISTENING ? ['#DC2626', '#EF4444'] : ['#6366F1', '#8B5CF6']}
@@ -373,7 +382,12 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                                 <Ionicons name="sparkles" size={20} color="#FFF" />
                             </View>
                             <Text style={styles.headerTitle}>Vigilaro</Text>
-                            <TouchableOpacity onPress={cancel} style={styles.closeButton}>
+                            <TouchableOpacity
+                                onPress={cancel}
+                                style={styles.closeButton}
+                                accessibilityLabel="Fechar assistente"
+                                accessibilityRole="button"
+                            >
                                 <Ionicons name="close" size={24} color="#6B7280" />
                             </TouchableOpacity>
                         </View>
@@ -409,6 +423,8 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                                 setShowLimitModal(false);
                                 // Navegar para upgrade (precisa do navigation prop)
                             }}
+                            accessibilityLabel="Assinar plano Premium"
+                            accessibilityRole="button"
                         >
                             <LinearGradient
                                 colors={['#6366F1', '#8B5CF6']}
@@ -421,6 +437,8 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                         <TouchableOpacity
                             style={styles.laterButton}
                             onPress={() => setShowLimitModal(false)}
+                            accessibilityLabel="Agora não"
+                            accessibilityRole="button"
                         >
                             <Text style={styles.laterText}>Depois</Text>
                         </TouchableOpacity>

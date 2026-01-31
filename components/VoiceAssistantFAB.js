@@ -289,7 +289,7 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
         switch (state) {
             case STATES.LISTENING:
                 return (
-                    <View style={styles.modalContent}>
+                    <View style={styles.modalContent} accessible={true} accessibilityLabel="Ouvindo. Toque para enviar.">
                         <Animated.View style={[styles.micCircle, { transform: [{ scale: pulseAnim }] }]}>
                             <Ionicons name="mic" size={48} color="#FFF" />
                         </Animated.View>
@@ -300,11 +300,11 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
 
             case STATES.PROCESSING:
                 return (
-                    <View style={styles.modalContent}>
+                    <View style={styles.modalContent} accessible={true} accessibilityLabel="Processando sua fala">
                         <ActivityIndicator size="large" color="#6366F1" />
                         <Text style={styles.statusText}>Processando...</Text>
                         {transcript && transcript !== 'Transcrevendo...' && (
-                            <Text style={styles.transcriptText}>"{transcript}"</Text>
+                            <Text style={styles.transcriptText} accessibilityLiveRegion="polite">"{transcript}"</Text>
                         )}
                     </View>
                 );
@@ -312,11 +312,18 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
             case STATES.SPEAKING:
                 return (
                     <View style={styles.modalContent}>
-                        <View style={styles.speakingCircle}>
+                        <View style={styles.speakingCircle} accessible={true} accessibilityLabel="Falando">
                             <Ionicons name="volume-high" size={48} color="#FFF" />
                         </View>
-                        <Text style={styles.responseText} numberOfLines={5}>{response}</Text>
-                        <TouchableOpacity style={styles.stopButton} onPress={cancel}>
+                        <Text style={styles.responseText} numberOfLines={5} accessibilityLiveRegion="polite">
+                            {response}
+                        </Text>
+                        <TouchableOpacity
+                            style={styles.stopButton}
+                            onPress={cancel}
+                            accessibilityRole="button"
+                            accessibilityLabel="Parar leitura"
+                        >
                             <Text style={styles.stopButtonText}>Parar</Text>
                         </TouchableOpacity>
                     </View>
@@ -340,6 +347,22 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 activeOpacity={0.9}
+                accessible={true}
+                accessibilityRole="button"
+                accessibilityLabel={
+                    state === STATES.LISTENING ? "Parar de ouvir" :
+                    state === STATES.SPEAKING ? "Parar de falar" :
+                    "Assistente de Voz"
+                }
+                accessibilityHint={
+                    userIsPremium
+                    ? "Toque duas vezes para falar, ou pressione e segure para o modo de conversa em tempo real."
+                    : "Toque duas vezes para falar com o assistente."
+                }
+                accessibilityState={{
+                    busy: state === STATES.PROCESSING,
+                    expanded: showModal
+                }}
             >
                 <LinearGradient
                     colors={state === STATES.LISTENING ? ['#DC2626', '#EF4444'] : ['#6366F1', '#8B5CF6']}
@@ -361,19 +384,27 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                 transparent
                 animationType="fade"
                 onRequestClose={cancel}
+                accessibilityViewIsModal={true}
             >
                 <TouchableOpacity
                     style={styles.modalOverlay}
                     activeOpacity={1}
                     onPress={state === STATES.LISTENING ? stopListening : cancel}
+                    accessibilityLabel="Fechar modal"
+                    accessibilityRole="button"
                 >
-                    <View style={styles.modalCard}>
+                    <View style={styles.modalCard} accessible={true}>
                         <View style={styles.modalHeader}>
-                            <View style={styles.headerIcon}>
+                            <View style={styles.headerIcon} accessible={true} accessibilityLabel="Ícone Vigilaro">
                                 <Ionicons name="sparkles" size={20} color="#FFF" />
                             </View>
-                            <Text style={styles.headerTitle}>Vigilaro</Text>
-                            <TouchableOpacity onPress={cancel} style={styles.closeButton}>
+                            <Text style={styles.headerTitle} accessibilityRole="header">Vigilaro</Text>
+                            <TouchableOpacity
+                                onPress={cancel}
+                                style={styles.closeButton}
+                                accessibilityLabel="Fechar assistente"
+                                accessibilityRole="button"
+                            >
                                 <Ionicons name="close" size={24} color="#6B7280" />
                             </TouchableOpacity>
                         </View>

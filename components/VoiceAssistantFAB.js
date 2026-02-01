@@ -23,8 +23,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Audio } from 'expo-av';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Shadows, Colors } from '../utils/Theme';
+import { Shadows } from '../utils/Theme';
 import OpenAIService from '../services/OpenAIService';
 import VoiceService from '../services/VoiceService';
 import RealtimeVoiceModal from './RealtimeVoiceModal';
@@ -66,7 +65,7 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
         try {
             const premium = await SubscriptionService.isPremium();
             setUserIsPremium(premium || isPremium);
-        } catch (e) {
+        } catch {
             setUserIsPremium(isPremium);
         }
     };
@@ -275,7 +274,7 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
         if (recordingRef.current) {
             try {
                 await recordingRef.current.stopAndUnloadAsync();
-            } catch (e) { }
+            } catch { /* ignore */ }
             recordingRef.current = null;
         }
         // Parar VoiceService (OpenAI TTS) e fallback Speech
@@ -316,7 +315,12 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                             <Ionicons name="volume-high" size={48} color="#FFF" />
                         </View>
                         <Text style={styles.responseText} numberOfLines={5}>{response}</Text>
-                        <TouchableOpacity style={styles.stopButton} onPress={cancel}>
+                        <TouchableOpacity
+                            style={styles.stopButton}
+                            onPress={cancel}
+                            accessibilityLabel="Parar fala"
+                            accessibilityRole="button"
+                        >
                             <Text style={styles.stopButtonText}>Parar</Text>
                         </TouchableOpacity>
                     </View>
@@ -340,6 +344,9 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 activeOpacity={0.9}
+                accessibilityLabel={state === STATES.LISTENING ? "Parar gravação" : "Assistente de Voz"}
+                accessibilityHint="Toque para falar, segure por 2 segundos para modo tempo real"
+                accessibilityRole="button"
             >
                 <LinearGradient
                     colors={state === STATES.LISTENING ? ['#DC2626', '#EF4444'] : ['#6366F1', '#8B5CF6']}
@@ -373,7 +380,12 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                                 <Ionicons name="sparkles" size={20} color="#FFF" />
                             </View>
                             <Text style={styles.headerTitle}>Vigilaro</Text>
-                            <TouchableOpacity onPress={cancel} style={styles.closeButton}>
+                            <TouchableOpacity
+                                onPress={cancel}
+                                style={styles.closeButton}
+                                accessibilityLabel="Fechar assistente"
+                                accessibilityRole="button"
+                            >
                                 <Ionicons name="close" size={24} color="#6B7280" />
                             </TouchableOpacity>
                         </View>

@@ -23,8 +23,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Audio } from 'expo-av';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Shadows, Colors } from '../utils/Theme';
+import { Shadows } from '../utils/Theme';
 import OpenAIService from '../services/OpenAIService';
 import VoiceService from '../services/VoiceService';
 import RealtimeVoiceModal from './RealtimeVoiceModal';
@@ -66,7 +65,7 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
         try {
             const premium = await SubscriptionService.isPremium();
             setUserIsPremium(premium || isPremium);
-        } catch (e) {
+        } catch {
             setUserIsPremium(isPremium);
         }
     };
@@ -275,7 +274,9 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
         if (recordingRef.current) {
             try {
                 await recordingRef.current.stopAndUnloadAsync();
-            } catch (e) { }
+            } catch {
+                // ignore
+            }
             recordingRef.current = null;
         }
         // Parar VoiceService (OpenAI TTS) e fallback Speech
@@ -327,6 +328,26 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
         }
     };
 
+    const getAccessibilityLabel = () => {
+        switch (state) {
+            case STATES.LISTENING:
+                return "Parar gravação";
+            case STATES.SPEAKING:
+                return "Parar resposta de áudio";
+            case STATES.PROCESSING:
+                return "Processando, aguarde";
+            default:
+                return "Assistente de Voz Vigilaro";
+        }
+    };
+
+    const getAccessibilityHint = () => {
+        if (state !== STATES.IDLE) return "Toque duas vezes para cancelar ou parar.";
+        return userIsPremium
+            ? "Toque duas vezes para perguntar, ou mantenha pressionado para modo conversa contínua."
+            : "Toque duas vezes para fazer uma pergunta.";
+    };
+
     return (
         <>
             {/* FAB de Voz */}
@@ -340,6 +361,9 @@ export default function VoiceAssistantFAB({ style, isPremium = false }) {
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 activeOpacity={0.9}
+                accessibilityRole="button"
+                accessibilityLabel={getAccessibilityLabel()}
+                accessibilityHint={getAccessibilityHint()}
             >
                 <LinearGradient
                     colors={state === STATES.LISTENING ? ['#DC2626', '#EF4444'] : ['#6366F1', '#8B5CF6']}

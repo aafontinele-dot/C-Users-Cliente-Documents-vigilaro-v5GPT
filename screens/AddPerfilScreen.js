@@ -12,6 +12,7 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
+  ActivityIndicator,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
@@ -39,6 +40,7 @@ export default function AddPerfilScreen({ navigation, route }) {
   const [condicoesMedicas, setCondicoesMedicas] = useState(perfilEditar?.condicoesMedicas || "");
   const [tipoSanguineo, setTipoSanguineo] = useState(perfilEditar?.tipoSanguineo || "");
   const [contatoEmergencia, setContatoEmergencia] = useState(perfilEditar?.contatoEmergencia || "");
+  const [isLoading, setIsLoading] = useState(false);
 
   const salvarPerfil = async () => {
     if (!nome.trim()) {
@@ -50,6 +52,8 @@ export default function AddPerfilScreen({ navigation, route }) {
       Alert.alert("Atenção", "Selecione a faixa etária.");
       return;
     }
+
+    setIsLoading(true);
 
     try {
       const perfilAtualizado = {
@@ -83,6 +87,8 @@ export default function AddPerfilScreen({ navigation, route }) {
     } catch (error) {
       console.log("Erro ao salvar:", error);
       Alert.alert("Erro", "Nao foi possivel salvar o perfil.");
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -98,6 +104,8 @@ export default function AddPerfilScreen({ navigation, route }) {
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => navigation.goBack()}
+          accessibilityLabel="Voltar"
+          accessibilityRole="button"
         >
           <Ionicons name="arrow-back" size={24} color="#FFF" />
         </TouchableOpacity>
@@ -134,6 +142,8 @@ export default function AddPerfilScreen({ navigation, route }) {
               placeholderTextColor={Colors.textTertiary}
               value={nome}
               onChangeText={setNome}
+              accessibilityLabel="Nome Completo"
+              returnKeyType="next"
             />
           </View>
 
@@ -150,6 +160,9 @@ export default function AddPerfilScreen({ navigation, route }) {
                 ]}
                 onPress={() => setFaixaEtaria(item)}
                 activeOpacity={0.7}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: faixaEtaria?.id === item.id }}
+                accessibilityLabel={item.label}
               >
                 <Ionicons
                   name={item.icon}
@@ -174,6 +187,10 @@ export default function AddPerfilScreen({ navigation, route }) {
             style={[styles.toggleCard, mobilidadeReduzida && styles.toggleCardActive]}
             onPress={() => setMobilidadeReduzida(!mobilidadeReduzida)}
             activeOpacity={0.7}
+            accessibilityRole="switch"
+            accessibilityState={{ checked: mobilidadeReduzida }}
+            accessibilityLabel="Mobilidade Reduzida"
+            accessibilityHint="Toque duas vezes para alternar"
           >
             <View style={styles.toggleInfo}>
               <View style={[styles.iconBox, { backgroundColor: mobilidadeReduzida ? Colors.primary + '20' : Colors.surfaceVariant }]}>
@@ -209,6 +226,8 @@ export default function AddPerfilScreen({ navigation, route }) {
               placeholderTextColor={Colors.textTertiary}
               value={tipoSanguineo}
               onChangeText={setTipoSanguineo}
+              accessibilityLabel="Tipo Sanguíneo"
+              returnKeyType="next"
             />
           </View>
 
@@ -222,6 +241,7 @@ export default function AddPerfilScreen({ navigation, route }) {
               onChangeText={setCondicoesMedicas}
               multiline
               numberOfLines={3}
+              accessibilityLabel="Condições Médicas"
             />
           </View>
 
@@ -234,16 +254,24 @@ export default function AddPerfilScreen({ navigation, route }) {
               placeholderTextColor={Colors.textTertiary}
               value={contatoEmergencia}
               onChangeText={setContatoEmergencia}
+              accessibilityLabel="Contato de Emergência"
+              returnKeyType="done"
             />
           </View>
 
-          <TouchableOpacity onPress={salvarPerfil} activeOpacity={0.8}>
+          <TouchableOpacity onPress={salvarPerfil} activeOpacity={0.8} disabled={isLoading}>
             <LinearGradient
               colors={[Colors.primary, Colors.primary]}
               style={styles.saveButton}
             >
-              <Text style={styles.saveButtonText}>{isEditing ? "Salvar Alterações" : "Criar Perfil"}</Text>
-              <Ionicons name="checkmark-circle-outline" size={24} color="#FFF" />
+              {isLoading ? (
+                <ActivityIndicator size="small" color="#FFF" />
+              ) : (
+                <>
+                  <Text style={styles.saveButtonText}>{isEditing ? "Salvar Alterações" : "Criar Perfil"}</Text>
+                  <Ionicons name="checkmark-circle-outline" size={24} color="#FFF" />
+                </>
+              )}
             </LinearGradient>
           </TouchableOpacity>
 
@@ -453,5 +481,3 @@ const styles = StyleSheet.create({
     fontFamily: Typography.fontFamily.bold,
   },
 });
-
-

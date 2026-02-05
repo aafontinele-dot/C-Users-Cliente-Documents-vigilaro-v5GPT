@@ -20,7 +20,6 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Shadows } from '../utils/Theme';
 import PanicButtonService from '../services/PanicButtonService';
 
@@ -173,6 +172,18 @@ export default function EmergencyFAB({ style }) {
             <TouchableWithoutFeedback
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
+                accessibilityRole="button"
+                accessibilityLabel="Botão SOS"
+                accessibilityHint="Toque para abrir a tela de emergência. Toque duas vezes e segure para ativar o modo pânico silencioso."
+                accessibilityState={{ busy: isPressing }}
+                accessibilityActions={[
+                    { name: 'activatePanic', label: 'Ativar Modo Pânico' }
+                ]}
+                onAccessibilityAction={(event) => {
+                    if (event.nativeEvent.actionName === 'activatePanic') {
+                        activatePanic();
+                    }
+                }}
             >
                 <Animated.View
                     style={[

@@ -59,12 +59,19 @@ export default function TermsModal({ onAccept }) {
             transparent={true}
             visible={visible}
             onRequestClose={() => { }} // Impede fechar com botão voltar
+            accessibilityViewIsModal={true}
         >
             <View style={styles.overlay}>
                 <View style={styles.modalContainer}>
                     <View style={styles.header}>
-                        <Ionicons name="shield-checkmark" size={32} color={Colors.primary} />
-                        <Text style={styles.title}>Termos de Uso e Segurança</Text>
+                        <Ionicons
+                            name="shield-checkmark"
+                            size={32}
+                            color={Colors.primary}
+                            importantForAccessibility="no-hide-descendants"
+                            accessibilityElementsHidden={true}
+                        />
+                        <Text style={styles.title} accessibilityRole="header">Termos de Uso e Segurança</Text>
                         <Text style={styles.subtitle}>Leia atentamente para continuar</Text>
                     </View>
 
@@ -74,17 +81,17 @@ export default function TermsModal({ onAccept }) {
                         scrollEventThrottle={400}
                         showsVerticalScrollIndicator={true}
                     >
-                        <Text style={styles.sectionTitle}>1. Natureza Informativa</Text>
+                        <Text style={styles.sectionTitle} accessibilityRole="header">1. Natureza Informativa</Text>
                         <Text style={styles.text}>
                             O aplicativo Vigilaro Care é uma ferramenta de auxílio e prevenção. Todo o conteúdo, incluindo checklists, guias de primeiros socorros e análises de IA, tem caráter EXCLUSIVAMENTE INFORMATIVO e EDUCACIONAL.
                         </Text>
 
-                        <Text style={styles.sectionTitle}>2. Não Substitui Profissionais</Text>
+                        <Text style={styles.sectionTitle} accessibilityRole="header">2. Não Substitui Profissionais</Text>
                         <Text style={styles.text}>
                             As informações aqui contidas NÃO substituem, em hipótese alguma, o diagnóstico, aconselhamento ou tratamento por profissionais de saúde (médicos, enfermeiros, socorristas) ou especialistas em segurança.
                         </Text>
 
-                        <Text style={styles.sectionTitle}>3. Em Caso de Emergência</Text>
+                        <Text style={styles.sectionTitle} accessibilityRole="header">3. Em Caso de Emergência</Text>
                         <Text style={styles.text}>
                             Se você ou alguém estiver em situação de risco imediato, ferido gravemente ou passando mal, NÃO USE O APP. Ligue imediatamente para os serviços de emergência locais:
                             {'\n\n'}
@@ -95,12 +102,12 @@ export default function TermsModal({ onAccept }) {
                             👮 Polícia: 190
                         </Text>
 
-                        <Text style={styles.sectionTitle}>4. Limitação de Responsabilidade</Text>
+                        <Text style={styles.sectionTitle} accessibilityRole="header">4. Limitação de Responsabilidade</Text>
                         <Text style={styles.text}>
                             Os desenvolvedores do Vigilaro Care não se responsabilizam por quaisquer danos, lesões ou perdas resultantes do uso das informações fornecidas pelo aplicativo. A segurança final do ambiente e das pessoas é de responsabilidade do usuário.
                         </Text>
 
-                        <Text style={styles.sectionTitle}>5. Inteligência Artificial</Text>
+                        <Text style={styles.sectionTitle} accessibilityRole="header">5. Inteligência Artificial</Text>
                         <Text style={styles.text}>
                             O recurso de "Scanner IA" utiliza inteligência artificial para identificar possíveis riscos. Esta tecnologia pode falhar ou cometer erros. Sempre verifique visualmente o ambiente e use seu próprio julgamento.
                         </Text>
@@ -113,6 +120,10 @@ export default function TermsModal({ onAccept }) {
                             style={[styles.button, !canAccept && styles.buttonDisabled]}
                             onPress={handleAccept}
                             disabled={!canAccept}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !canAccept }}
+                            accessibilityLabel={canAccept ? "Li e Concordo" : "Role até o fim para aceitar"}
+                            accessibilityHint="Aceita os termos de uso e fecha esta janela"
                         >
                             <Text style={styles.buttonText}>
                                 {canAccept ? "Li e Concordo" : "Role até o fim para aceitar"}

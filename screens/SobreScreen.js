@@ -51,7 +51,7 @@ export default function SobreScreen({ navigation }) {
         {/* Links Section */}
         <Text style={styles.sectionTitle}>Informações Legais</Text>
         <View style={styles.menuGroup}>
-          <TouchableOpacity style={styles.menuItem} onPress={() => handleLink('https://vigilaro.com/termos')}>
+          <TouchableOpacity style={styles.menuItem} onPress={() => navigation.navigate('TermosCondicoes')}>
             <Text style={styles.menuText}>Termos de Uso</Text>
             <Ionicons name="chevron-forward" size={20} color={Colors.textTertiary} />
           </TouchableOpacity>

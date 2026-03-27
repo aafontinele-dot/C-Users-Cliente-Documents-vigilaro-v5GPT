@@ -309,10 +309,10 @@ Você já tem portões de segurança instalados? Posso ajudar com um checklist e
             // Remove links markdown [texto](url)
             .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
             // Remove listas markdown
-            .replace(/^[\-\*]\s*/gm, '')
+            .replace(/^[-*]\s*/gm, '')
             .replace(/^\d+\.\s*/gm, '')
             // Remove emojis mais comuns (mantém alguns)
-            .replace(/[✅❌⚠️💡📝🔒🛡️ℹ️💥🌟✨👍👎]/g, '')
+            .replace(/✅|❌|⚠️|💡|📝|🔒|🛡️|ℹ️|💥|🌟|✨|👍|👎/g, '')
             // Remove múltiplos espaços
             .replace(/\s+/g, ' ')
             // Remove espaços no início e fim

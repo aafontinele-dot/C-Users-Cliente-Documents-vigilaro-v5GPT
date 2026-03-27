@@ -130,7 +130,9 @@ class SubscriptionService {
                     return data.info;
                 }
             }
-        } catch (e) { }
+        } catch (e) {
+            // Ignore cache read errors
+        }
         return null;
     }
 

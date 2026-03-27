@@ -30,6 +30,7 @@ import { calculateScore, getScoreStatus } from '../utils/scoring';
 import { ChecklistService } from '../services/ChecklistService';
 import PanicButtonService from '../services/PanicButtonService';
 import { useProfiles } from '../contexts/ProfileContext';
+import ProfileService from '../services/ProfileService';
 
 const { width } = Dimensions.get('window');
 
@@ -152,7 +153,7 @@ export default function HomeScreen({ navigation }) {
 
   const [profiles, setProfiles] = useState([]);
   // Usar o contexto global para o perfil ativo (reatividade automática)
-  const { primaryProfile, profiles: contextProfiles } = useProfiles();
+  const { primaryProfile, profiles: contextProfiles, setPrimaryProfile } = useProfiles();
   const currentProfile = primaryProfile; // Alias para compatibilidade
   const [homeMapping, setHomeMapping] = useState([]);
   const [showProfileSelector, setShowProfileSelector] = useState(false);
@@ -319,7 +320,7 @@ export default function HomeScreen({ navigation }) {
   };
 
   const selectProfile = (profile) => {
-    setCurrentProfile(profile);
+    setPrimaryProfile(profile);
     setShowProfileSelector(false);
 
   };
@@ -614,7 +615,7 @@ export default function HomeScreen({ navigation }) {
 
           {/* Primeiros Socorros - Full Width - EMERGÊNCIA */}
           <TouchableOpacity
-            style={styles.firstAidCard}
+            style={styles.firstAidCardStyle}
             onPress={() => navigation.navigate('PrimeirosSocorrosEmergencia')}
             activeOpacity={0.8}
           >
@@ -1177,47 +1178,6 @@ const styles = StyleSheet.create({
     color: 'rgba(255,255,255,0.9)',
     marginTop: 2,
   },
-  firstAidCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#00897B',
-    marginHorizontal: 20,
-    marginBottom: 24,
-    padding: 16,
-    borderRadius: 20,
-    ...Shadows.md,
-    elevation: 6,
-  },
-  firstAidIconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 16,
-  },
-  firstAidTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#FFF',
-  },
-  firstAidSubtitle: {
-    fontSize: 13,
-    color: 'rgba(255,255,255,0.9)',
-    marginTop: 2,
-  },
-  firstAidBadge: {
-    backgroundColor: 'rgba(255,255,255,0.25)',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
-  firstAidBadgeText: {
-    color: '#FFF',
-    fontWeight: 'bold',
-    fontSize: 14,
-  },
   menuButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1308,7 +1268,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     opacity: 0.9,
   },
-  firstAidCard: {
+  firstAidCardStyle: {
     marginTop: 12,
     marginBottom: 12,
     borderRadius: 16,

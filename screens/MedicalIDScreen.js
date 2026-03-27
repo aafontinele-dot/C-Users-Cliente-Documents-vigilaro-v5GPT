@@ -48,7 +48,7 @@ export default function MedicalIDScreen({ navigation }) {
     const handleCallEmergency = (contactString) => {
         if (!contactString) return;
 
-        const phoneMatch = contactString.match(/[\d\-\(\)\s]{8,}/);
+        const phoneMatch = contactString.match(/[\d\-()\s]{8,}/);
         if (phoneMatch) {
             Linking.openURL(`tel:${phoneMatch[0]}`);
         } else {
